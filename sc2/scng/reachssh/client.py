@@ -658,8 +658,34 @@ class SSHClient:
             sock = sock_factory()
             if sock is not None:
                 params['sock'] = sock
-            client.connect(**params, transport_factory=_NonInteractiveTransport)
-            return client
+            try:
+                client.connect(**params, transport_factory=_NonInteractiveTransport)
+                return client
+            except Exception as second_err:
+                # PASS 3: key + password credential. Older IOS (15.x 7200,
+                # IOSvL2) drops the TCP session on a pubkey attempt it can't
+                # handle, so paramiko never reaches the password on that
+                # transport ("transport shut down or saw EOF"). Retry once on
+                # a fresh session with the password alone.
+                if not (base_params.get('pkey') and base_params.get('password')) or _no_retry(second_err):
+                    raise
+                logger.debug(
+                    f"Attempt 2 failed ({type(second_err).__name__}: {second_err}); "
+                    f"retrying with password only (no pubkey)"
+                )
+                try:
+                    client.close()
+                except Exception:
+                    pass
+                client = paramiko.SSHClient()
+                client.set_missing_host_key_policy(paramiko.AutoAddPolicy())
+                params = {k: v for k, v in base_params.items() if k != 'pkey'}
+                sock = sock_factory()
+                if sock is not None:
+                    params['sock'] = sock
+                client.connect(**params, disabled_algorithms=legacy_first,
+                               transport_factory=_NonInteractiveTransport)
+                return client
 
     def _build_jump_params(self, hop) -> dict:
         """Build paramiko.connect params for a bastion hop (its own creds)."""

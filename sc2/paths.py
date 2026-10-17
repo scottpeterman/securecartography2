@@ -31,6 +31,7 @@ APP_DIR = Path(_ENV_OVERRIDE).expanduser() if _ENV_OVERRIDE else Path.home() / "
 VAULT_DB = APP_DIR / "credentials.db"
 SETTINGS_FILE = APP_DIR / "settings.json"
 JUMP_HOSTS_FILE = APP_DIR / "jump_hosts.yaml"
+HOSTS_FILE = APP_DIR / "hosts.txt"   # name -> IP, checked before DNS (optional)
 CACHE_DIR = APP_DIR / "cache"
 
 _ensured = False

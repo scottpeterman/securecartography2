@@ -1,0 +1,26 @@
+wan1#terminal length 0
+wan1#show ip ospf neighbor
+wan1#show ip bgp summary
+BGP router identifier 192.168.255.2, local AS number 65100
+BGP table version is 40, main routing table version 40
+
+Neighbor        V           AS MsgRcvd MsgSent   TblVer  InQ OutQ Up/Down  State/PfxRcd
+192.168.250.1   4        65000     102     106       40    0    0 01:25:13       30
+192.168.250.18  4        65200     101     100       40    0    0 01:20:01       20
+wan1#show ip eigrp neighbors
+wan1#show ip interface
+Ethernet1/0 is up, line protocol is up
+  Internet address is 192.168.250.2/30
+  Broadcast address is 255.255.255.255
+  MTU is 1500 bytes
+Ethernet1/1 is up, line protocol is up
+  Internet address is 192.168.250.17/30
+  Broadcast address is 255.255.255.255
+  MTU is 1500 bytes
+Ethernet1/2 is up, line protocol is up
+  Internet address is 10.1.0.1/31
+  MTU is 1500 bytes
+Loopback0 is up, line protocol is up
+  Internet address is 192.168.255.2/32
+  MTU is 1514 bytes
+wan1#

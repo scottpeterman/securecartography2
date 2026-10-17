@@ -7,7 +7,7 @@
 [![PyQt6](https://img.shields.io/badge/GUI-PyQt6-green.svg)](https://www.riverbankcomputing.com/software/pyqt/)
 [![PyPI](https://img.shields.io/pypi/v/seccart2)](https://pypi.org/project/seccart2/)
 
-Secure Cartography crawls your network via SNMP and SSH, and maps the topology from CDP/LLDP neighbors — all from a single desktop application with zero server infrastructure. Built by a network engineer, for network engineers.
+Secure Cartography crawls your network via SNMP and SSH, and maps the topology from CDP/LLDP neighbors and, optionally, BGP/OSPF/EIGRP neighbor tables — all from a single desktop application with zero server infrastructure. Built by a network engineer, for network engineers.
 
 ![Crawl in progress](https://raw.githubusercontent.com/scottpeterman/securecartography2/refs/heads/main/screenshots/main_crawling_dark.png)
 
@@ -17,7 +17,7 @@ Secure Cartography crawls your network via SNMP and SSH, and maps the topology f
 
 **Discover** → **Visualize** → **Arrange** → **Export**
 
-1. **Discover** your network from a seed IP using SNMP (v2c/v3) with SSH fallback — CDP and LLDP neighbor crawling across Cisco, Arista, Juniper, and more
+1. **Discover** your network from a seed IP using SNMP (v2c/v3) with SSH fallback — CDP and LLDP neighbor crawling across Cisco, Arista, Juniper, and more, plus routing-table neighbors for the links CDP/LLDP can't see
 2. **Visualize** the topology in an interactive Cytoscape.js viewer with vendor coloring and platform icons
 3. **Arrange** nodes interactively and save your layout — positions persist across sessions
 4. **Export** to Draw.io (position-matched to your viewer layout), yEd GraphML, PNG, CSV, or JSON
@@ -38,6 +38,8 @@ No database. No web server. No Docker. Just `pip install seccart2` and go.
 | **sysName dedup** | Multi-homed devices discovered via different IPs no longer produce duplicate nodes |
 | **Ghost node filter** | NX-OS command artifacts eliminated from topology |
 | **Hosts file support** | `--hosts-file` enables discovery in environments without DNS |
+| **Routing-neighbor discovery** | Mixed-vendor links with no common L2 protocol (CDP-only Cisco ↔ LLDP-only Arista/Juniper) are found from BGP/OSPF/EIGRP neighbor tables and drawn dashed |
+| **Unreachable-address fallback** | A neighbor advertising a link address you can't reach is retried via the hosts file, then its routing router-id (usually the loopback), then DNS |
 
 ---
 
@@ -57,6 +59,7 @@ No database. No web server. No Docker. Just `pip install seccart2` and go.
 - **Exclusion patterns** — skip devices by hostname, sys_name, or sysDescr
 - **No-DNS mode** — use IPs directly from neighbor tables (home lab friendly)
 - **Hosts file resolution** — `--hosts-file` for environments without DNS
+- **Routing-neighbor discovery** (opt-in) — reads interface addresses and BGP/OSPF/EIGRP neighbor tables over SSH (IOS, NX-OS, EOS, Junos) or SNMP (IP-MIB, OSPF-MIB, BGP4-MIB) and crawls peers on links with no CDP/LLDP neighbor; see [Routing Neighbors](#routing-neighbors)
 
 ### Topology Viewer & Map Management
 - **Embedded Cytoscape.js viewer** — interactive network visualization with pan, zoom, drag
@@ -133,13 +136,17 @@ after UI changes: `python tools/demo_screenshots.py --out screenshots`.
 
 
 
-**Complete** - 6 levels, 70 devices, failures and not-dialed neighbors accounted for
+**Complete** - 6 levels, 72 devices, failures and not-dialed neighbors accounted for; Routing Neighbors on
 
 ![Crawl complete](https://raw.githubusercontent.com/scottpeterman/securecartography2/refs/heads/main/screenshots/main_complete_light.png)
 
 **Map viewer** - hierarchical layout, discovered devices only
 
 ![Map viewer](https://raw.githubusercontent.com/scottpeterman/securecartography2/refs/heads/main/screenshots/map_viewer_light.png)
+
+**Routing neighbors** - Focus Map of the WAN and internet edge: Cisco ASR (CDP only) peering eBGP with Juniper MX (LLDP only), and an OSPF-only DC interconnect. Dashed links were learned from routing tables; the two transit providers appear as external BGP peers
+
+![Routing neighbors](https://raw.githubusercontent.com/scottpeterman/securecartography2/refs/heads/main/screenshots/routing_links_dark.png)
 
 **Device detail** - system, hardware, interfaces, neighbors and ARP from the crawl
 
@@ -214,11 +221,10 @@ python -m sc2.scng.discovery device 192.168.1.1
 python -m sc2.scng.discovery crawl 192.168.1.1 -d 3
 
 # With options
-python -m sc2.scng.discovery crawl 192.168.1.1 10.0.0.1 \
-    -d 5 \
-    --domain corp.example.com \
-    --exclude "phone,wireless,linux" \
-    --output ./network_maps
+python -m sc2.scng.discovery crawl 192.168.1.1 10.0.0.1 -d 5 --domain corp.example.com --exclude "phone,wireless,linux" --output ./network_maps
+
+# Mixed-vendor network: also crawl BGP/OSPF/EIGRP peers
+python -m sc2.scng.discovery crawl 192.168.1.1 -d 5 --routing-neighbors --hosts-file ./hosts.txt --output ./network_maps
 ```
 
 ### 4. Launch GUI
@@ -233,6 +239,29 @@ When your desktop doesn't have SNMP access:
 2. Run discovery via CLI: `python -m sc2.scng.discovery crawl ...`
 3. Copy the output directory back to your desktop
 4. Open `map.json` in the GUI map viewer
+
+### Routing Neighbors
+
+CDP and LLDP only see a link when both ends speak the same protocol. In a
+mixed-vendor network that leaves gaps: a Cisco router running CDP only and an
+Arista or Juniper running LLDP only share a link neither table shows. If they
+run BGP, OSPF or EIGRP across it, the routing neighbor table can.
+
+Turn on **Routing Neighbors** in the GUI, or pass `--routing-neighbors`:
+
+- Each device's interface addresses and BGP/OSPF/EIGRP neighbors are read (SSH: IOS, NX-OS, EOS, Junos; SNMP: IP-MIB, OSPF-MIB, BGP4-MIB - EIGRP is SSH only)
+- An established peer on a connected subnet, on an interface with no CDP/LLDP neighbor, becomes a link and is crawled
+- The far end is named by matching the peer address against every discovered device's interfaces, so both ports appear on the link
+- Links learned this way are drawn **dashed**; `map.json` records each connection's source in `protocols`
+- The route table (RIB) is never read - neighbor tables are small; a full table is not
+
+**Loopback-managed networks.** Link addresses are often unreachable from the
+discovery host. When a neighbor's advertised address fails, SC2 retries its
+name in the hosts file, then the peer's routing router-id (normally the
+loopback), then DNS. `tools/sessions_to_hosts.py` builds a hosts file from an
+existing sessions YAML.
+
+Not covered: IS-IS, static-only links, IPv6 and non-default VRFs.
 
 ---
 
@@ -357,13 +386,12 @@ python -m sc2.scng.creds add ssh key-cred --username automation --key-file ~/.ss
 python -m sc2.scng.creds add snmpv2c readonly --community public
 
 # SNMPv3 (authPriv)
-python -m sc2.scng.creds add snmpv3 snmpv3-cred \
-    --username snmpuser \
-    --auth-protocol sha256 \
-    --auth-password authpass123 \
-    --priv-protocol aes128 \
-    --priv-password privpass123
+python -m sc2.scng.creds add snmpv3 snmpv3-cred --username snmpuser --auth-protocol sha256 --auth-password authpass123 --priv-protocol aes --priv-password privpass123
 ```
+
+`--priv-protocol` takes `des`, `aes` (AES-128), `aes192` or `aes256`. AES-128 needs no key
+extension and interoperates everywhere. For AES-192/256, SC2 uses the Reeder (Cisco-style)
+key extension; agents that use the Blumenthal variant may reject it.
 
 ##### `list` - List all credentials
 ```bash
@@ -434,8 +462,10 @@ python -m sc2.scng.discovery device core-switch.example.com --output ./results
 ##### `crawl` - Recursive network discovery
 ```
 usage: scng.discovery crawl [-h] [-d DEPTH] [--domain DOMAINS] [--exclude EXCLUDE_PATTERNS]
-                            [-o OUTPUT] [-v] [--no-dns] [-c CONCURRENCY] [-t TIMEOUT]
-                            [--no-color] [--timestamps] [--json-events]
+                            [-o OUTPUT] [-v] [--routing-neighbors] [--no-dns]
+                            [--device-deadline DEVICE_DEADLINE] [-c CONCURRENCY] [-t TIMEOUT]
+                            [--no-color] [--timestamps] [--json-events] [--emulate LOOKUP_JSON]
+                            [--jump-config PATH] [--hosts-file FILE]
                             seeds [seeds ...]
 ```
 
@@ -447,7 +477,11 @@ usage: scng.discovery crawl [-h] [-d DEPTH] [--domain DOMAINS] [--exclude EXCLUD
 | `--exclude` | Exclusion patterns for devices to skip (repeatable, comma-separated) |
 | `-o, --output` | Output directory for results |
 | `-v, --verbose` | Enable debug output |
+| `--routing-neighbors` | Also read BGP/OSPF/EIGRP neighbor tables and crawl peers on links with no CDP/LLDP neighbor (a few extra commands/walks per device) |
 | `--no-dns` | Disable DNS lookups; use IPs from LLDP/CDP directly |
+| `--device-deadline` | Absolute seconds per device, all attempts included (default: 300, 0 = no limit) |
+| `--hosts-file` | Hosts-format file (`IP name [name...]`) checked before DNS, and when an advertised address fails |
+| `--jump-config` | Jump-host YAML (default: `~/.seccart2/jump_hosts.yaml` if present); SSH only |
 | `-c, --concurrency` | Maximum parallel discoveries (default: 20) |
 | `-t, --timeout` | SNMP timeout in seconds (default: 5) |
 | `--no-color` | Disable colored terminal output |
@@ -470,10 +504,7 @@ python -m sc2.scng.discovery crawl core-sw01 --domain corp.example.com --domain 
 python -m sc2.scng.discovery crawl 192.168.1.1 --exclude "linux,vmware,phone"
 
 # Multiple exclude flags also work
-python -m sc2.scng.discovery crawl 192.168.1.1 \
-    --exclude "linux" \
-    --exclude "phone" \
-    --exclude "wireless"
+python -m sc2.scng.discovery crawl 192.168.1.1 --exclude "linux" --exclude "phone" --exclude "wireless"
 
 # Home lab mode (no DNS, faster)
 python -m sc2.scng.discovery crawl 192.168.1.1 --no-dns
@@ -481,18 +512,11 @@ python -m sc2.scng.discovery crawl 192.168.1.1 --no-dns
 # High concurrency for large networks
 python -m sc2.scng.discovery crawl 10.0.0.1 -c 50 -d 10 -o ./enterprise_map
 
+# Mixed-vendor network with loopback management
+python -m sc2.scng.discovery crawl 10.0.0.1 -d 6 --routing-neighbors --hosts-file ./hosts.txt -o ./wan_map
+
 # Full production example
-python -m sc2.scng.discovery crawl \
-    core-rtr-01.dc1.example.com \
-    core-rtr-01.dc2.example.com \
-    --depth 8 \
-    --domain dc1.example.com \
-    --domain dc2.example.com \
-    --exclude "linux,esxi,vcenter,phone,wireless,ups" \
-    --concurrency 30 \
-    --timeout 10 \
-    --output ./network_discovery_$(date +%Y%m%d) \
-    --verbose
+python -m sc2.scng.discovery crawl core-rtr-01.dc1.example.com core-rtr-01.dc2.example.com --depth 8 --domain dc1.example.com --domain dc2.example.com --exclude "linux,esxi,vcenter,phone,wireless,ups" --concurrency 30 --timeout 10 --output ./network_discovery_$(date +%Y%m%d) --verbose
 ```
 
 #### Exclusion Patterns

@@ -36,6 +36,7 @@
     "CISCO2951": "shape=mxgraph.cisco.routers.router",
     "CISCO892": "shape=mxgraph.cisco.routers.router",
     "7206VXR": "shape=mxgraph.cisco.routers.router",
+    "IOSvL2": "shape=mxgraph.cisco.switches.layer_3_switch",
     "IOSv": "shape=mxgraph.cisco.routers.router",
 
     "_comment_juniper_mx": "Juniper MX Series - Edge/Core Routers",

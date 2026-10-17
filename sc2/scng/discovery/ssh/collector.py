@@ -115,6 +115,28 @@ def detect_vendor_from_output(output: str) -> DeviceVendor:
     return DeviceVendor.UNKNOWN
 
 
+def _plausible_local_port(name: Optional[str]) -> bool:
+    """
+    Backstop against CLI error text parsed as a neighbor row - e.g. IOS
+    "% LLDP is not enabled" matched by the LLDP template as local port "%",
+    neighbor "enabled". A real local port carries a digit and never starts
+    with a CLI marker. Deliberately loose otherwise (mgmt0, 1/1/1 are real).
+    """
+    s = (name or "").strip()
+    return bool(s) and s[0] not in '%^' and any(c.isdigit() for c in s)
+
+
+# Device-side refusals: protocol off, command rejected. IOS prints
+# "% Invalid input detected at '^' marker." and "% LLDP is not enabled";
+# EOS "% Invalid input"; NX-OS "% Feature not enabled"; Junos "error: ...".
+_CLI_REFUSAL = re.compile(
+    r"^\s*(%\s*(invalid|incomplete|ambiguous|unknown|unrecognized|"
+    r"\S+(\s\S+)?\s+(is\s+)?not\s+(enabled|running|active|supported|configured)|"
+    r"feature\s+not\s+enabled)|error:\s|syntax error)",
+    re.IGNORECASE | re.MULTILINE,
+)
+
+
 # Minimum tfsm_fire confidence for a `show version` parse to be trusted.
 # Below this the template matched structurally but poorly, and the extracted
 # platform/version/serial are more likely wrong than useful.
@@ -138,6 +160,9 @@ class SSHCollectorResult:
     # direct connection. Surfaced by the caller so an operator can confirm
     # bastion routing actually engaged rather than silently falling through.
     jump_via: Optional[str] = None
+    # Routing-neighbor discovery (collect_routing=True only)
+    ip_addresses: List[Any] = field(default_factory=list)   # IpInterfaceAddress
+    routing_peers: List[Any] = field(default_factory=list)  # RoutingPeer
 
 
 class SSHCollector:
@@ -211,6 +236,7 @@ class SSHCollector:
         collect_lldp: bool = True,
         debug: bool = False,
         hostname_hint: Optional[str] = None,
+        collect_routing: bool = False,
     ) -> SSHCollectorResult:
         """
         Collect neighbor information from device.
@@ -222,6 +248,8 @@ class SSHCollector:
                 the caller knows it (host may be a bare IP).
             collect_cdp: Collect CDP neighbors (Cisco only).
             collect_lldp: Collect LLDP neighbors.
+            collect_routing: Also collect interface addresses and the
+                BGP/OSPF/EIGRP neighbor tables (discovery.routing).
             debug: Enable debug output.
 
         Returns:
@@ -242,6 +270,8 @@ class SSHCollector:
         vendor = vendor_hint or DeviceVendor.UNKNOWN
         hostname: Optional[str] = None
         version_info: Dict[str, str] = {}
+        ip_addresses: List[Any] = []
+        routing_peers: List[Any] = []
 
         # Resolve a jump host for this device, if routing is configured.
         # A resolver failure must not silently fall back to a direct connect -
@@ -358,6 +388,26 @@ class SSHCollector:
                     neighbors.extend(lldp_neighbors)
                     logger.debug(f"LLDP complete: {len(lldp_neighbors)} neighbors")
 
+                # Routing neighbors. Never fails the device: a protocol that
+                # isn't configured just returns an error line or an empty table.
+                if collect_routing:
+                    from ..routing import collect_routing_ssh, platform_key
+                    platform = platform_key(vendor, raw_output.get('show_version', ''))
+                    if debug:
+                        print(f"[DEBUG] === PHASE: Routing neighbors ({platform}) ===")
+                    if platform:
+                        try:
+                            ip_addresses, routing_peers = collect_routing_ssh(
+                                lambda cmd: self._exec(client, cmd),
+                                platform,
+                                raw_output=raw_output,
+                            )
+                        except Exception as e:
+                            logger.warning("Routing collection failed on %s: %s", host, e)
+                    if debug:
+                        print(f"[DEBUG] Routing: {len(ip_addresses)} addresses, "
+                              f"{len(routing_peers)} peers")
+
                 logger.debug("=== PHASE: Disconnecting ===")
 
         except Exception as e:
@@ -380,6 +430,8 @@ class SSHCollector:
             errors=errors,
             duration_ms=duration_ms,
             jump_via=jump_via,
+            ip_addresses=ip_addresses,
+            routing_peers=routing_peers,
         )
 
     def _detect_vendor(
@@ -500,6 +552,11 @@ class SSHCollector:
             # Arista: MODEL
             elif rec.get('MODEL'):
                 result['platform'] = rec['MODEL']
+
+            # IOSvL2 reports its hardware as "IOSv" (the router image); the
+            # software line "vios_l2 Software" is what marks the switch.
+            if result.get('platform') == 'IOSv' and 'vios_l2' in version_output.lower():
+                result['platform'] = 'IOSvL2'
 
             # Version
             if rec.get('VERSION'):
@@ -645,6 +702,8 @@ class SSHCollector:
         for marker in error_markers:
             if marker in output_lower:
                 return True
+        if _CLI_REFUSAL.search(output[:600]):
+            return True
         return False
 
     def _collect_cdp(
@@ -866,7 +925,7 @@ class SSHCollector:
             record.get('REMOTE_IP')
         )
 
-        if not remote_device or not local_interface:
+        if not remote_device or not _plausible_local_port(local_interface):
             return None
 
         return Neighbor(
@@ -921,7 +980,7 @@ class SSHCollector:
             record.get('MANAGEMENT_IP')
         )
 
-        if not remote_device or not local_interface:
+        if not remote_device or not _plausible_local_port(local_interface):
             return None
 
         # Keep what the neighbor says it is - the pre-dial exclude filter

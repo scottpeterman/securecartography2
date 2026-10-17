@@ -19,7 +19,7 @@ from PyQt6.QtGui import QFont
 from ..themes import ThemeColors, ThemeManager
 from .panel import Panel
 from .tag_input import TagInput
-from ...paths import APP_DIR, JUMP_HOSTS_FILE
+from ...paths import APP_DIR, JUMP_HOSTS_FILE, HOSTS_FILE
 
 
 class FormLabel(QLabel):
@@ -182,6 +182,31 @@ class ConnectionPanel(Panel):
         self.jump_hint = FormHint("")
         self.content_layout.addWidget(self.jump_hint)
 
+        # Hosts file: name -> IP, checked before DNS. Rescues neighbors that
+        # advertise an address unreachable from here (link IPs in a
+        # loopback-managed network) when DNS has no record.
+        self.content_layout.addSpacing(8)
+        self.content_layout.addWidget(FormLabel("HOSTS FILE"))
+
+        hosts_row = QHBoxLayout()
+        hosts_row.setSpacing(8)
+        self.hosts_input = QLineEdit()
+        self.hosts_input.setObjectName("jumpConfigInput")
+        self.hosts_input.setPlaceholderText("(none - DNS only)")
+        self.hosts_input.textChanged.connect(self._refresh_hosts_hint)
+        hosts_row.addWidget(self.hosts_input, 1)
+
+        self.hosts_browse_btn = QPushButton("Browse")
+        self.hosts_browse_btn.setObjectName("browseButton")
+        self.hosts_browse_btn.setFixedSize(76, 40)
+        self.hosts_browse_btn.setCursor(Qt.CursorShape.PointingHandCursor)
+        self.hosts_browse_btn.clicked.connect(self._browse_hosts_file)
+        hosts_row.addWidget(self.hosts_browse_btn)
+        self.content_layout.addLayout(hosts_row)
+
+        self.hosts_hint = FormHint("")
+        self.content_layout.addWidget(self.hosts_hint)
+
         # Prefill with the default path when it exists, so an already-configured
         # bastion is visible rather than silently applied.
         default_jump = JUMP_HOSTS_FILE
@@ -190,6 +215,59 @@ class ConnectionPanel(Panel):
             self.jump_input.setCursorPosition(0)
         else:
             self._refresh_jump_hint()
+
+        if HOSTS_FILE.exists():
+            self.hosts_input.setText(str(HOSTS_FILE))
+            self.hosts_input.setCursorPosition(0)
+        else:
+            self._refresh_hosts_hint()
+
+    # === Hosts file ===
+
+    def _browse_hosts_file(self):
+        path, _ = QFileDialog.getOpenFileName(
+            self, "Select Hosts File", str(APP_DIR),
+            "Hosts Files (*.txt *.hosts hosts);;All Files (*)"
+        )
+        if path:
+            self.hosts_input.setText(path)
+            self.hosts_input.setCursorPosition(0)
+
+    def _refresh_hosts_hint(self, *_):
+        """Say how many names the file maps, or why it won't be used."""
+        text = self.hosts_input.text().strip()
+        self.hosts_input.setToolTip(text)
+        if not text:
+            self.hosts_hint.setText("Name -> IP, checked before DNS. "
+                                    "tools/sessions_to_hosts.py builds one from a sessions YAML.")
+            return
+        p = Path(text).expanduser()
+        if not p.is_file():
+            self.hosts_hint.setText("File not found - will be ignored")
+            return
+        names = 0
+        try:
+            for line in p.read_text(errors="replace").splitlines():
+                parts = line.split("#", 1)[0].split()
+                if len(parts) >= 2:
+                    names += len(parts) - 1
+        except OSError as e:
+            self.hosts_hint.setText(f"Unreadable: {e}")
+            return
+        self.hosts_hint.setText(f"{names} name(s) mapped - used when an advertised address fails, "
+                                f"and under No DNS mode")
+
+    @property
+    def hosts_file(self) -> Optional[Path]:
+        text = self.hosts_input.text().strip()
+        if not text:
+            return None
+        p = Path(text).expanduser()
+        return p if p.is_file() else None
+
+    def set_hosts_file(self, path: Optional[str]):
+        self.hosts_input.setText(str(path) if path else "")
+        self.hosts_input.setCursorPosition(0)
 
     # === Jump host config ===
 
@@ -387,6 +465,8 @@ class ConnectionPanel(Panel):
             }}
         """)
         self.jump_edit_btn.setStyleSheet(self.jump_browse_btn.styleSheet())
+        self.hosts_input.setStyleSheet(self.jump_input.styleSheet())
+        self.hosts_browse_btn.setStyleSheet(self.jump_browse_btn.styleSheet())
 
     def apply_theme(self, theme: ThemeColors):
         """Apply theme to entire panel."""

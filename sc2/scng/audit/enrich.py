@@ -395,7 +395,7 @@ class DiscoveryEnricher:
         if "entity" in missing:
             try:
                 info = await get_entity_info(ip, auth, engine.snmp_engine, timeout=t,
-                                             verbose=self.verbose)
+                                             verbose=self.verbose, vendor=device.vendor)
                 if info.get("supported"):
                     device.entity = info
                     if info.get("model") and not device.model:

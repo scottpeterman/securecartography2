@@ -16,7 +16,14 @@ in a throwaway SECCART2_HOME under the output directory.
     QT_QPA_PLATFORM=offscreen python tools/demo_screenshots.py   # headless
 
 Output (per theme): main_crawling, main_complete, not_dialed, map_viewer,
-device_card, jump_hosts (.png), plus demo_topology.drawio / .graphml.
+routing_links, device_card, jump_hosts (.png), plus demo_topology.drawio /
+.graphml.
+
+Routing neighbors: the internet edge (Cisco ASR, CDP only) peers eBGP with the
+Juniper MX WAN routers (LLDP only), and DC1-DC2 run OSPF only - links no
+CDP/LLDP table shows. The fake device layer hands each router its interface
+addresses and routing peer table; the engine's real routing-neighbor code
+turns them into map edges (dashed in the viewer).
 """
 
 from __future__ import annotations
@@ -77,6 +84,7 @@ from sc2.scng.discovery.engine import DiscoveryEngine              # noqa: E402
 from sc2.scng.discovery.models import (                            # noqa: E402
     Device, DeviceVendor, DiscoveryProtocol, Interface, InterfaceStatus, Neighbor,
 )
+from sc2.scng.discovery.routing import IpInterfaceAddress, RoutingPeer   # noqa: E402
 from sc2.ui.main_window import MainWindow                          # noqa: E402
 from sc2.ui.settings import get_settings                           # noqa: E402
 from sc2.ui.themes import ThemeManager, ThemeName                  # noqa: E402
@@ -92,6 +100,7 @@ DOMAIN = "example.net"
 KINDS = {
     #  kind      vendor        platform string                                model              os           ifname pattern         via
     "core":   ("juniper", "Juniper MX10003 JUNOS 23.4R2-S3",              "MX10003",         "23.4R2-S3", "et-0/0/{n}",             "snmp"),
+    "edge":   ("cisco",   "Cisco ASR1001-X IOS-XE 17.9.4a",               "ASR1001-X",       "17.9.4a",   "TenGigabitEthernet0/0/{n}", "snmp"),
     "wan":    ("juniper", "Juniper MX204 JUNOS 22.4R3-S2",                "MX204",           "22.4R3-S2", "et-0/0/{n}",             "snmp"),
     "fw":     ("paloalto", "Palo Alto PA-3220 PAN-OS 11.1.2",             "PA-3220",         "11.1.2",    "ethernet1/{n}",          "snmp"),
     "spine":  ("arista",  "Arista DCS-7280SR3-48YC8 EOS 4.31.2F",         "DCS-7280SR3-48YC8", "4.31.2F", "Ethernet{n}/1",          "snmp"),
@@ -107,7 +116,8 @@ KINDS = {
 }
 
 DEVICES: dict = {}      # name -> dict
-LINKS: list = []        # (a, b)
+LINKS: list = []        # (a, b)            CDP/LLDP-visible
+RLINKS: list = []       # (a, b, proto, asn_a, asn_b)  routing-table only
 _port = {}              # per-device port counter
 
 
@@ -117,6 +127,10 @@ def add(name, kind, ip, site, fail=None):
 
 def link(a, b):
     LINKS.append((a, b))
+
+
+def rlink(a, b, proto, asn_a=None, asn_b=None):
+    RLINKS.append((a, b, proto, asn_a, asn_b))
 
 
 def build_network():
@@ -154,7 +168,16 @@ def build_network():
 
     # ---- DC2 over the WAN: WAN edge / NX-OS core / 8 leaves / access
     add("wan1.dc2", "wan", "10.2.0.10", "DC2 Meet-Me Room")
-    link("wan1.dc1", "wan1.dc2")
+    rlink("wan1.dc1", "wan1.dc2", "ospf")          # leased wave: no LLDP end to end
+
+    # ---- Internet edge: Cisco ASR (CDP only) <-> Juniper MX (LLDP only), eBGP
+    add("inet1.dc1", "edge", "10.1.0.31", "DC1 Meet-Me Room")
+    add("inet2.dc2", "edge", "10.2.0.31", "DC2 Meet-Me Room")
+    rlink("wan1.dc1", "inet1.dc1", "bgp", 64601, 64700)
+    rlink("wan1.dc2", "inet2.dc2", "bgp", 64602, 64700)
+    rlink("inet1.dc1", "inet2.dc2", "bgp", 64700, 64700)   # iBGP across the edge
+    rlink("inet1.dc1", "transit-a", "bgp", 64700, 3356)   # provider: never dialable
+    rlink("inet2.dc2", "transit-b", "bgp", 64700, 174)
     for i in (1, 2):
         add(f"core{i}.dc2", "nxcore", f"10.2.0.{i}", "DC2 Hall B")
         link("wan1.dc2", f"core{i}.dc2")
@@ -175,7 +198,40 @@ def build_network():
 
 def port(dev):
     _port[dev] = _port.get(dev, 0) + 1
+    if dev not in DEVICES:                       # external peer
+        return f"xe-0/0/{_port[dev]}"
     return KINDS[DEVICES[dev]["kind"]][4].format(n=_port[dev])
+
+
+ADDRS: dict = {}        # name -> [IpInterfaceAddress]
+PEERS: dict = {}        # name -> [RoutingPeer]
+LINK_IP: dict = {}      # link /31 address -> device name
+
+
+def wire_routing():
+    """Routing-only links: /31s on both ends, and each end's peer table."""
+    for k, (a, b, proto, asn_a, asn_b) in enumerate(RLINKS):
+        pa, pb = port(a), port(b)
+        ip_a, ip_b = f"10.255.{k}.0", f"10.255.{k}.1"
+        rid = lambda n: DEVICES[n]["ip"] if n in DEVICES else f"192.0.2.{k}"
+        for me, my_if, my_ip, peer, peer_if, peer_ip, peer_asn in (
+            (a, pa, ip_a, b, pb, ip_b, asn_b), (b, pb, ip_b, a, pa, ip_a, asn_a)):
+            ADDRS.setdefault(me, []).append(IpInterfaceAddress(my_if, my_ip, 31))
+            LINK_IP[my_ip] = me
+            PEERS.setdefault(me, []).append(RoutingPeer(
+                protocol=proto, peer_ip=peer_ip,
+                local_interface=my_if if proto != "bgp" else None,
+                router_id=rid(peer), remote_as=str(peer_asn) if peer_asn else None,
+                state="Established" if proto == "bgp" else "Full", established=True,
+            ))
+        for me in (a, b):
+            if me in DEVICES:
+                IFACES.setdefault(me, []).append(Interface(
+                    name=pa if me == a else pb, if_index=len(IFACES.get(me, [])) + 1,
+                    alias=f"to {b if me == a else a} ({proto.upper()})",
+                    speed_mbps=100000, mtu=9216, status=InterfaceStatus.UP))
+    for n, d in DEVICES.items():                 # loopbacks
+        ADDRS.setdefault(n, []).append(IpInterfaceAddress("lo0" if d["kind"] in ("core", "wan") else "Loopback0", d["ip"], 32))
 
 
 NEIGHBORS: dict = {}    # name -> [Neighbor]
@@ -204,7 +260,14 @@ BY_IP = {}
 
 async def fake_discover_device(self, target, *a, **k):
     """Stands in for SNMP/SSH collection; everything downstream is real."""
-    d = DEVICES[BY_IP.get(target, target)]
+    name = BY_IP.get(target) or LINK_IP.get(target) or target
+    if name not in DEVICES:                       # transit provider: not ours
+        await asyncio.sleep(0.4 * args.speed)
+        dev = Device(hostname=target, ip_address=target, depth=k.get("depth", 0))
+        dev.discovery_success = False
+        dev.discovery_errors = ["No working SNMP or SSH credential found"]
+        return dev
+    d = DEVICES[name]
     kind = KINDS[d["kind"]]
     await asyncio.sleep(random.uniform(0.35, 1.1) * args.speed)
     dev = Device(hostname=d["name"], ip_address=d["ip"], sys_name=d["name"], depth=k.get("depth", 0))
@@ -225,6 +288,8 @@ async def fake_discover_device(self, target, *a, **k):
     dev.discovery_duration_ms = random.randint(400, 2600)
     dev.neighbors = list(NEIGHBORS.get(d["name"], []))
     dev.interfaces = list(IFACES.get(d["name"], []))
+    if self.routing_neighbors:                    # the engine's real routing code
+        self._apply_routing(dev, list(ADDRS.get(d["name"], [])), list(PEERS.get(d["name"], [])))
     if kind[5] == "snmp" and d["kind"] in ("core", "leaf", "access"):
         dev.arp_table = {f"10.{d['ip'].split('.')[1]}.50.{i}": f"52:54:00:{i:02x}:1a:2b" for i in range(1, 40)}
     return dev
@@ -276,6 +341,7 @@ def run_js(view, script):
 def main():
     build_network()
     wire()
+    wire_routing()
     BY_IP.update({d["ip"]: n for n, d in DEVICES.items()})
     DiscoveryEngine.discover_device = fake_discover_device
 
@@ -287,6 +353,10 @@ def main():
                                 priv_password="demo-priv-secret", is_default=True)
     vault.add_ssh_credential("dc2-ssh", "netops", password="demo-ssh-secret")
     vault.add_ssh_credential("bastion-dc2", "netops", password="demo-bastion-secret")
+
+    # Hosts file shown in the connection panel (prefilled from SECCART2_HOME)
+    (DEMO_HOME / "hosts.txt").write_text("".join(
+        f"{d['ip']:<16} {n}  {n}.{DOMAIN}\n" for n, d in DEVICES.items() if KINDS[d["kind"]][5]))
 
     # Jump-host config shown in the panel and the dialog shot
     (DEMO_HOME / "jump_hosts.yaml").write_text(
@@ -310,6 +380,7 @@ def main():
     op.set_max_depth(5)   # DC2 access-layer APs land just past it: "beyond max depth"
     op.set_concurrency(8)
     op.set_timeout(5)
+    op.set_routing_neighbors(True)
     w.output_panel.set_output_directory(str(DEMO_HOME / "maps"))
     wait(300)
 
@@ -353,6 +424,32 @@ def main():
     run_js(view, "TopologyViewer.fitView(); void 0")
     wait(800)
     save(mv, "map_viewer")
+
+    # Routing-derived links: a real Focus Map of the WAN / internet edge
+    # (selection + 1 hop), so the dashed BGP/OSPF links read at full size
+    from sc2.ui.widgets.map_viewer_dialog import MapViewerDialog
+    mv._show_undiscovered_checkbox.setChecked(True)      # keep the transit providers
+    wait(1500)
+    sub = mv._extract_subgraph({"wan1.dc1", "wan1.dc2", "inet1.dc1", "inet2.dc2"})
+    mv._show_undiscovered_checkbox.setChecked(False)
+    fv = MapViewerDialog(theme_manager=mv.theme_manager, icon_manager=mv._icon_manager, parent=w)
+    fv._connected_only = False
+    fv._include_leaves = True
+    fv._include_undiscovered = True
+    fv._show_undiscovered_checkbox.setChecked(True)
+    fv._connected_only_checkbox.setChecked(False)
+    fv._show_leaves_checkbox.setChecked(True)
+    fv.resize(1500, 950)
+    fv.load_topology(sub, "Focus (WAN / internet edge)")
+    fv.show()
+    wait(4000)
+    fv._layout_combo.setCurrentIndex(fv._layout_combo.findData("dagre-lr"))
+    wait(2500)
+    fview = fv.findChild(QWebEngineView)
+    run_js(fview, "TopologyViewer.fitView(); void 0")
+    wait(900)
+    save(fv, "routing_links")
+    fv.close()
 
     # Device card over the map
     run_js(view, "(function(){var n=TopologyViewer.cy.getElementById('spine1.dc1');"

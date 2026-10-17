@@ -29,6 +29,11 @@ class NeighborProtocol(str, Enum):
     """Neighbor discovery protocol."""
     CDP = "cdp"
     LLDP = "lldp"
+    # Routing-protocol adjacencies (discovery.routing) - links CDP/LLDP
+    # cannot see in a mixed-vendor network
+    BGP = "bgp"
+    OSPF = "ospf"
+    EIGRP = "eigrp"
     
 
 class InterfaceStatus(str, Enum):
@@ -114,6 +119,10 @@ class Neighbor:
     chassis_id: Optional[str] = None             # LLDP chassis ID (often MAC)
     chassis_id_subtype: Optional[int] = None     # LLDP chassis ID subtype
     port_id_subtype: Optional[int] = None        # LLDP port ID subtype
+
+    # Routing neighbors: OSPF neighbor ID / BGP identifier, used to name the
+    # peer when its link address is not in any discovered address table
+    remote_router_id: Optional[str] = None
 
     # Raw data for debugging
     raw_index: Optional[str] = None              # Original SNMP table index
@@ -226,6 +235,11 @@ class Device:
     neighbors: List[Neighbor] = field(default_factory=list)
     arp_table: Dict[str, str] = field(default_factory=dict)  # MAC -> IP
 
+    # Routing-neighbor discovery (populated only when enabled): interface
+    # IPv4 addresses and the routing-protocol peer table, normalized
+    ip_addresses: List['IpInterfaceAddress'] = field(default_factory=list)
+    routing_peers: List['RoutingPeer'] = field(default_factory=list)
+
     # Full physical inventory as returned by get_entity_info(): source,
     # hardware/firmware rev, manufacturer, and the per-chassis/module list.
     # model/serial above are the primary-chassis summary of this record.
@@ -260,6 +274,12 @@ class Device:
     def lldp_neighbors(self) -> List[Neighbor]:
         """Get only LLDP neighbors."""
         return [n for n in self.neighbors if n.protocol == NeighborProtocol.LLDP]
+
+    @property
+    def routing_neighbors(self) -> List[Neighbor]:
+        """Get only routing-protocol (BGP/OSPF/EIGRP) neighbors."""
+        return [n for n in self.neighbors
+                if n.protocol in (NeighborProtocol.BGP, NeighborProtocol.OSPF, NeighborProtocol.EIGRP)]
 
     @property
     def interface_by_index(self) -> Dict[int, Interface]:
@@ -313,6 +333,8 @@ class Device:
             'interfaces': [i.to_dict() for i in self.interfaces],
             'neighbors': [n.to_dict() for n in self.neighbors],
             'arp_table': self.arp_table,
+            'ip_addresses': [a.to_dict() for a in self.ip_addresses],
+            'routing_peers': [p.to_dict() for p in self.routing_peers],
             'entity': self.entity,
             'enrichment': self.enrichment,
             'discovered_via': self.discovered_via.value,
@@ -335,6 +357,9 @@ class Device:
         # Convert nested objects
         interfaces = [Interface.from_dict(i) for i in data.get('interfaces', [])]
         neighbors = [Neighbor.from_dict(n) for n in data.get('neighbors', [])]
+        from .routing import IpInterfaceAddress, RoutingPeer
+        ip_addresses = [IpInterfaceAddress.from_dict(a) for a in data.get('ip_addresses') or []]
+        routing_peers = [RoutingPeer.from_dict(p) for p in data.get('routing_peers') or []]
 
         # Convert enums
         vendor = DeviceVendor(data.get('vendor', 'unknown'))
@@ -361,6 +386,8 @@ class Device:
             interfaces=interfaces,
             neighbors=neighbors,
             arp_table=data.get('arp_table', {}),
+            ip_addresses=ip_addresses,
+            routing_peers=routing_peers,
             entity=data.get('entity') or {},
             enrichment=data.get('enrichment') or {},
             discovered_via=discovered_via,

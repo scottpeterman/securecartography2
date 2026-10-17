@@ -47,10 +47,10 @@ def extract_platform(sys_descr: str, vendor: str = None) -> str:
     if 'Cisco IOS' in sys_descr or 'Cisco' in sys_descr:
         model = "Cisco"
 
-        if 'IOSv' in sys_descr or 'VIOS' in sys_descr:
+        if 'vios_l2' in sys_descr.lower():
+            model = "Cisco IOSvL2"
+        elif 'IOSv' in sys_descr or 'VIOS' in sys_descr:
             model = "Cisco IOSv"
-        elif 'vios_l2' in sys_descr:
-            model = "Cisco IOS"
         elif '7206VXR' in sys_descr:
             model = "Cisco 7206VXR"
         elif '7200' in sys_descr:

@@ -192,7 +192,11 @@ class GraphMLExporter:
             try:
                 import json
                 config = json.loads(config_data)
-                self.patterns.update(config.get('platform_patterns', {}))
+                # Matching is first-hit in dict order, so the JSON's specific
+                # patterns (C9300, 7206, IOSvL2) must precede the built-in
+                # generic ones ('ios', 'eos'), which stay as the fallback.
+                cfg = config.get('platform_patterns', {})
+                self.patterns = {**cfg, **{k: v for k, v in self.patterns.items() if k not in cfg}}
                 self.default_icons.update(config.get('defaults', {}))
             except json.JSONDecodeError as e:
                 print(f"Warning: Could not parse icon config: {e}")

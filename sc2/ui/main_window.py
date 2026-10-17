@@ -656,7 +656,9 @@ class MainWindow(QMainWindow):
             no_dns=no_dns,
             verbose=verbose,
             jump_config=self.connection_panel.jump_config,
+            hosts_file=self.connection_panel.hosts_file,
             full_collection=self.options_panel.full_collection,
+            routing_neighbors=self.options_panel.routing_neighbors,
         )
 
     def _on_enrichment_finished(self, output_dir: str):

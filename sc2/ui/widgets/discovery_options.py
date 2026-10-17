@@ -79,6 +79,7 @@ class DiscoveryOptionsPanel(Panel):
         no_dns = panel.no_dns
         verbose = panel.verbose
         full_collection = panel.full_collection
+        routing_neighbors = panel.routing_neighbors
         layout = panel.layout_algorithm
         map_name = panel.map_name
 
@@ -192,6 +193,15 @@ class DiscoveryOptionsPanel(Panel):
         self.full_collection_toggle.toggled.connect(self._emit_changed)
         self.content_layout.addWidget(self.full_collection_toggle)
 
+        self.routing_neighbors_toggle = ToggleOption(
+            label="Routing Neighbors",
+            description="Crawl BGP/OSPF/EIGRP peers on links without CDP/LLDP",
+            checked=False,
+            theme_manager=self.theme_manager
+        )
+        self.routing_neighbors_toggle.toggled.connect(self._emit_changed)
+        self.content_layout.addWidget(self.routing_neighbors_toggle)
+
         # Separator
         self.content_layout.addSpacing(8)
         separator = QFrame()
@@ -255,6 +265,10 @@ class DiscoveryOptionsPanel(Panel):
         return self.full_collection_toggle.isChecked()
 
     @property
+    def routing_neighbors(self) -> bool:
+        return self.routing_neighbors_toggle.isChecked()
+
+    @property
     def layout_algorithm(self) -> str:
         return self.layout_combo.currentText()
 
@@ -281,6 +295,9 @@ class DiscoveryOptionsPanel(Panel):
 
     def set_full_collection(self, enabled: bool):
         self.full_collection_toggle.setChecked(enabled)
+
+    def set_routing_neighbors(self, enabled: bool):
+        self.routing_neighbors_toggle.setChecked(enabled)
 
     def set_layout_algorithm(self, algorithm: str):
         index = self.layout_combo.findText(algorithm)
@@ -359,6 +376,7 @@ class DiscoveryOptionsPanel(Panel):
         self.no_dns_toggle.apply_theme(theme)
         self.verbose_toggle.apply_theme(theme)
         self.full_collection_toggle.apply_theme(theme)
+        self.routing_neighbors_toggle.apply_theme(theme)
 
         # Separator
         separator_style = f"""

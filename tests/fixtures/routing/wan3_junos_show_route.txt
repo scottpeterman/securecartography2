@@ -1,0 +1,131 @@
+admin@wan3> show route
+
+inet.0: 43 destinations, 43 routes (43 active, 0 holddown, 0 hidden)
++ = Active Route, - = Last Active, * = Both
+
+0.0.0.0/0          *[BGP/170] 00:35:14, localpref 100
+                      AS path: 65000 I, validation-state: unverified
+                    > to 192.168.250.13 via ge-0/0/3.0
+192.168.61.0/24    *[BGP/170] 00:36:45, localpref 100
+                      AS path: 65301 I, validation-state: unverified
+                    > to 192.168.253.2 via ge-0/0/2.0
+192.168.101.0/24   *[BGP/170] 00:35:14, localpref 100
+                      AS path: 65000 65100 65101 ?, validation-state: unverified
+                    > to 192.168.250.13 via ge-0/0/3.0
+192.168.102.0/24   *[BGP/170] 00:35:14, localpref 100
+                      AS path: 65000 65100 65101 ?, validation-state: unverified
+                    > to 192.168.250.13 via ge-0/0/3.0
+192.168.103.0/24   *[BGP/170] 00:35:14, localpref 100
+                      AS path: 65000 65100 65101 ?, validation-state: unverified
+                    > to 192.168.250.13 via ge-0/0/3.0
+192.168.111.0/24   *[BGP/170] 00:35:14, localpref 100
+                      AS path: 65000 65100 65101 I, validation-state: unverified
+                    > to 192.168.250.13 via ge-0/0/3.0
+192.168.112.0/24   *[BGP/170] 00:35:14, localpref 100
+                      AS path: 65000 65100 65101 I, validation-state: unverified
+                    > to 192.168.250.13 via ge-0/0/3.0
+192.168.201.0/24   *[BGP/170] 00:35:14, localpref 100
+                      AS path: 65000 65200 65201 I, validation-state: unverified
+                    > to 192.168.250.13 via ge-0/0/3.0
+192.168.202.0/24   *[BGP/170] 00:35:14, localpref 100
+                      AS path: 65000 65200 65201 I, validation-state: unverified
+                    > to 192.168.250.13 via ge-0/0/3.0
+192.168.203.0/24   *[BGP/170] 00:35:14, localpref 100
+                      AS path: 65000 65200 65201 I, validation-state: unverified
+                    > to 192.168.250.13 via ge-0/0/3.0
+192.168.211.0/24   *[BGP/170] 00:02:25, localpref 100
+                      AS path: 65000 65200 65201 I, validation-state: unverified
+                    > to 192.168.250.13 via ge-0/0/3.0
+192.168.212.0/24   *[BGP/170] 00:35:14, localpref 100
+                      AS path: 65000 65200 65201 I, validation-state: unverified
+                    > to 192.168.250.13 via ge-0/0/3.0
+192.168.250.12/30  *[Direct/0] 00:37:39
+                    > via ge-0/0/3.0
+192.168.250.14/32  *[Local/0] 00:37:39
+                      Local via ge-0/0/3.0
+192.168.251.32/30  *[BGP/170] 00:35:14, localpref 100
+                      AS path: 65000 65100 65101 ?, validation-state: unverified
+                    > to 192.168.250.13 via ge-0/0/3.0
+192.168.251.36/30  *[BGP/170] 00:35:14, localpref 100
+                      AS path: 65000 65100 65101 ?, validation-state: unverified
+                    > to 192.168.250.13 via ge-0/0/3.0
+192.168.251.40/30  *[BGP/170] 00:35:14, localpref 100
+                      AS path: 65000 65100 65101 ?, validation-state: unverified
+                    > to 192.168.250.13 via ge-0/0/3.0
+192.168.251.44/30  *[BGP/170] 00:35:14, localpref 100
+                      AS path: 65000 65100 65101 ?, validation-state: unverified
+                    > to 192.168.250.13 via ge-0/0/3.0
+192.168.251.48/30  *[BGP/170] 00:35:14, localpref 100
+                      AS path: 65000 65100 65101 ?, validation-state: unverified
+                    > to 192.168.250.13 via ge-0/0/3.0
+192.168.251.52/30  *[BGP/170] 00:35:14, localpref 100
+                      AS path: 65000 65100 65101 ?, validation-state: unverified
+                    > to 192.168.250.13 via ge-0/0/3.0
+192.168.252.32/30  *[BGP/170] 00:35:14, localpref 100
+                      AS path: 65000 65200 65201 I, validation-state: unverified
+                    > to 192.168.250.13 via ge-0/0/3.0
+192.168.252.36/30  *[BGP/170] 00:02:25, localpref 100
+                      AS path: 65000 65200 65201 I, validation-state: unverified
+                    > to 192.168.250.13 via ge-0/0/3.0
+192.168.252.40/30  *[BGP/170] 00:35:14, localpref 100
+                      AS path: 65000 65200 65201 I, validation-state: unverified
+                    > to 192.168.250.13 via ge-0/0/3.0
+192.168.252.44/30  *[BGP/170] 00:02:25, localpref 100
+                      AS path: 65000 65200 65201 I, validation-state: unverified
+                    > to 192.168.250.13 via ge-0/0/3.0
+192.168.252.48/30  *[BGP/170] 00:35:14, localpref 100
+                      AS path: 65000 65200 65201 I, validation-state: unverified
+                    > to 192.168.250.13 via ge-0/0/3.0
+192.168.252.52/30  *[BGP/170] 00:02:25, localpref 100
+                      AS path: 65000 65200 65201 I, validation-state: unverified
+                    > to 192.168.250.13 via ge-0/0/3.0
+192.168.253.0/30   *[Direct/0] 00:37:39
+                    > via ge-0/0/2.0
+192.168.253.1/32   *[Local/0] 00:37:39
+                      Local via ge-0/0/2.0
+192.168.255.1/32   *[BGP/170] 00:35:14, MED 0, localpref 100
+                      AS path: 65000 I, validation-state: unverified
+                    > to 192.168.250.13 via ge-0/0/3.0
+192.168.255.50/32  *[Direct/0] 00:37:39
+                    > via lo0.0
+192.168.255.61/32  *[BGP/170] 00:36:45, localpref 100
+                      AS path: 65301 I, validation-state: unverified
+                    > to 192.168.253.2 via ge-0/0/2.0
+192.168.255.100/32 *[BGP/170] 00:35:14, localpref 100
+                      AS path: 65000 65100 I, validation-state: unverified
+                    > to 192.168.250.13 via ge-0/0/3.0
+192.168.255.101/32 *[BGP/170] 00:35:14, localpref 100
+                      AS path: 65000 65100 65101 ?, validation-state: unverified
+                    > to 192.168.250.13 via ge-0/0/3.0
+192.168.255.102/32 *[BGP/170] 00:35:14, localpref 100
+                      AS path: 65000 65100 65101 ?, validation-state: unverified
+                    > to 192.168.250.13 via ge-0/0/3.0
+192.168.255.103/32 *[BGP/170] 00:35:14, localpref 100
+                      AS path: 65000 65100 65101 ?, validation-state: unverified
+                    > to 192.168.250.13 via ge-0/0/3.0
+192.168.255.111/32 *[BGP/170] 00:35:14, localpref 100
+                      AS path: 65000 65100 65101 I, validation-state: unverified
+                    > to 192.168.250.13 via ge-0/0/3.0
+192.168.255.112/32 *[BGP/170] 00:35:14, localpref 100
+                      AS path: 65000 65100 65101 I, validation-state: unverified
+                    > to 192.168.250.13 via ge-0/0/3.0
+192.168.255.200/32 *[BGP/170] 00:35:14, localpref 100
+                      AS path: 65000 65200 I, validation-state: unverified
+                    > to 192.168.250.13 via ge-0/0/3.0
+192.168.255.201/32 *[BGP/170] 00:35:14, localpref 100
+                      AS path: 65000 65200 65201 I, validation-state: unverified
+                    > to 192.168.250.13 via ge-0/0/3.0
+192.168.255.202/32 *[BGP/170] 00:35:14, localpref 100
+                      AS path: 65000 65200 65201 I, validation-state: unverified
+                    > to 192.168.250.13 via ge-0/0/3.0
+192.168.255.203/32 *[BGP/170] 00:35:14, localpref 100
+                      AS path: 65000 65200 65201 I, validation-state: unverified
+                    > to 192.168.250.13 via ge-0/0/3.0
+192.168.255.211/32 *[BGP/170] 00:35:14, localpref 100
+                      AS path: 65000 65200 65201 I, validation-state: unverified
+                    > to 192.168.250.13 via ge-0/0/3.0
+192.168.255.212/32 *[BGP/170] 00:35:14, localpref 100
+                      AS path: 65000 65200 65201 I, validation-state: unverified
+                    > to 192.168.250.13 via ge-0/0/3.0
+
+admin@wan3>

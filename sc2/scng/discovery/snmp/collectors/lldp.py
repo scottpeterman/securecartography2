@@ -19,7 +19,7 @@ from ...oids import LLDP
 from ...models import Interface, Neighbor, NeighborProtocol
 from ..walker import SNMPWalker, AuthData
 from ..parsers import (
-    decode_string, decode_int, decode_chassis_id, decode_port_id,
+    decode_string, decode_int, decode_chassis_id, decode_port_id, decode_lldp_capabilities,
     is_valid_ipv4,
 )
 from .interfaces import resolve_interface_name
@@ -347,6 +347,9 @@ async def get_lldp_neighbors(
             neighbors_raw[idx][field_name] = decoded
             neighbors_raw[idx]['port_id_subtype'] = subtype
 
+        elif field_name in ('capabilities_supported', 'capabilities_enabled'):
+            neighbors_raw[idx][field_name] = decode_lldp_capabilities(value)
+
         else:
             neighbors_raw[idx][field_name] = decode_string(value)
 
@@ -565,9 +568,9 @@ async def get_lldp_neighbors_raw(
         elif column == '10':
             neighbors[idx]['system_description'] = decode_string(value)
         elif column == '11':
-            neighbors[idx]['capabilities_supported'] = decode_string(value)
+            neighbors[idx]['capabilities_supported'] = decode_lldp_capabilities(value)
         elif column == '12':
-            neighbors[idx]['capabilities_enabled'] = decode_string(value)
+            neighbors[idx]['capabilities_enabled'] = decode_lldp_capabilities(value)
 
     # Also fetch management addresses
     await _fetch_management_addresses(

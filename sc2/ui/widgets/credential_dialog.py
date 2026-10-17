@@ -14,7 +14,7 @@ from PyQt6.QtWidgets import (
     QDialog, QVBoxLayout, QHBoxLayout, QLabel, QLineEdit,
     QPushButton, QFrame, QWidget, QTabWidget, QFormLayout,
     QComboBox, QSpinBox, QTextEdit, QFileDialog, QMessageBox,
-    QCheckBox, QGroupBox
+    QCheckBox, QGroupBox, QScrollArea
 )
 
 from ..themes import ThemeColors, ThemeManager, ThemeName
@@ -48,7 +48,11 @@ class CredentialDialog(QDialog):
         self.edit_data = edit_data or {}
 
         self.setWindowTitle("Edit Credential" if edit_mode else "Add Credential")
-        self.setMinimumSize(520, 640)
+        # Minimum is a floor for small screens; each tab scrolls rather than
+        # squeezing its fields (an explicit minimum overrides the layout's own,
+        # which let the SNMPv3 group boxes collapse their inputs to 0px).
+        self.setMinimumSize(520, 560)
+        self.resize(560, 900)
         self.setWindowFlags(
             Qt.WindowType.Dialog |
             Qt.WindowType.WindowCloseButtonHint
@@ -158,7 +162,7 @@ class CredentialDialog(QDialog):
         self.ssh_timeout.setObjectName("credInput")
         ssh_layout.addRow("Timeout:", self.ssh_timeout)
 
-        self.tabs.addTab(ssh_widget, "🔐 SSH")
+        self.tabs.addTab(self._scrollable(ssh_widget), "🔐 SSH")
 
         # SNMPv2c Tab
         snmpv2_widget = QWidget()
@@ -200,7 +204,7 @@ class CredentialDialog(QDialog):
         self.snmpv2_retries.setObjectName("credInput")
         snmpv2_layout.addRow("Retries:", self.snmpv2_retries)
 
-        self.tabs.addTab(snmpv2_widget, "📡 SNMPv2c")
+        self.tabs.addTab(self._scrollable(snmpv2_widget), "📡 SNMPv2c")
 
         # SNMPv3 Tab
         snmpv3_widget = QWidget()
@@ -268,7 +272,7 @@ class CredentialDialog(QDialog):
         self.snmpv3_timeout.setObjectName("credInput")
         snmpv3_layout.addRow("Timeout:", self.snmpv3_timeout)
 
-        self.tabs.addTab(snmpv3_widget, "🔒 SNMPv3")
+        self.tabs.addTab(self._scrollable(snmpv3_widget), "🔒 SNMPv3")
 
         layout.addWidget(self.tabs)
 
@@ -292,6 +296,17 @@ class CredentialDialog(QDialog):
 
         # Initial state update
         self._update_snmpv3_state()
+
+    @staticmethod
+    def _scrollable(page: QWidget) -> QScrollArea:
+        """Wrap a tab page so short windows scroll instead of crushing fields."""
+        page.setObjectName("credTabPage")
+        area = QScrollArea()
+        area.setObjectName("credTabScroll")
+        area.setWidgetResizable(True)
+        area.setFrameShape(QFrame.Shape.NoFrame)
+        area.setWidget(page)
+        return area
 
     def _update_snmpv3_state(self):
         """Update SNMPv3 field states based on protocol selections."""
@@ -631,6 +646,10 @@ class CredentialDialog(QDialog):
             QCheckBox#credCheck::indicator:checked {{
                 background-color: {theme.accent};
                 border-color: {theme.accent};
+            }}
+
+            QScrollArea#credTabScroll, QWidget#credTabPage {{
+                background: transparent;
             }}
 
             QTabWidget#credentialTabs::pane {{

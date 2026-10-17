@@ -183,6 +183,8 @@ class DiscoveryWorker(QThread):
         verbose: bool,
         event_handler,
         jump_config: Optional[Path] = None,
+        routing_neighbors: bool = False,
+        hosts_file: Optional[Path] = None,
         parent=None
     ):
         super().__init__(parent)
@@ -198,6 +200,8 @@ class DiscoveryWorker(QThread):
         self.verbose = verbose
         self.event_handler = event_handler
         self.jump_config = jump_config
+        self.routing_neighbors = routing_neighbors
+        self.hosts_file = hosts_file
 
         self._cancel_event = None
         self._loop: Optional[asyncio.AbstractEventLoop] = None
@@ -238,7 +242,11 @@ class DiscoveryWorker(QThread):
                 verbose=self.verbose,
                 event_emitter=emitter,
                 jump_config=self.jump_config,
+                routing_neighbors=self.routing_neighbors,
+                hosts_file=self.hosts_file,
             )
+            if self.hosts_file:
+                emitter.log(f"Hosts file: {self.hosts_file} ({len(engine._hosts_map)} names)")
             if engine.proxy_resolver is not None:
                 # Route through the emitter - the worker has no log_panel or
                 # _safe_call; those belong to the controller on the GUI thread.
@@ -469,6 +477,8 @@ class DiscoveryController(QObject):
         verbose: bool = False,
         jump_config: Optional[Path] = None,
         full_collection: bool = False,
+        routing_neighbors: bool = False,
+        hosts_file: Optional[Path] = None,
     ):
         """
         Start a discovery crawl in background thread.
@@ -533,6 +543,8 @@ class DiscoveryController(QObject):
             verbose=verbose,
             event_handler=self.bridge.handle_event,
             jump_config=jump_config,
+            routing_neighbors=routing_neighbors,
+            hosts_file=hosts_file,
             parent=self,
         )
 

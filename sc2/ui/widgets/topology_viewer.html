@@ -512,6 +512,11 @@ const TopologyViewer = {
                 }
             },
             {
+                // Learned from a routing table (BGP/OSPF/EIGRP), not CDP/LLDP
+                selector: 'edge[?routing]',
+                style: { 'line-style': 'dashed', 'line-dash-pattern': [6, 4] }
+            },
+            {
                 selector: 'edge:selected',
                 style: { 'width': 3, 'line-color': accentColor }
             }
@@ -916,6 +921,15 @@ const TopologyViewer = {
                         label = labels.join('\n');
                     }
 
+                    // Dashed only when every connection, seen from both
+                    // ends, came from a routing table. Maps without
+                    // "protocols" (older SC2) stay solid.
+                    const ROUTING = ['bgp', 'ospf', 'eigrp'];
+                    const protos = [...(peerData.protocols || [])];
+                    const back = ((data[peerName] || {}).peers || {})[deviceName];
+                    if (back) protos.push(...(back.protocols || []));
+                    const routing = protos.length > 0 && protos.every(p => ROUTING.includes(p));
+
                     elements.push({
                         group: 'edges',
                         data: {
@@ -923,7 +937,9 @@ const TopologyViewer = {
                             source: deviceName,
                             target: peerName,
                             label: label,
-                            connectionCount: connections.length
+                            connectionCount: connections.length,
+                            routing: routing,
+                            protocols: [...new Set(protos)].join('/')
                         }
                     });
                 }

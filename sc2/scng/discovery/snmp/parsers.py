@@ -257,16 +257,31 @@ def decode_port_id(subtype: int, value: Any) -> str:
 # String Decoding
 # =============================================================================
 
+# SNMPv2 varbind exception values (RFC 3416). A GET for an OID the agent does
+# not implement returns one of these as the VALUE, and prettyPrint() renders
+# it as prose ("No Such Object currently exists at this OID") - which would
+# otherwise be stored as a model, serial or sysName.
+_SNMP_EXCEPTION_TYPES = ('NoSuchObject', 'NoSuchInstance', 'EndOfMibView')
+
+
+def is_snmp_exception(value: Any) -> bool:
+    """True for noSuchObject / noSuchInstance / endOfMibView varbind values."""
+    return type(value).__name__ in _SNMP_EXCEPTION_TYPES
+
+
 def decode_string(value: Any) -> str:
     """
     Safely convert SNMP value to string.
     
     Handles pysnmp OctetString, DisplayString, and other types.
-    Strips null bytes and control characters.
+    Strips null bytes and control characters. SNMPv2 exception values
+    (noSuchObject etc.) decode to "" - they mean "no data", not text.
     
     Returns:
         Clean string value
     """
+    if value is None or is_snmp_exception(value):
+        return ""
     try:
         if hasattr(value, 'prettyPrint'):
             result = value.prettyPrint()
@@ -584,6 +599,40 @@ def parse_cdp_capabilities(cap_value: int) -> list:
         capabilities.append('repeater')
     
     return capabilities
+
+
+# LldpSystemCapabilitiesMap (LLDP-MIB / LLDP-V2-MIB) is SNMP BITS: bit 0 is
+# the MOST significant bit of the first octet (RFC 2578 7.1.4), so 0x28 0x00
+# is bits 2 and 4 - bridge, router. Bits 8-10 exist only in LLDP-V2.
+_LLDP_CAP_BITS = (
+    'other', 'repeater', 'bridge', 'wlan-ap', 'router', 'telephone', 'docsis',
+    'station', 'c-vlan', 's-vlan', 'two-port-mac-relay',
+)
+
+
+def decode_lldp_capabilities(value: Any) -> str:
+    """
+    Decode an lldpRemSysCapSupported/Enabled BITS value to "bridge, router".
+
+    Returns "" when the agent sent nothing or an SNMP exception value.
+    """
+    if value is None or is_snmp_exception(value):
+        return ""
+    try:
+        if hasattr(value, 'asOctets'):
+            octets = value.asOctets()
+        elif isinstance(value, (bytes, bytearray)):
+            octets = bytes(value)
+        else:
+            return decode_string(value)
+    except Exception:
+        return ""
+    names = []
+    for bit, name in enumerate(_LLDP_CAP_BITS):
+        byte, pos = divmod(bit, 8)
+        if byte < len(octets) and octets[byte] & (0x80 >> pos):
+            names.append(name)
+    return ', '.join(names)
 
 
 def parse_lldp_capabilities(cap_value: int) -> list:

@@ -1,0 +1,34 @@
+admin@wan3> show ospf neighbor | no-more
+
+admin@wan3> show bgp summary | no-more
+Groups: 2 Peers: 3 Down peers: 1
+Table          Tot Paths  Act Paths Suppressed    History Damp State    Pending
+inet.0
+                      44         43          0          0          0          0
+Peer                     AS      InPkt     OutPkt    OutQ   Flaps Last Up/Dwn State|#Active/Received/Accepted/Damped...
+192.168.250.13        65000         83         75       0       0       35:14 40/41/41/0           0/0/0/0
+192.168.253.2         65301         85         80       0       0       36:45 2/2/2/0              0/0/0/0
+10.99.99.1            65999          0          0       0       1  1d 2:03:04 Active
+
+admin@wan3> show interfaces terse | no-more
+Interface               Admin Link Proto    Local                 Remote
+ge-0/0/0                up    down
+ge-0/0/1                up    down
+ge-0/0/2                up    up
+ge-0/0/2.0              up    up   inet     192.168.253.1/30
+                                   multiservice
+ge-0/0/3                up    up
+ge-0/0/3.0              up    up   inet     192.168.250.14/30
+                                   inet6    fe80::5254:ff:fe12:3403/64
+                                   multiservice
+em1                     up    up
+em1.0                   up    up   inet     10.0.0.4/8
+                                            128.0.0.1/2
+                                            128.0.0.4/2
+lo0                     up    up
+lo0.0                   up    up   inet     192.168.255.50      --> 0/0
+lo0.16384               up    up   inet     127.0.0.1           --> 0/0
+fxp0                    up    up
+fxp0.0                  up    up   inet     10.10.10.53/24
+
+admin@wan3>

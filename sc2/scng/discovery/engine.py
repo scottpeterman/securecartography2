@@ -81,6 +81,15 @@ from .snmp import (
 # Import SSH collector
 from .ssh import SSHCollector
 
+# Routing-neighbor discovery (BGP/OSPF/EIGRP across links CDP/LLDP miss)
+from .routing import (
+    ROUTING_PROTOCOLS,
+    build_routing_neighbors,
+    fill_neighbor_addresses,
+    get_routing_snmp,
+    resolve_routing_neighbors,
+)
+
 # Import event system
 from .events import (
     EventEmitter, EventCallback, EventType, LogLevel,
@@ -218,10 +227,12 @@ def extract_platform(sys_descr: str, vendor: str = None) -> str:
         model = "Cisco"
         if 'IOS-XE' in sys_descr or 'IOS XE' in sys_descr or 'IOSXE' in sys_descr:
             model = "Cisco IOS-XE"
+        elif 'vios_l2' in sys_descr.lower():
+            # IOSvL2 is the virtual SWITCH; its hardware reports as "IOSv",
+            # the router image, so the image name is the only discriminator.
+            model = "Cisco IOSvL2"
         elif 'IOSv' in sys_descr or 'VIOS' in sys_descr:
             model = "Cisco IOSv"
-        elif 'vios_l2' in sys_descr:
-            model = "Cisco IOS"
 
         # Try multiple version formats
         # SNMP: "Version 15.6(2)T,"
@@ -407,6 +418,7 @@ class DiscoveryEngine:
         hosts_file: Optional[Path] = None,
         jump_config: Optional[Path] = None,
         device_deadline: float = 300.0,
+        routing_neighbors: bool = False,
     ):
         """
         Initialize discovery engine.
@@ -427,6 +439,11 @@ class DiscoveryEngine:
             hosts_file: Path to hosts-format file for name→IP resolution.
                         Checked before DNS when resolving neighbor hostnames.
                         Format: IP  shortname  FQDN  # optional comment
+            routing_neighbors: Also collect interface addresses and the
+                        BGP/OSPF/EIGRP neighbor tables, and crawl routing
+                        peers on links where no CDP/LLDP neighbor was seen
+                        (mixed-vendor networks). Adds a few commands/walks
+                        per device.
         """
         self.vault = vault
         self.snmp_engine = snmp_engine or SnmpEngine()
@@ -438,6 +455,7 @@ class DiscoveryEngine:
         # walks, SSH collection, DNS-fallback retries). A catch-all so no
         # single device can stall a depth; <= 0 disables it.
         self.device_deadline = float(device_deadline or 0)
+        self.routing_neighbors = bool(routing_neighbors)
 
         # Jump-host routing. Built once here rather than per device so the
         # config is validated (and a bad jump name fails) at startup, and so
@@ -483,6 +501,7 @@ class DiscoveryEngine:
         # When a credential works for an IP, remember it for the subnet
         self._subnet_preferences: Dict[str, Tuple[str, str]] = {}
         self._ssh_blocked: Dict[str, str] = {}  # target -> why SSH cannot work (2FA, unreachable)
+        self._ssh_errors: Dict[str, str] = {}   # target -> last SSH credential-test error
 
         # Legacy cache for backward compatibility (IP -> full credential result)
         self._credential_cache: Dict[str, tuple] = {}
@@ -619,6 +638,10 @@ class DiscoveryEngine:
             device.sys_name,
             device.fqdn,
         ]
+        # Interface addresses (routing-neighbor mode): a routing peer seen
+        # by its link address must not re-dial a device already discovered
+        # by another address.
+        identifiers.extend(a.ip for a in (device.ip_addresses or []))
         for ident in identifiers:
             if ident:
                 self._claimed.add(self._normalize_identifier(ident))
@@ -639,7 +662,10 @@ class DiscoveryEngine:
         self._not_dialed: Dict[str, Tuple[str, str]] = {}  # key -> (reason, from)
         self._excluded_by_pattern: Dict[str, int] = {}
         self._dns_fallback_hits = 0
+        self._alt_targets: Dict[str, List[str]] = {}  # crawl target -> fallback IPs (router-id)
+        self._routing_queued = 0
         self._ssh_blocked.clear()
+        self._ssh_errors.clear()
         self.events.reset_stats()
 
     # =========================================================================
@@ -846,6 +872,7 @@ class DiscoveryEngine:
                 return True
         except Exception as e:
             from ..reachssh import SecondFactorRequired, TargetUnreachable
+            self._ssh_errors[target] = f"{type(e).__name__}: {e}"
             if isinstance(e, (SecondFactorRequired, TargetUnreachable)):
                 # Not a credential problem: other credentials would hit the
                 # same prompt or the same unreachable path.
@@ -935,34 +962,35 @@ class DiscoveryEngine:
             jump and self._subnet_preferences[subnet][1] == 'snmp'
         ):
             pref_name, pref_proto = self._subnet_preferences[subnet]
-            self._vprint(f"Using subnet preference: {pref_name} ({pref_proto})", 3)
+            self._vprint(f"Trying subnet preference: {pref_name} ({pref_proto})", 3)
 
-            # Get the preferred credential
+            # The preference is a hint, not a guarantee: a /24 can mix devices
+            # with and without SNMP (a loopback /24 always does). Test it with
+            # one probe; on failure fall through to the full credential list,
+            # which still reaches SSH.
             info = self.vault.get_credential_info(name=pref_name)
             if info:
                 if pref_proto == 'snmp':
+                    cred = None
                     if info.credential_type == CredentialType.SNMP_V2C:
                         cred = self.vault.get_snmpv2c_credential(name=pref_name)
-                        if cred:
-                            auth = self._build_auth(cred)
-                            if auth:
-                                result = (auth, pref_name, 'snmp')
-                                self._credential_cache[target] = result
-                                return result
                     elif info.credential_type == CredentialType.SNMP_V3:
                         cred = self.vault.get_snmpv3_credential(name=pref_name)
-                        if cred:
-                            auth = self._build_auth(cred)
-                            if auth:
-                                result = (auth, pref_name, 'snmp')
-                                self._credential_cache[target] = result
-                                return result
-                elif pref_proto == 'ssh':
+                    auth = self._build_auth(cred) if cred else None
+                    if auth and await self._test_snmp_credential(target, pref_name, auth):
+                        result = (auth, pref_name, 'snmp')
+                        self._credential_cache[target] = result
+                        return result
+                elif pref_proto == 'ssh' and target not in self._ssh_blocked:
                     cred = self.vault.get_ssh_credential(name=pref_name)
-                    if cred:
+                    if cred and await self._test_ssh_credential(target, cred, jump):
                         result = (cred, pref_name, 'ssh')
                         self._credential_cache[target] = result
                         return result
+            self._vprint(f"Subnet preference {pref_name} failed for {target}; trying all credentials", 3)
+            tried_pref = pref_name
+        else:
+            tried_pref = None
 
         # Get credential list
         if credential_names:
@@ -976,6 +1004,8 @@ class DiscoveryEngine:
         if jump:
             self._vprint(f"{target}: routed via {jump.describe()}, skipping SNMP", 2)
         for cred_name in ([] if jump else cred_list):
+            if cred_name == tried_pref:
+                continue
             info = self.vault.get_credential_info(name=cred_name)
             if not info:
                 continue
@@ -1007,6 +1037,8 @@ class DiscoveryEngine:
 
         # Fall back to SSH
         for cred_name in cred_list:
+            if cred_name == tried_pref:
+                continue
             info = self.vault.get_credential_info(name=cred_name)
             if not info or info.credential_type != CredentialType.SSH:
                 continue
@@ -1024,6 +1056,32 @@ class DiscoveryEngine:
                 return result
 
         return None
+
+    # =========================================================================
+    # Routing-neighbor discovery
+    # =========================================================================
+
+    def _apply_routing(self, device: Device, addrs: list, peers: list) -> None:
+        """Store the routing tables and add neighbors for uncovered links."""
+        device.ip_addresses = list(addrs or [])
+        device.routing_peers = list(peers or [])
+        filled = fill_neighbor_addresses(
+            device.neighbors, device.routing_peers, device.ip_addresses,
+            self._normalize_interface,
+        )
+        if filled:
+            self._vprint(f"{filled} CDP/LLDP neighbor(s) given an address from the routing table", 2)
+        new = build_routing_neighbors(
+            device.neighbors, device.routing_peers, device.ip_addresses,
+            self._normalize_interface,
+        )
+        for n in new:
+            device.add_neighbor(n)
+        if new:
+            self._vprint(
+                f"{len(new)} routing neighbor(s) on links without CDP/LLDP: "
+                + ", ".join(f"{n.protocol.value}:{n.local_interface}->{n.remote_ip}" for n in new), 2
+            )
 
     # =========================================================================
     # SSH Fallback Discovery
@@ -1081,6 +1139,7 @@ class DiscoveryEngine:
                         hostname if not is_ip_address(hostname)
                         else getattr(self, "_target_names", {}).get(device_ip)
                     ),
+                    collect_routing=self.routing_neighbors,
                 )
             )
 
@@ -1143,6 +1202,11 @@ class DiscoveryEngine:
                         if normalized_neighbor:
                             neighbor.remote_device = normalized_neighbor
                     device.add_neighbor(neighbor)
+
+                if self.routing_neighbors:
+                    self._apply_routing(
+                        device, ssh_result.ip_addresses, ssh_result.routing_peers
+                    )
 
                 device.discovery_success = True
                 device.discovery_duration_ms = ssh_result.duration_ms
@@ -1405,6 +1469,8 @@ class DiscoveryEngine:
                     f"SSH: {self._ssh_blocked[device_ip]}"
                     if device_ip in self._ssh_blocked
                     else "No working SNMP or SSH credential found"
+                    + (f" (last SSH error: {self._ssh_errors[device_ip]})"
+                       if device_ip in self._ssh_errors else "")
                 ],
                 depth=depth,
             )
@@ -1474,7 +1540,8 @@ class DiscoveryEngine:
         try:
             entity_info = await get_entity_info(
                 device_ip, auth, self.snmp_engine,
-                timeout=self.default_timeout, verbose=self.verbose
+                timeout=self.default_timeout, verbose=self.verbose,
+                vendor=device.vendor,
             )
             if entity_info.get('supported'):
                 # Keep the whole record - chassis/stack/module rows, revs,
@@ -1558,6 +1625,18 @@ class DiscoveryEngine:
         except Exception as e:
             device.discovery_errors.append(f"LLDP collection failed: {e}")
 
+        # Routing neighbors (ipAddrTable / ospfNbrTable / bgpPeerTable)
+        if self.routing_neighbors:
+            self._vprint("Collecting routing neighbors...", 2)
+            try:
+                addrs, peers = await get_routing_snmp(
+                    device_ip, auth, interface_dict, self.snmp_engine,
+                    timeout=self.default_timeout, verbose=self.verbose,
+                )
+                self._apply_routing(device, addrs, peers)
+            except Exception as e:
+                device.discovery_errors.append(f"Routing neighbor collection failed: {e}")
+
         # Calculate duration
         device.discovery_duration_ms = (datetime.now() - start_time).total_seconds() * 1000
 
@@ -1623,6 +1702,16 @@ class DiscoveryEngine:
                 [n.to_dict() for n in device.lldp_neighbors]
             )
 
+        if device.routing_peers or device.ip_addresses:
+            await self._write_json_file(
+                device_dir / 'routing.json',
+                {
+                    'ip_addresses': [a.to_dict() for a in device.ip_addresses],
+                    'routing_peers': [p.to_dict() for p in device.routing_peers],
+                    'neighbors': [n.to_dict() for n in device.routing_neighbors],
+                },
+            )
+
     # =========================================================================
     # Crawl
     # =========================================================================
@@ -1679,6 +1768,34 @@ class DiscoveryEngine:
             device = await self.discover_device(target=target, domains=domains, depth=depth)
             if device.discovery_success:
                 return device
+
+        # Hosts-file fallback: the advertised address failed but the neighbor
+        # gave a name the operator mapped (typically to a management
+        # loopback). Honored under --no-dns too - it is not DNS.
+        if by_ip and name and name != target:
+            hosts_ip = self._resolve_from_hosts(name)
+            if hosts_ip and hosts_ip != target and not self._is_claimed(hosts_ip):
+                self._try_claim(hosts_ip)
+                self._target_names.setdefault(hosts_ip, name)
+                self._log(f"{name}: {target} failed; retrying via hosts file -> {hosts_ip}",
+                          LogLevel.INFO, name)
+                alt = await self.discover_device(target=hosts_ip, domains=domains, depth=depth)
+                if alt.discovery_success:
+                    return alt
+
+        # Router-id fallback: the advertised/link address failed (filtered or
+        # not routed from here) but a routing table named the peer's
+        # router-id, usually its loopback.
+        for alt_ip in getattr(self, "_alt_targets", {}).get(target, []):
+            if self._is_claimed(alt_ip):
+                continue
+            self._try_claim(alt_ip)
+            self._target_names.setdefault(alt_ip, name)
+            self._log(f"{name}: {target} failed; retrying via router-id {alt_ip}",
+                      LogLevel.INFO, name)
+            alt = await self.discover_device(target=alt_ip, domains=domains, depth=depth)
+            if alt.discovery_success:
+                return alt
 
         # DNS fallback: the advertised management IP failed (or can never
         # work), but the neighbor also gave us a name. Try what DNS says
@@ -1827,6 +1944,15 @@ class DiscoveryEngine:
                 cancel_wait.cancel()
 
             devices = await gathered
+
+            # Routing mode: claim every interface address of this depth's
+            # devices before queuing anyone's neighbors, so a sibling seen
+            # from another device by a second link address is not re-dialed.
+            if self.routing_neighbors:
+                for d in devices:
+                    if isinstance(d, Device) and d.discovery_success:
+                        for a in d.ip_addresses or []:
+                            self._claimed.add(self._normalize_identifier(a.ip))
 
             # Process results and collect next batch
             next_batch: List[Tuple[str, int]] = []
@@ -2015,6 +2141,27 @@ class DiscoveryEngine:
                                 if device_name and device_name != dedup_key:
                                     self._try_claim(device_name)
 
+                                # Router-id fallback target. Routing neighbors
+                                # carry it; a CDP/LLDP neighbor whose advertised
+                                # address is also a routing peer gets it from
+                                # this device's peer table (LLDP often advertises
+                                # the link address, unreachable from here).
+                                rid = neighbor.remote_router_id
+                                if not rid and neighbor_ip:
+                                    rid = next((p.router_id for p in device.routing_peers
+                                                if p.peer_ip == neighbor_ip and p.router_id), None)
+                                if rid and rid != crawl_target and is_ip_address(rid):
+                                    self._alt_targets[crawl_target] = [rid]
+
+                                if neighbor.protocol in ROUTING_PROTOCOLS:
+                                    self._routing_queued += 1
+                                    self._log(
+                                        f"{device.hostname}: {neighbor.protocol.value.upper()} "
+                                        f"neighbor {crawl_target} on {neighbor.local_interface} "
+                                        f"(no CDP/LLDP on that link) - queued",
+                                        LogLevel.INFO, device.hostname,
+                                    )
+
                                 # Emit neighbor queued event
                                 self.events.neighbor_queued(
                                     target=crawl_target,
@@ -2095,6 +2242,12 @@ class DiscoveryEngine:
                 final=True,
             )
 
+        if self.routing_neighbors and self._routing_queued:
+            self._log(
+                f"Routing neighbors queued {self._routing_queued} device(s) "
+                f"not reachable through CDP/LLDP", LogLevel.INFO,
+            )
+
         if self._dns_fallback_hits:
             self._log(
                 f"DNS fallback reached {self._dns_fallback_hits} device(s) whose "
@@ -2164,6 +2317,14 @@ class DiscoveryEngine:
         # Get canonical name for a device
         def get_canonical_name(device: Device) -> str:
             return device.sys_name or device.hostname or device.ip_address
+
+        # Name the far end of routing-protocol neighbors from the address
+        # tables of everything discovered so far (idempotent per call).
+        resolve_routing_neighbors(devices, get_canonical_name)
+
+        # Junos advertises its LLDP port ID as the SNMP ifIndex by default
+        # ("516" for ge-0/0/2); name those ports from the peer's own data.
+        self._resolve_numeric_ports(devices)
 
         # Build set of discovered device canonical names
         discovered_devices: Set[str] = set()
@@ -2381,22 +2542,76 @@ class DiscoveryEngine:
                 elif not peer_platform and neighbor.remote_description:
                     peer_platform = extract_platform(neighbor.remote_description)
 
+                peer_ip = neighbor.remote_ip
+                if neighbor.protocol in ROUTING_PROTOCOLS and peer_name in device_info:
+                    peer_ip = device_info[peer_name].ip_address or peer_ip
+
                 if canonical_peer not in peer_connections:
                     peer_connections[canonical_peer] = {
-                        "ip": neighbor.remote_ip,
+                        "ip": peer_ip,
                         "platform": peer_platform or "Unknown",
-                        "connections": []
+                        "connections": [],
+                        # Parallel to connections: how each link was learned
+                        # (cdp/lldp/bgp/ospf/eigrp). Separate key so the
+                        # [local, remote] pairs keep their shape for every
+                        # existing consumer.
+                        "protocols": [],
                     }
 
                 # Add validated connection
                 conn = [local_if, remote_if]
                 peer_connections[canonical_peer]["connections"].append(conn)
+                peer_connections[canonical_peer]["protocols"].append(neighbor.protocol.value)
                 used_local_interfaces.add(local_if)
 
             node["peers"] = peer_connections
             topology[canonical_name] = node
 
         return topology
+
+    @staticmethod
+    def _short(name: Optional[str]) -> str:
+        return (name or "").strip().lower().rstrip(".").split(".", 1)[0]
+
+    def _resolve_numeric_ports(self, devices: List[Device]) -> int:
+        """
+        Replace a CDP/LLDP remote port that is a bare ifIndex with its name.
+
+        Sources, in order: the peer's interface table (SNMP-collected peers,
+        exact ifIndex match), then the peer's own CDP/LLDP entry pointing
+        back at this device - used only when there is exactly one, so
+        parallel links are never guessed. Idempotent; returns the count.
+        """
+        by_name: Dict[str, Device] = {}
+        for d in devices:
+            for n in (d.hostname, d.sys_name, d.fqdn):
+                if n:
+                    by_name.setdefault(self._short(n), d)
+
+        fixed = 0
+        for d in devices:
+            me = {self._short(x) for x in (d.hostname, d.sys_name, d.fqdn) if x}
+            for n in d.neighbors:
+                port = (n.remote_interface or "").strip()
+                if not port.isdigit() or n.protocol not in (NeighborProtocol.CDP, NeighborProtocol.LLDP):
+                    continue
+                peer = by_name.get(self._short(n.remote_device))
+                if peer is None:
+                    continue
+                name = None
+                iface = peer.interface_by_index.get(int(port))
+                if iface and iface.name:
+                    name = iface.name
+                else:
+                    back = [m.local_interface for m in peer.neighbors
+                            if m.protocol in (NeighborProtocol.CDP, NeighborProtocol.LLDP)
+                            and self._short(m.remote_device) in me and m.local_interface]
+                    if len(set(back)) == 1:
+                        name = back[0]
+                if name:
+                    n.remote_interface = name
+                    fixed += 1
+        return fixed
 
     def _build_node_metadata(self, device: Device) -> Dict[str, Any]:
         """

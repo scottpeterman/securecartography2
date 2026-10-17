@@ -40,6 +40,7 @@ from pysnmp.hlapi.v3arch.asyncio import SnmpEngine
 from ...oids import ENTITY
 from ..walker import SNMPWalker, AuthData
 from ..parsers import decode_string, decode_int
+from ...models import DeviceVendor
 
 
 # entPhysicalClass values (ENTITY-MIB PhysicalClass TEXTUAL-CONVENTION).
@@ -182,6 +183,7 @@ async def get_entity_info(
     timeout: float = 5.0,
     verbose: bool = False,
     max_chassis: int = 16,
+    vendor: Optional[DeviceVendor] = None,
 ) -> Dict[str, Any]:
     """
     Collect physical inventory identity from ENTITY-MIB.
@@ -195,6 +197,8 @@ async def get_entity_info(
         max_chassis: Cap on rows fetched, so a device that reports an
                      unreasonable number of chassis entries cannot turn this
                      into an unbounded sequence of GETs
+        vendor: Detected vendor. The jnxBoxAnatomy fallback runs only for
+                Juniper or an unknown vendor; elsewhere it is a wasted GET.
 
     Returns:
         Dict with primary-chassis identity plus the full chassis list:
@@ -224,6 +228,12 @@ async def get_entity_info(
         if verbose:
             print(f"  [entity] {msg}")
 
+    async def _fallback(result):
+        if vendor not in (None, DeviceVendor.UNKNOWN, DeviceVendor.JUNIPER):
+            _vprint(f"No ENTITY-MIB data; skipping jnxBoxAnatomy on {vendor.value}")
+            return result
+        return await _try_juniper_fallback(walker, target, auth, result, _vprint)
+
     result: Dict[str, Any] = {
         'supported': False,
         'source': None,   # 'entity-mib' | 'jnx-box-anatomy'
@@ -243,11 +253,11 @@ async def get_entity_info(
         class_rows = await walker.walk(target, ENTITY.PHYS_CLASS, auth)
     except Exception as e:
         _vprint(f"entPhysicalClass walk failed: {e}")
-        return await _try_juniper_fallback(walker, target, auth, result, _vprint)
+        return await _fallback(result)
 
     if not class_rows:
         _vprint("No entPhysical data - device does not support ENTITY-MIB")
-        return await _try_juniper_fallback(walker, target, auth, result, _vprint)
+        return await _fallback(result)
 
     classes: Dict[int, int] = {}
     for oid, value in class_rows:
@@ -270,7 +280,7 @@ async def get_entity_info(
 
     if not candidates:
         _vprint("No chassis or module rows found")
-        return await _try_juniper_fallback(walker, target, auth, result, _vprint)
+        return await _fallback(result)
 
     if len(candidates) > max_chassis:
         _vprint(f"Capping {len(candidates)} candidate rows at {max_chassis}")
@@ -309,7 +319,7 @@ async def get_entity_info(
 
     if not entries:
         _vprint("Candidate rows carried no model or serial")
-        return await _try_juniper_fallback(walker, target, auth, result, _vprint)
+        return await _fallback(result)
 
     # Primary chassis: the row contained in nothing (entPhysicalContainedIn 0)
     # is the physical root. Stack members and modules report a parent, so this

@@ -159,6 +159,13 @@ Examples:
         help='Output JSON file'
     )
     device_parser.add_argument(
+        '--routing-neighbors',
+        action='store_true',
+        dest='routing_neighbors',
+        help='Also read BGP/OSPF/EIGRP neighbor tables and crawl routing peers on '
+             'links with no CDP/LLDP neighbor (mixed-vendor networks; slower)',
+    )
+    device_parser.add_argument(
         '--no-dns',
         action='store_true',
         dest='no_dns',
@@ -208,6 +215,13 @@ Examples:
         '-v', '--verbose',
         action='store_true',
         help='Enable verbose output'
+    )
+    crawl_parser.add_argument(
+        '--routing-neighbors',
+        action='store_true',
+        dest='routing_neighbors',
+        help='Also read BGP/OSPF/EIGRP neighbor tables and crawl routing peers on '
+             'links with no CDP/LLDP neighbor (mixed-vendor networks; slower)',
     )
     crawl_parser.add_argument(
         '--no-dns',
@@ -393,6 +407,10 @@ async def cmd_test(args) -> int:
     print(f"Interfaces:   {len(device.interfaces)}")
     print(f"CDP Neighbors: {len(device.cdp_neighbors)}")
     print(f"LLDP Neighbors: {len(device.lldp_neighbors)}")
+    if device.routing_peers:
+        up = sum(1 for p in device.routing_peers if p.established)
+        print(f"Routing Peers: {len(device.routing_peers)} ({up} up), "
+              f"{len(device.routing_neighbors)} on links without CDP/LLDP")
     print(f"Duration:     {device.discovery_duration_ms:.0f}ms")
 
     if device.discovery_errors:
@@ -405,7 +423,8 @@ async def cmd_test(args) -> int:
         print(f"\nNeighbors:")
         for n in device.neighbors:
             proto = n.protocol.value.upper()
-            print(f"  [{proto}] {n.local_interface} -> {n.remote_device} ({n.remote_interface})")
+            print(f"  [{proto}] {n.local_interface} -> {n.remote_device or n.remote_ip} "
+                  f"({n.remote_interface or n.remote_description or '?'})")
             if n.remote_ip:
                 print(f"         IP: {n.remote_ip}")
 
@@ -478,6 +497,7 @@ async def cmd_device(args) -> int:
         event_emitter=emitter,
         hosts_file=getattr(args, 'hosts_file', None),
         jump_config=getattr(args, 'jump_config', None),
+        routing_neighbors=getattr(args, 'routing_neighbors', False),
     )
 
     # Discover
@@ -507,13 +527,18 @@ async def cmd_device(args) -> int:
     print(f"Interfaces:   {len(device.interfaces)}")
     print(f"CDP Neighbors: {len(device.cdp_neighbors)}")
     print(f"LLDP Neighbors: {len(device.lldp_neighbors)}")
+    if device.routing_peers:
+        up = sum(1 for p in device.routing_peers if p.established)
+        print(f"Routing Peers: {len(device.routing_peers)} ({up} up), "
+              f"{len(device.routing_neighbors)} on links without CDP/LLDP")
     print(f"Duration:     {device.discovery_duration_ms:.0f}ms")
 
     if device.neighbors:
         print(f"\nNeighbors:")
         for n in device.neighbors:
             proto = n.protocol.value.upper()
-            print(f"  [{proto}] {n.local_interface} -> {n.remote_device}")
+            print(f"  [{proto}] {n.local_interface} -> {n.remote_device or n.remote_ip}"
+                  + (f" ({n.remote_description})" if not n.remote_device and n.remote_description else ""))
             if n.remote_ip:
                 print(f"         IP: {n.remote_ip}")
 
@@ -599,6 +624,7 @@ async def cmd_crawl(args) -> int:
         hosts_file=getattr(args, 'hosts_file', None),
         jump_config=getattr(args, 'jump_config', None),
         device_deadline=getattr(args, 'device_deadline', 300.0),
+        routing_neighbors=getattr(args, 'routing_neighbors', False),
     )
 
     # Print configuration (unless JSON mode)

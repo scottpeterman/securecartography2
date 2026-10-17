@@ -1,0 +1,20 @@
+wan2#terminal length 0
+wan2#show ip ospf neighbor
+wan2#show ip bgp summary
+BGP summary information for VRF default
+Router identifier 192.168.255.3, local AS number 65200
+Neighbor Status Codes: m - Under maintenance
+  Neighbor         V AS           MsgRcvd   MsgSent  InQ OutQ  Up/Down State   PfxRcd PfxAcc
+  192.168.250.5    4 65000            108       109    0    0 01:23:33 Estab   34     34
+  192.168.250.17   4 65100            100       101    0    0 01:20:01 Estab   20     20
+wan2#show ip interface brief
+                                                                        Address
+Interface         IP Address            Status      Protocol         MTU    Owner
+----------------- --------------------- ----------- ------------- ---------- -------
+Ethernet1         10.2.0.0/31           up          up              1500
+Ethernet2         10.2.0.2/31           up          up              1500
+Ethernet3         192.168.250.6/30      up          up              1500
+Ethernet4         192.168.250.18/30     up          up              1500
+Loopback0         192.168.255.3/32      up          up             65535
+Management1       unassigned            up          up              1500
+wan2#
