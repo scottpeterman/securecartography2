@@ -645,22 +645,10 @@ class DrawioExporter:
         root: ET.Element,
         source_id: str,
         target_id: str,
-        connection: Connection
+        connections: List[Connection]
     ) -> None:
-        """Add an edge element to the diagram, or append to existing edge label."""
+        """Add one edge cell per node pair, one label line per connection."""
         edge_key = tuple(sorted([source_id, target_id]))
-        conn_label = f"{connection.local_port} → {connection.remote_port}"
-
-        if edge_key in self.edge_id_map:
-            # Edge already exists — append this connection to its label
-            cell_id = self.edge_id_map[edge_key]
-            for cell in root.iter("mxCell"):
-                if cell.get("id") == cell_id:
-                    existing = cell.get("value", "")
-                    cell.set("value", f"{existing}&#xa;{conn_label}")
-                    break
-            return
-
         cell_id = self._get_next_id()
         self.edge_id_map[edge_key] = cell_id
 
@@ -672,11 +660,61 @@ class DrawioExporter:
         cell.set("style", self.layout_manager.get_edge_style())
         cell.set("edge", "1")
 
-        cell.set("value", conn_label)
+        # Edge style is html=1, so line breaks must be <br>, not newline entities
+        cell.set("value", "<br>".join(
+            f"{c.local_port} ↔ {c.remote_port}" for c in connections
+        ))
 
         geometry = ET.SubElement(cell, "mxGeometry")
         geometry.set("relative", "1")
         geometry.set("as", "geometry")
+
+    def _collect_edges(
+        self,
+        data: Dict
+    ) -> List[Tuple[str, str, List[Connection]]]:
+        """
+        Merge connections for each node pair, seen from both ends.
+
+        Each link is normally reported by both peers (A: a1 -> b1, B: b1 -> a1).
+        The first side seen sets the edge orientation; connections from the
+        other side are flipped into that orientation and deduplicated.
+        """
+        merged: Dict[tuple, Dict] = {}
+
+        for source_name, source_data in data.items():
+            if 'peers' not in source_data or source_name not in self.node_id_map:
+                continue
+            for target_name, peer_data in source_data['peers'].items():
+                if target_name not in self.node_id_map or target_name == source_name:
+                    continue
+
+                key = tuple(sorted([source_name, target_name]))
+                entry = merged.get(key)
+                if entry is None:
+                    entry = {'src': source_name, 'tgt': target_name,
+                             'seen': set(), 'conns': []}
+                    merged[key] = entry
+
+                same_dir = (entry['src'] == source_name)
+                for conn in peer_data.get('connections', []):
+                    if not conn or len(conn) < 2:
+                        continue
+                    local_port, remote_port = conn[0], conn[1]
+                    if same_dir:
+                        a, b = local_port, remote_port
+                    else:
+                        a, b = remote_port, local_port
+                    dedupe = (str(a).strip().lower(), str(b).strip().lower())
+                    if dedupe in entry['seen']:
+                        continue
+                    entry['seen'].add(dedupe)
+                    entry['conns'].append(Connection(a, b))
+
+        return [
+            (e['src'], e['tgt'], e['conns'])
+            for e in merged.values() if e['conns']
+        ]
 
     def export(
         self,
@@ -724,20 +762,14 @@ class DrawioExporter:
                 node_data = data[node_id]
                 self._add_node(cell_root, node_id, node_data, x, y)
 
-        # Add edges
-        for source_id, source_data in data.items():
-            if 'peers' not in source_data:
-                continue
-            for target_id, peer_data in source_data['peers'].items():
-                if source_id in self.node_id_map and target_id in self.node_id_map:
-                    for local_port, remote_port in peer_data.get('connections', []):
-                        connection = Connection(local_port, remote_port)
-                        self._add_edge(
-                            cell_root,
-                            self.node_id_map[source_id],
-                            self.node_id_map[target_id],
-                            connection
-                        )
+        # Add edges (one cell per node pair, both directions merged)
+        for source_name, target_name, connections in self._collect_edges(data):
+            self._add_edge(
+                cell_root,
+                self.node_id_map[source_name],
+                self.node_id_map[target_name],
+                connections
+            )
 
         # Write file
         xml_str = ET.tostring(mxfile_root, encoding='unicode')

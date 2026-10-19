@@ -11,13 +11,17 @@ a few failures, excluded servers and neighbors beyond max depth.
 Nothing touches your real data: the vault, settings and jump-host file live
 in a throwaway SECCART2_HOME under the output directory.
 
-    python tools/demo_screenshots.py                    # both themes -> ./screenshots
-    python tools/demo_screenshots.py --theme dark --out shots
+    python tools/demo_screenshots.py                    # light theme -> ./screenshots
+    python tools/demo_screenshots.py --theme both --out shots
     QT_QPA_PLATFORM=offscreen python tools/demo_screenshots.py   # headless
 
 Output (per theme): main_crawling, main_complete, not_dialed, map_viewer,
-routing_links, device_card, jump_hosts (.png), plus demo_topology.drawio /
-.graphml.
+routing_links, device_card, device_neighbors, jump_hosts (.png), plus
+demo_topology.drawio / .graphml. If the draw.io desktop CLI (`drawio`) is on
+PATH, the export is also rendered to drawio_export.png.
+
+Core, WAN, firewall and spine uplinks are built as parallel links (2-4
+members), so the viewer and the Draw.io export show stacked port labels.
 
 Routing neighbors: the internet edge (Cisco ASR, CDP only) peers eBGP with the
 Juniper MX WAN routers (LLDP only), and DC1-DC2 run OSPF only - links no
@@ -42,7 +46,7 @@ from pathlib import Path
 
 ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
 ap.add_argument("--out", default="screenshots", help="output directory (default: ./screenshots)")
-ap.add_argument("--theme", choices=["dark", "light", "both"], default="both")
+ap.add_argument("--theme", choices=["dark", "light", "both"], default="light")
 ap.add_argument("--size", default="1600x1000", help="main window size WxH (default 1600x1000)")
 ap.add_argument("--speed", type=float, default=1.0, help="crawl pacing multiplier (lower = faster)")
 args = ap.parse_args()
@@ -83,6 +87,7 @@ from sc2.scng.creds.vault import CredentialVault                   # noqa: E402
 from sc2.scng.discovery.engine import DiscoveryEngine              # noqa: E402
 from sc2.scng.discovery.models import (                            # noqa: E402
     Device, DeviceVendor, DiscoveryProtocol, Interface, InterfaceStatus, Neighbor,
+    NeighborProtocol,
 )
 from sc2.scng.discovery.routing import IpInterfaceAddress, RoutingPeer   # noqa: E402
 from sc2.ui.main_window import MainWindow                          # noqa: E402
@@ -125,8 +130,10 @@ def add(name, kind, ip, site, fail=None):
     DEVICES[name] = dict(name=name, kind=kind, ip=ip, site=site, fail=fail)
 
 
-def link(a, b):
-    LINKS.append((a, b))
+def link(a, b, members=1):
+    """CDP/LLDP link; members > 1 gives parallel links (LAG members, ECMP)."""
+    for _ in range(members):
+        LINKS.append((a, b))
 
 
 def rlink(a, b, proto, asn_a=None, asn_b=None):
@@ -137,16 +144,16 @@ def build_network():
     # ---- DC1: core / WAN / firewall / 4 spines / 16 leaves / 16 access / OOB
     for i in (1, 2):
         add(f"core{i}.dc1", "core", f"10.1.0.{i}", "DC1 Hall A")
-    link("core1.dc1", "core2.dc1")
+    link("core1.dc1", "core2.dc1", members=4)
     add("wan1.dc1", "wan", "10.1.0.10", "DC1 Meet-Me Room")
     add("fw1.dc1", "fw", "10.1.0.20", "DC1 Hall A")
     for c in ("core1.dc1", "core2.dc1"):
-        link(c, "wan1.dc1")
-        link(c, "fw1.dc1")
+        link(c, "wan1.dc1", members=2)
+        link(c, "fw1.dc1", members=2)
     for s in range(1, 5):
         add(f"spine{s}.dc1", "spine", f"10.1.1.{s}", "DC1 Row 2")
-        link("core1.dc1", f"spine{s}.dc1")
-        link("core2.dc1", f"spine{s}.dc1")
+        link("core1.dc1", f"spine{s}.dc1", members=2)
+        link("core2.dc1", f"spine{s}.dc1", members=2)
     for l in range(1, 17):
         add(f"leaf{l}.dc1", "leaf", f"10.1.2.{l}", f"DC1 Row {3 + (l - 1) // 4}",
             fail="SNMP timeout; SSH authentication failed" if l == 11 else None)
@@ -180,8 +187,8 @@ def build_network():
     rlink("inet2.dc2", "transit-b", "bgp", 64700, 174)
     for i in (1, 2):
         add(f"core{i}.dc2", "nxcore", f"10.2.0.{i}", "DC2 Hall B")
-        link("wan1.dc2", f"core{i}.dc2")
-    link("core1.dc2", "core2.dc2")
+        link("wan1.dc2", f"core{i}.dc2", members=2)
+    link("core1.dc2", "core2.dc2", members=4)
     for l in range(1, 9):
         add(f"leaf{l}.dc2", "nxleaf", f"10.2.2.{l}", f"DC2 Row {1 + (l - 1) // 4}",
             fail="jump host bastion.dc2 could not reach 10.2.2.6:22" if l == 6 else None)
@@ -241,12 +248,15 @@ IFACES: dict = {}       # name -> [Interface]
 def wire():
     for a, b in LINKS:
         pa, pb = port(a), port(b)
+        # CDP only where both ends are Cisco; everything else is LLDP
+        both_cisco = all(KINDS[DEVICES[n]["kind"]][0] == "cisco" for n in (a, b))
+        proto = NeighborProtocol.CDP if both_cisco else NeighborProtocol.LLDP
         for me, my_if, peer, peer_if in ((a, pa, b, pb), (b, pb, a, pa)):
             pk = KINDS[DEVICES[peer]["kind"]]
             NEIGHBORS.setdefault(me, []).append(Neighbor(
                 local_interface=my_if, remote_device=peer, remote_ip=DEVICES[peer]["ip"],
                 remote_interface=peer_if, remote_platform=pk[2] or None,
-                remote_description=pk[1],
+                remote_description=pk[1], protocol=proto,
             ))
             IFACES.setdefault(me, []).append(Interface(
                 name=my_if, if_index=len(IFACES.get(me, [])) + 1,
@@ -332,6 +342,24 @@ def run_js(view, script):
             break
         wait(25)
     return result.get("r")
+
+
+def render_drawio(src: Path, dst: Path) -> None:
+    """Render the export with the draw.io desktop CLI, when it is installed."""
+    exe = shutil.which("drawio") or shutil.which("draw.io")
+    if not exe:
+        print("  (drawio CLI not found: drawio_export.png skipped)")
+        return
+    cmd = [exe, "--export", "--format", "png", "--scale", "1.5", "--border", "20",
+           "--output", str(dst), str(src)]
+    if os.name != "nt" and os.geteuid() == 0:
+        cmd.insert(1, "--no-sandbox")          # Electron refuses to run as root otherwise
+    try:
+        subprocess.run(cmd, check=True, timeout=180,
+                       stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+        print(f"  saved {dst.name}")
+    except (subprocess.SubprocessError, OSError) as e:
+        print(f"  (drawio render failed: {e})")
 
 
 # ======================================================================
@@ -456,6 +484,10 @@ def main():
                  "if(n.length){TopologyViewer.showNodeInfo(n.data());} })(); void 0")
     wait(1200)
     save(mv, "device_card")
+    run_js(view, "(function(){var t=document.querySelector('.dm-tab[data-pane=\\'neighbors\\']');"
+                 "if(t){t.click();} })(); void 0")
+    wait(600)
+    save(mv, "device_neighbors")
     run_js(view, "TopologyViewer.hideNodeInfo && TopologyViewer.hideNodeInfo(); void 0")
 
     # Exports (open these in draw.io / yEd for the remaining shots)
@@ -466,6 +498,7 @@ def main():
         DrawioExporter().export(topo, OUT / "demo_topology.drawio")
         GraphMLExporter().export(topo, OUT / "demo_topology.graphml")
         print("  saved demo_topology.drawio / .graphml")
+        render_drawio(OUT / "demo_topology.drawio", OUT / "drawio_export.png")
     except Exception as e:  # exporters are optional for the screenshots
         print(f"  (exports skipped: {e})")
     mv.close()

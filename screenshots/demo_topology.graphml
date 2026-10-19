@@ -948,7 +948,7 @@ Cisco C9200L-48P IOS-XE 17.9.4</y:NodeLabel>
         </y:ImageNode>
       </data>
     </node>
-    <edge id="e142ed5" source="core1.dc1" target="core2.dc1">
+    <edge id="e7c8f37" source="core1.dc1" target="core2.dc1">
       <data key="d10">
         <y:PolyLineEdge>
           <y:LineStyle color="#000000" type="line" width="1.0"/>
@@ -959,84 +959,7 @@ Cisco C9200L-48P IOS-XE 17.9.4</y:NodeLabel>
         </y:PolyLineEdge>
       </data>
     </edge>
-    <edge id="e84df2c" source="core1.dc1" target="wan1.dc1">
-      <data key="d10">
-        <y:PolyLineEdge>
-          <y:LineStyle color="#000000" type="line" width="1.0"/>
-          <y:Arrows source="none" target="none"/>
-          <y:EdgeLabel alignment="center" backgroundColor="#FFFFFF" configuration="AutoFlippingLabel" fontFamily="Dialog" fontSize="12" fontStyle="plain" hasLineColor="false" modelName="free" modelPosition="anywhere" textColor="#000000" visible="true" distance="10.0" ratio="0.2" preferredPlacement="source_on_edge">et-0/0/2</y:EdgeLabel>
-          <y:EdgeLabel alignment="center" backgroundColor="#FFFFFF" configuration="AutoFlippingLabel" fontFamily="Dialog" fontSize="12" fontStyle="plain" hasLineColor="false" modelName="free" modelPosition="anywhere" textColor="#000000" visible="true" distance="10.0" ratio="0.8" preferredPlacement="target_on_edge">et-0/0/1</y:EdgeLabel>
-          <y:BendStyle smoothed="false"/>
-        </y:PolyLineEdge>
-      </data>
-    </edge>
-    <edge id="e7e5d25" source="core1.dc1" target="fw1.dc1">
-      <data key="d10">
-        <y:PolyLineEdge>
-          <y:LineStyle color="#000000" type="line" width="1.0"/>
-          <y:Arrows source="none" target="none"/>
-          <y:EdgeLabel alignment="center" backgroundColor="#FFFFFF" configuration="AutoFlippingLabel" fontFamily="Dialog" fontSize="12" fontStyle="plain" hasLineColor="false" modelName="free" modelPosition="anywhere" textColor="#000000" visible="true" distance="10.0" ratio="0.2" preferredPlacement="source_on_edge">et-0/0/3</y:EdgeLabel>
-          <y:EdgeLabel alignment="center" backgroundColor="#FFFFFF" configuration="AutoFlippingLabel" fontFamily="Dialog" fontSize="12" fontStyle="plain" hasLineColor="false" modelName="free" modelPosition="anywhere" textColor="#000000" visible="true" distance="10.0" ratio="0.8" preferredPlacement="target_on_edge">ethernet1/1</y:EdgeLabel>
-          <y:BendStyle smoothed="false"/>
-        </y:PolyLineEdge>
-      </data>
-    </edge>
-    <edge id="e3406be" source="core1.dc1" target="spine1.dc1">
-      <data key="d10">
-        <y:PolyLineEdge>
-          <y:LineStyle color="#000000" type="line" width="1.0"/>
-          <y:Arrows source="none" target="none"/>
-          <y:EdgeLabel alignment="center" backgroundColor="#FFFFFF" configuration="AutoFlippingLabel" fontFamily="Dialog" fontSize="12" fontStyle="plain" hasLineColor="false" modelName="free" modelPosition="anywhere" textColor="#000000" visible="true" distance="10.0" ratio="0.2" preferredPlacement="source_on_edge">et-0/0/4</y:EdgeLabel>
-          <y:EdgeLabel alignment="center" backgroundColor="#FFFFFF" configuration="AutoFlippingLabel" fontFamily="Dialog" fontSize="12" fontStyle="plain" hasLineColor="false" modelName="free" modelPosition="anywhere" textColor="#000000" visible="true" distance="10.0" ratio="0.8" preferredPlacement="target_on_edge">Eth1/1</y:EdgeLabel>
-          <y:BendStyle smoothed="false"/>
-        </y:PolyLineEdge>
-      </data>
-    </edge>
-    <edge id="e1a42f1" source="core1.dc1" target="spine2.dc1">
-      <data key="d10">
-        <y:PolyLineEdge>
-          <y:LineStyle color="#000000" type="line" width="1.0"/>
-          <y:Arrows source="none" target="none"/>
-          <y:EdgeLabel alignment="center" backgroundColor="#FFFFFF" configuration="AutoFlippingLabel" fontFamily="Dialog" fontSize="12" fontStyle="plain" hasLineColor="false" modelName="free" modelPosition="anywhere" textColor="#000000" visible="true" distance="10.0" ratio="0.2" preferredPlacement="source_on_edge">et-0/0/5</y:EdgeLabel>
-          <y:EdgeLabel alignment="center" backgroundColor="#FFFFFF" configuration="AutoFlippingLabel" fontFamily="Dialog" fontSize="12" fontStyle="plain" hasLineColor="false" modelName="free" modelPosition="anywhere" textColor="#000000" visible="true" distance="10.0" ratio="0.8" preferredPlacement="target_on_edge">Eth1/1</y:EdgeLabel>
-          <y:BendStyle smoothed="false"/>
-        </y:PolyLineEdge>
-      </data>
-    </edge>
-    <edge id="e532bd5" source="core1.dc1" target="spine3.dc1">
-      <data key="d10">
-        <y:PolyLineEdge>
-          <y:LineStyle color="#000000" type="line" width="1.0"/>
-          <y:Arrows source="none" target="none"/>
-          <y:EdgeLabel alignment="center" backgroundColor="#FFFFFF" configuration="AutoFlippingLabel" fontFamily="Dialog" fontSize="12" fontStyle="plain" hasLineColor="false" modelName="free" modelPosition="anywhere" textColor="#000000" visible="true" distance="10.0" ratio="0.2" preferredPlacement="source_on_edge">et-0/0/6</y:EdgeLabel>
-          <y:EdgeLabel alignment="center" backgroundColor="#FFFFFF" configuration="AutoFlippingLabel" fontFamily="Dialog" fontSize="12" fontStyle="plain" hasLineColor="false" modelName="free" modelPosition="anywhere" textColor="#000000" visible="true" distance="10.0" ratio="0.8" preferredPlacement="target_on_edge">Eth1/1</y:EdgeLabel>
-          <y:BendStyle smoothed="false"/>
-        </y:PolyLineEdge>
-      </data>
-    </edge>
-    <edge id="e7c8903" source="core1.dc1" target="spine4.dc1">
-      <data key="d10">
-        <y:PolyLineEdge>
-          <y:LineStyle color="#000000" type="line" width="1.0"/>
-          <y:Arrows source="none" target="none"/>
-          <y:EdgeLabel alignment="center" backgroundColor="#FFFFFF" configuration="AutoFlippingLabel" fontFamily="Dialog" fontSize="12" fontStyle="plain" hasLineColor="false" modelName="free" modelPosition="anywhere" textColor="#000000" visible="true" distance="10.0" ratio="0.2" preferredPlacement="source_on_edge">et-0/0/7</y:EdgeLabel>
-          <y:EdgeLabel alignment="center" backgroundColor="#FFFFFF" configuration="AutoFlippingLabel" fontFamily="Dialog" fontSize="12" fontStyle="plain" hasLineColor="false" modelName="free" modelPosition="anywhere" textColor="#000000" visible="true" distance="10.0" ratio="0.8" preferredPlacement="target_on_edge">Eth1/1</y:EdgeLabel>
-          <y:BendStyle smoothed="false"/>
-        </y:PolyLineEdge>
-      </data>
-    </edge>
-    <edge id="ed7349" source="core1.dc1" target="oob1.dc1">
-      <data key="d10">
-        <y:PolyLineEdge>
-          <y:LineStyle color="#000000" type="line" width="1.0"/>
-          <y:Arrows source="none" target="none"/>
-          <y:EdgeLabel alignment="center" backgroundColor="#FFFFFF" configuration="AutoFlippingLabel" fontFamily="Dialog" fontSize="12" fontStyle="plain" hasLineColor="false" modelName="free" modelPosition="anywhere" textColor="#000000" visible="true" distance="10.0" ratio="0.2" preferredPlacement="source_on_edge">et-0/0/8</y:EdgeLabel>
-          <y:EdgeLabel alignment="center" backgroundColor="#FFFFFF" configuration="AutoFlippingLabel" fontFamily="Dialog" fontSize="12" fontStyle="plain" hasLineColor="false" modelName="free" modelPosition="anywhere" textColor="#000000" visible="true" distance="10.0" ratio="0.8" preferredPlacement="target_on_edge">Gi1/0/1</y:EdgeLabel>
-          <y:BendStyle smoothed="false"/>
-        </y:PolyLineEdge>
-      </data>
-    </edge>
-    <edge id="e1a3194" source="core2.dc1" target="wan1.dc1">
+    <edge id="e24aee2" source="core1.dc1" target="core2.dc1">
       <data key="d10">
         <y:PolyLineEdge>
           <y:LineStyle color="#000000" type="line" width="1.0"/>
@@ -1047,73 +970,7 @@ Cisco C9200L-48P IOS-XE 17.9.4</y:NodeLabel>
         </y:PolyLineEdge>
       </data>
     </edge>
-    <edge id="e8a37b4" source="core2.dc1" target="fw1.dc1">
-      <data key="d10">
-        <y:PolyLineEdge>
-          <y:LineStyle color="#000000" type="line" width="1.0"/>
-          <y:Arrows source="none" target="none"/>
-          <y:EdgeLabel alignment="center" backgroundColor="#FFFFFF" configuration="AutoFlippingLabel" fontFamily="Dialog" fontSize="12" fontStyle="plain" hasLineColor="false" modelName="free" modelPosition="anywhere" textColor="#000000" visible="true" distance="10.0" ratio="0.2" preferredPlacement="source_on_edge">et-0/0/3</y:EdgeLabel>
-          <y:EdgeLabel alignment="center" backgroundColor="#FFFFFF" configuration="AutoFlippingLabel" fontFamily="Dialog" fontSize="12" fontStyle="plain" hasLineColor="false" modelName="free" modelPosition="anywhere" textColor="#000000" visible="true" distance="10.0" ratio="0.8" preferredPlacement="target_on_edge">ethernet1/2</y:EdgeLabel>
-          <y:BendStyle smoothed="false"/>
-        </y:PolyLineEdge>
-      </data>
-    </edge>
-    <edge id="e3e97b2" source="core2.dc1" target="spine1.dc1">
-      <data key="d10">
-        <y:PolyLineEdge>
-          <y:LineStyle color="#000000" type="line" width="1.0"/>
-          <y:Arrows source="none" target="none"/>
-          <y:EdgeLabel alignment="center" backgroundColor="#FFFFFF" configuration="AutoFlippingLabel" fontFamily="Dialog" fontSize="12" fontStyle="plain" hasLineColor="false" modelName="free" modelPosition="anywhere" textColor="#000000" visible="true" distance="10.0" ratio="0.2" preferredPlacement="source_on_edge">et-0/0/4</y:EdgeLabel>
-          <y:EdgeLabel alignment="center" backgroundColor="#FFFFFF" configuration="AutoFlippingLabel" fontFamily="Dialog" fontSize="12" fontStyle="plain" hasLineColor="false" modelName="free" modelPosition="anywhere" textColor="#000000" visible="true" distance="10.0" ratio="0.8" preferredPlacement="target_on_edge">Eth2/1</y:EdgeLabel>
-          <y:BendStyle smoothed="false"/>
-        </y:PolyLineEdge>
-      </data>
-    </edge>
-    <edge id="e97cb1b" source="core2.dc1" target="spine2.dc1">
-      <data key="d10">
-        <y:PolyLineEdge>
-          <y:LineStyle color="#000000" type="line" width="1.0"/>
-          <y:Arrows source="none" target="none"/>
-          <y:EdgeLabel alignment="center" backgroundColor="#FFFFFF" configuration="AutoFlippingLabel" fontFamily="Dialog" fontSize="12" fontStyle="plain" hasLineColor="false" modelName="free" modelPosition="anywhere" textColor="#000000" visible="true" distance="10.0" ratio="0.2" preferredPlacement="source_on_edge">et-0/0/5</y:EdgeLabel>
-          <y:EdgeLabel alignment="center" backgroundColor="#FFFFFF" configuration="AutoFlippingLabel" fontFamily="Dialog" fontSize="12" fontStyle="plain" hasLineColor="false" modelName="free" modelPosition="anywhere" textColor="#000000" visible="true" distance="10.0" ratio="0.8" preferredPlacement="target_on_edge">Eth2/1</y:EdgeLabel>
-          <y:BendStyle smoothed="false"/>
-        </y:PolyLineEdge>
-      </data>
-    </edge>
-    <edge id="e2cd5d7" source="core2.dc1" target="spine3.dc1">
-      <data key="d10">
-        <y:PolyLineEdge>
-          <y:LineStyle color="#000000" type="line" width="1.0"/>
-          <y:Arrows source="none" target="none"/>
-          <y:EdgeLabel alignment="center" backgroundColor="#FFFFFF" configuration="AutoFlippingLabel" fontFamily="Dialog" fontSize="12" fontStyle="plain" hasLineColor="false" modelName="free" modelPosition="anywhere" textColor="#000000" visible="true" distance="10.0" ratio="0.2" preferredPlacement="source_on_edge">et-0/0/6</y:EdgeLabel>
-          <y:EdgeLabel alignment="center" backgroundColor="#FFFFFF" configuration="AutoFlippingLabel" fontFamily="Dialog" fontSize="12" fontStyle="plain" hasLineColor="false" modelName="free" modelPosition="anywhere" textColor="#000000" visible="true" distance="10.0" ratio="0.8" preferredPlacement="target_on_edge">Eth2/1</y:EdgeLabel>
-          <y:BendStyle smoothed="false"/>
-        </y:PolyLineEdge>
-      </data>
-    </edge>
-    <edge id="e122e78" source="core2.dc1" target="spine4.dc1">
-      <data key="d10">
-        <y:PolyLineEdge>
-          <y:LineStyle color="#000000" type="line" width="1.0"/>
-          <y:Arrows source="none" target="none"/>
-          <y:EdgeLabel alignment="center" backgroundColor="#FFFFFF" configuration="AutoFlippingLabel" fontFamily="Dialog" fontSize="12" fontStyle="plain" hasLineColor="false" modelName="free" modelPosition="anywhere" textColor="#000000" visible="true" distance="10.0" ratio="0.2" preferredPlacement="source_on_edge">et-0/0/7</y:EdgeLabel>
-          <y:EdgeLabel alignment="center" backgroundColor="#FFFFFF" configuration="AutoFlippingLabel" fontFamily="Dialog" fontSize="12" fontStyle="plain" hasLineColor="false" modelName="free" modelPosition="anywhere" textColor="#000000" visible="true" distance="10.0" ratio="0.8" preferredPlacement="target_on_edge">Eth2/1</y:EdgeLabel>
-          <y:BendStyle smoothed="false"/>
-        </y:PolyLineEdge>
-      </data>
-    </edge>
-    <edge id="e3767d2" source="core2.dc1" target="oob2.dc1">
-      <data key="d10">
-        <y:PolyLineEdge>
-          <y:LineStyle color="#000000" type="line" width="1.0"/>
-          <y:Arrows source="none" target="none"/>
-          <y:EdgeLabel alignment="center" backgroundColor="#FFFFFF" configuration="AutoFlippingLabel" fontFamily="Dialog" fontSize="12" fontStyle="plain" hasLineColor="false" modelName="free" modelPosition="anywhere" textColor="#000000" visible="true" distance="10.0" ratio="0.2" preferredPlacement="source_on_edge">et-0/0/8</y:EdgeLabel>
-          <y:EdgeLabel alignment="center" backgroundColor="#FFFFFF" configuration="AutoFlippingLabel" fontFamily="Dialog" fontSize="12" fontStyle="plain" hasLineColor="false" modelName="free" modelPosition="anywhere" textColor="#000000" visible="true" distance="10.0" ratio="0.8" preferredPlacement="target_on_edge">Gi1/0/1</y:EdgeLabel>
-          <y:BendStyle smoothed="false"/>
-        </y:PolyLineEdge>
-      </data>
-    </edge>
-    <edge id="e5244d7" source="wan1.dc1" target="wan1.dc2">
+    <edge id="e3af6cc" source="core1.dc1" target="core2.dc1">
       <data key="d10">
         <y:PolyLineEdge>
           <y:LineStyle color="#000000" type="line" width="1.0"/>
@@ -1124,40 +981,326 @@ Cisco C9200L-48P IOS-XE 17.9.4</y:NodeLabel>
         </y:PolyLineEdge>
       </data>
     </edge>
-    <edge id="e60590c" source="wan1.dc1" target="inet1.dc1">
+    <edge id="e495c28" source="core1.dc1" target="core2.dc1">
       <data key="d10">
         <y:PolyLineEdge>
           <y:LineStyle color="#000000" type="line" width="1.0"/>
           <y:Arrows source="none" target="none"/>
           <y:EdgeLabel alignment="center" backgroundColor="#FFFFFF" configuration="AutoFlippingLabel" fontFamily="Dialog" fontSize="12" fontStyle="plain" hasLineColor="false" modelName="free" modelPosition="anywhere" textColor="#000000" visible="true" distance="10.0" ratio="0.2" preferredPlacement="source_on_edge">et-0/0/4</y:EdgeLabel>
+          <y:EdgeLabel alignment="center" backgroundColor="#FFFFFF" configuration="AutoFlippingLabel" fontFamily="Dialog" fontSize="12" fontStyle="plain" hasLineColor="false" modelName="free" modelPosition="anywhere" textColor="#000000" visible="true" distance="10.0" ratio="0.8" preferredPlacement="target_on_edge">et-0/0/4</y:EdgeLabel>
+          <y:BendStyle smoothed="false"/>
+        </y:PolyLineEdge>
+      </data>
+    </edge>
+    <edge id="e495616" source="core1.dc1" target="wan1.dc1">
+      <data key="d10">
+        <y:PolyLineEdge>
+          <y:LineStyle color="#000000" type="line" width="1.0"/>
+          <y:Arrows source="none" target="none"/>
+          <y:EdgeLabel alignment="center" backgroundColor="#FFFFFF" configuration="AutoFlippingLabel" fontFamily="Dialog" fontSize="12" fontStyle="plain" hasLineColor="false" modelName="free" modelPosition="anywhere" textColor="#000000" visible="true" distance="10.0" ratio="0.2" preferredPlacement="source_on_edge">et-0/0/5</y:EdgeLabel>
+          <y:EdgeLabel alignment="center" backgroundColor="#FFFFFF" configuration="AutoFlippingLabel" fontFamily="Dialog" fontSize="12" fontStyle="plain" hasLineColor="false" modelName="free" modelPosition="anywhere" textColor="#000000" visible="true" distance="10.0" ratio="0.8" preferredPlacement="target_on_edge">et-0/0/1</y:EdgeLabel>
+          <y:BendStyle smoothed="false"/>
+        </y:PolyLineEdge>
+      </data>
+    </edge>
+    <edge id="ea1193" source="core1.dc1" target="wan1.dc1">
+      <data key="d10">
+        <y:PolyLineEdge>
+          <y:LineStyle color="#000000" type="line" width="1.0"/>
+          <y:Arrows source="none" target="none"/>
+          <y:EdgeLabel alignment="center" backgroundColor="#FFFFFF" configuration="AutoFlippingLabel" fontFamily="Dialog" fontSize="12" fontStyle="plain" hasLineColor="false" modelName="free" modelPosition="anywhere" textColor="#000000" visible="true" distance="10.0" ratio="0.2" preferredPlacement="source_on_edge">et-0/0/6</y:EdgeLabel>
+          <y:EdgeLabel alignment="center" backgroundColor="#FFFFFF" configuration="AutoFlippingLabel" fontFamily="Dialog" fontSize="12" fontStyle="plain" hasLineColor="false" modelName="free" modelPosition="anywhere" textColor="#000000" visible="true" distance="10.0" ratio="0.8" preferredPlacement="target_on_edge">et-0/0/2</y:EdgeLabel>
+          <y:BendStyle smoothed="false"/>
+        </y:PolyLineEdge>
+      </data>
+    </edge>
+    <edge id="e68d7e8" source="core1.dc1" target="fw1.dc1">
+      <data key="d10">
+        <y:PolyLineEdge>
+          <y:LineStyle color="#000000" type="line" width="1.0"/>
+          <y:Arrows source="none" target="none"/>
+          <y:EdgeLabel alignment="center" backgroundColor="#FFFFFF" configuration="AutoFlippingLabel" fontFamily="Dialog" fontSize="12" fontStyle="plain" hasLineColor="false" modelName="free" modelPosition="anywhere" textColor="#000000" visible="true" distance="10.0" ratio="0.2" preferredPlacement="source_on_edge">et-0/0/7</y:EdgeLabel>
+          <y:EdgeLabel alignment="center" backgroundColor="#FFFFFF" configuration="AutoFlippingLabel" fontFamily="Dialog" fontSize="12" fontStyle="plain" hasLineColor="false" modelName="free" modelPosition="anywhere" textColor="#000000" visible="true" distance="10.0" ratio="0.8" preferredPlacement="target_on_edge">ethernet1/1</y:EdgeLabel>
+          <y:BendStyle smoothed="false"/>
+        </y:PolyLineEdge>
+      </data>
+    </edge>
+    <edge id="e8a115d" source="core1.dc1" target="fw1.dc1">
+      <data key="d10">
+        <y:PolyLineEdge>
+          <y:LineStyle color="#000000" type="line" width="1.0"/>
+          <y:Arrows source="none" target="none"/>
+          <y:EdgeLabel alignment="center" backgroundColor="#FFFFFF" configuration="AutoFlippingLabel" fontFamily="Dialog" fontSize="12" fontStyle="plain" hasLineColor="false" modelName="free" modelPosition="anywhere" textColor="#000000" visible="true" distance="10.0" ratio="0.2" preferredPlacement="source_on_edge">et-0/0/8</y:EdgeLabel>
+          <y:EdgeLabel alignment="center" backgroundColor="#FFFFFF" configuration="AutoFlippingLabel" fontFamily="Dialog" fontSize="12" fontStyle="plain" hasLineColor="false" modelName="free" modelPosition="anywhere" textColor="#000000" visible="true" distance="10.0" ratio="0.8" preferredPlacement="target_on_edge">ethernet1/2</y:EdgeLabel>
+          <y:BendStyle smoothed="false"/>
+        </y:PolyLineEdge>
+      </data>
+    </edge>
+    <edge id="e90f34b" source="core1.dc1" target="spine1.dc1">
+      <data key="d10">
+        <y:PolyLineEdge>
+          <y:LineStyle color="#000000" type="line" width="1.0"/>
+          <y:Arrows source="none" target="none"/>
+          <y:EdgeLabel alignment="center" backgroundColor="#FFFFFF" configuration="AutoFlippingLabel" fontFamily="Dialog" fontSize="12" fontStyle="plain" hasLineColor="false" modelName="free" modelPosition="anywhere" textColor="#000000" visible="true" distance="10.0" ratio="0.2" preferredPlacement="source_on_edge">et-0/0/9</y:EdgeLabel>
+          <y:EdgeLabel alignment="center" backgroundColor="#FFFFFF" configuration="AutoFlippingLabel" fontFamily="Dialog" fontSize="12" fontStyle="plain" hasLineColor="false" modelName="free" modelPosition="anywhere" textColor="#000000" visible="true" distance="10.0" ratio="0.8" preferredPlacement="target_on_edge">Eth1/1</y:EdgeLabel>
+          <y:BendStyle smoothed="false"/>
+        </y:PolyLineEdge>
+      </data>
+    </edge>
+    <edge id="e17f956" source="core1.dc1" target="spine1.dc1">
+      <data key="d10">
+        <y:PolyLineEdge>
+          <y:LineStyle color="#000000" type="line" width="1.0"/>
+          <y:Arrows source="none" target="none"/>
+          <y:EdgeLabel alignment="center" backgroundColor="#FFFFFF" configuration="AutoFlippingLabel" fontFamily="Dialog" fontSize="12" fontStyle="plain" hasLineColor="false" modelName="free" modelPosition="anywhere" textColor="#000000" visible="true" distance="10.0" ratio="0.2" preferredPlacement="source_on_edge">et-0/0/10</y:EdgeLabel>
+          <y:EdgeLabel alignment="center" backgroundColor="#FFFFFF" configuration="AutoFlippingLabel" fontFamily="Dialog" fontSize="12" fontStyle="plain" hasLineColor="false" modelName="free" modelPosition="anywhere" textColor="#000000" visible="true" distance="10.0" ratio="0.8" preferredPlacement="target_on_edge">Eth2/1</y:EdgeLabel>
+          <y:BendStyle smoothed="false"/>
+        </y:PolyLineEdge>
+      </data>
+    </edge>
+    <edge id="e2e09ed" source="core1.dc1" target="spine2.dc1">
+      <data key="d10">
+        <y:PolyLineEdge>
+          <y:LineStyle color="#000000" type="line" width="1.0"/>
+          <y:Arrows source="none" target="none"/>
+          <y:EdgeLabel alignment="center" backgroundColor="#FFFFFF" configuration="AutoFlippingLabel" fontFamily="Dialog" fontSize="12" fontStyle="plain" hasLineColor="false" modelName="free" modelPosition="anywhere" textColor="#000000" visible="true" distance="10.0" ratio="0.2" preferredPlacement="source_on_edge">et-0/0/11</y:EdgeLabel>
+          <y:EdgeLabel alignment="center" backgroundColor="#FFFFFF" configuration="AutoFlippingLabel" fontFamily="Dialog" fontSize="12" fontStyle="plain" hasLineColor="false" modelName="free" modelPosition="anywhere" textColor="#000000" visible="true" distance="10.0" ratio="0.8" preferredPlacement="target_on_edge">Eth1/1</y:EdgeLabel>
+          <y:BendStyle smoothed="false"/>
+        </y:PolyLineEdge>
+      </data>
+    </edge>
+    <edge id="e753063" source="core1.dc1" target="spine2.dc1">
+      <data key="d10">
+        <y:PolyLineEdge>
+          <y:LineStyle color="#000000" type="line" width="1.0"/>
+          <y:Arrows source="none" target="none"/>
+          <y:EdgeLabel alignment="center" backgroundColor="#FFFFFF" configuration="AutoFlippingLabel" fontFamily="Dialog" fontSize="12" fontStyle="plain" hasLineColor="false" modelName="free" modelPosition="anywhere" textColor="#000000" visible="true" distance="10.0" ratio="0.2" preferredPlacement="source_on_edge">et-0/0/12</y:EdgeLabel>
+          <y:EdgeLabel alignment="center" backgroundColor="#FFFFFF" configuration="AutoFlippingLabel" fontFamily="Dialog" fontSize="12" fontStyle="plain" hasLineColor="false" modelName="free" modelPosition="anywhere" textColor="#000000" visible="true" distance="10.0" ratio="0.8" preferredPlacement="target_on_edge">Eth2/1</y:EdgeLabel>
+          <y:BendStyle smoothed="false"/>
+        </y:PolyLineEdge>
+      </data>
+    </edge>
+    <edge id="e80363a" source="core1.dc1" target="spine3.dc1">
+      <data key="d10">
+        <y:PolyLineEdge>
+          <y:LineStyle color="#000000" type="line" width="1.0"/>
+          <y:Arrows source="none" target="none"/>
+          <y:EdgeLabel alignment="center" backgroundColor="#FFFFFF" configuration="AutoFlippingLabel" fontFamily="Dialog" fontSize="12" fontStyle="plain" hasLineColor="false" modelName="free" modelPosition="anywhere" textColor="#000000" visible="true" distance="10.0" ratio="0.2" preferredPlacement="source_on_edge">et-0/0/13</y:EdgeLabel>
+          <y:EdgeLabel alignment="center" backgroundColor="#FFFFFF" configuration="AutoFlippingLabel" fontFamily="Dialog" fontSize="12" fontStyle="plain" hasLineColor="false" modelName="free" modelPosition="anywhere" textColor="#000000" visible="true" distance="10.0" ratio="0.8" preferredPlacement="target_on_edge">Eth1/1</y:EdgeLabel>
+          <y:BendStyle smoothed="false"/>
+        </y:PolyLineEdge>
+      </data>
+    </edge>
+    <edge id="e95a290" source="core1.dc1" target="spine3.dc1">
+      <data key="d10">
+        <y:PolyLineEdge>
+          <y:LineStyle color="#000000" type="line" width="1.0"/>
+          <y:Arrows source="none" target="none"/>
+          <y:EdgeLabel alignment="center" backgroundColor="#FFFFFF" configuration="AutoFlippingLabel" fontFamily="Dialog" fontSize="12" fontStyle="plain" hasLineColor="false" modelName="free" modelPosition="anywhere" textColor="#000000" visible="true" distance="10.0" ratio="0.2" preferredPlacement="source_on_edge">et-0/0/14</y:EdgeLabel>
+          <y:EdgeLabel alignment="center" backgroundColor="#FFFFFF" configuration="AutoFlippingLabel" fontFamily="Dialog" fontSize="12" fontStyle="plain" hasLineColor="false" modelName="free" modelPosition="anywhere" textColor="#000000" visible="true" distance="10.0" ratio="0.8" preferredPlacement="target_on_edge">Eth2/1</y:EdgeLabel>
+          <y:BendStyle smoothed="false"/>
+        </y:PolyLineEdge>
+      </data>
+    </edge>
+    <edge id="e97706a" source="core1.dc1" target="spine4.dc1">
+      <data key="d10">
+        <y:PolyLineEdge>
+          <y:LineStyle color="#000000" type="line" width="1.0"/>
+          <y:Arrows source="none" target="none"/>
+          <y:EdgeLabel alignment="center" backgroundColor="#FFFFFF" configuration="AutoFlippingLabel" fontFamily="Dialog" fontSize="12" fontStyle="plain" hasLineColor="false" modelName="free" modelPosition="anywhere" textColor="#000000" visible="true" distance="10.0" ratio="0.2" preferredPlacement="source_on_edge">et-0/0/15</y:EdgeLabel>
+          <y:EdgeLabel alignment="center" backgroundColor="#FFFFFF" configuration="AutoFlippingLabel" fontFamily="Dialog" fontSize="12" fontStyle="plain" hasLineColor="false" modelName="free" modelPosition="anywhere" textColor="#000000" visible="true" distance="10.0" ratio="0.8" preferredPlacement="target_on_edge">Eth1/1</y:EdgeLabel>
+          <y:BendStyle smoothed="false"/>
+        </y:PolyLineEdge>
+      </data>
+    </edge>
+    <edge id="e56ec12" source="core1.dc1" target="spine4.dc1">
+      <data key="d10">
+        <y:PolyLineEdge>
+          <y:LineStyle color="#000000" type="line" width="1.0"/>
+          <y:Arrows source="none" target="none"/>
+          <y:EdgeLabel alignment="center" backgroundColor="#FFFFFF" configuration="AutoFlippingLabel" fontFamily="Dialog" fontSize="12" fontStyle="plain" hasLineColor="false" modelName="free" modelPosition="anywhere" textColor="#000000" visible="true" distance="10.0" ratio="0.2" preferredPlacement="source_on_edge">et-0/0/16</y:EdgeLabel>
+          <y:EdgeLabel alignment="center" backgroundColor="#FFFFFF" configuration="AutoFlippingLabel" fontFamily="Dialog" fontSize="12" fontStyle="plain" hasLineColor="false" modelName="free" modelPosition="anywhere" textColor="#000000" visible="true" distance="10.0" ratio="0.8" preferredPlacement="target_on_edge">Eth2/1</y:EdgeLabel>
+          <y:BendStyle smoothed="false"/>
+        </y:PolyLineEdge>
+      </data>
+    </edge>
+    <edge id="e3e73cf" source="core1.dc1" target="oob1.dc1">
+      <data key="d10">
+        <y:PolyLineEdge>
+          <y:LineStyle color="#000000" type="line" width="1.0"/>
+          <y:Arrows source="none" target="none"/>
+          <y:EdgeLabel alignment="center" backgroundColor="#FFFFFF" configuration="AutoFlippingLabel" fontFamily="Dialog" fontSize="12" fontStyle="plain" hasLineColor="false" modelName="free" modelPosition="anywhere" textColor="#000000" visible="true" distance="10.0" ratio="0.2" preferredPlacement="source_on_edge">et-0/0/17</y:EdgeLabel>
+          <y:EdgeLabel alignment="center" backgroundColor="#FFFFFF" configuration="AutoFlippingLabel" fontFamily="Dialog" fontSize="12" fontStyle="plain" hasLineColor="false" modelName="free" modelPosition="anywhere" textColor="#000000" visible="true" distance="10.0" ratio="0.8" preferredPlacement="target_on_edge">Gi1/0/1</y:EdgeLabel>
+          <y:BendStyle smoothed="false"/>
+        </y:PolyLineEdge>
+      </data>
+    </edge>
+    <edge id="e1209fb" source="core2.dc1" target="wan1.dc1">
+      <data key="d10">
+        <y:PolyLineEdge>
+          <y:LineStyle color="#000000" type="line" width="1.0"/>
+          <y:Arrows source="none" target="none"/>
+          <y:EdgeLabel alignment="center" backgroundColor="#FFFFFF" configuration="AutoFlippingLabel" fontFamily="Dialog" fontSize="12" fontStyle="plain" hasLineColor="false" modelName="free" modelPosition="anywhere" textColor="#000000" visible="true" distance="10.0" ratio="0.2" preferredPlacement="source_on_edge">et-0/0/5</y:EdgeLabel>
+          <y:EdgeLabel alignment="center" backgroundColor="#FFFFFF" configuration="AutoFlippingLabel" fontFamily="Dialog" fontSize="12" fontStyle="plain" hasLineColor="false" modelName="free" modelPosition="anywhere" textColor="#000000" visible="true" distance="10.0" ratio="0.8" preferredPlacement="target_on_edge">et-0/0/3</y:EdgeLabel>
+          <y:BendStyle smoothed="false"/>
+        </y:PolyLineEdge>
+      </data>
+    </edge>
+    <edge id="e5461f1" source="core2.dc1" target="wan1.dc1">
+      <data key="d10">
+        <y:PolyLineEdge>
+          <y:LineStyle color="#000000" type="line" width="1.0"/>
+          <y:Arrows source="none" target="none"/>
+          <y:EdgeLabel alignment="center" backgroundColor="#FFFFFF" configuration="AutoFlippingLabel" fontFamily="Dialog" fontSize="12" fontStyle="plain" hasLineColor="false" modelName="free" modelPosition="anywhere" textColor="#000000" visible="true" distance="10.0" ratio="0.2" preferredPlacement="source_on_edge">et-0/0/6</y:EdgeLabel>
+          <y:EdgeLabel alignment="center" backgroundColor="#FFFFFF" configuration="AutoFlippingLabel" fontFamily="Dialog" fontSize="12" fontStyle="plain" hasLineColor="false" modelName="free" modelPosition="anywhere" textColor="#000000" visible="true" distance="10.0" ratio="0.8" preferredPlacement="target_on_edge">et-0/0/4</y:EdgeLabel>
+          <y:BendStyle smoothed="false"/>
+        </y:PolyLineEdge>
+      </data>
+    </edge>
+    <edge id="e697e94" source="core2.dc1" target="fw1.dc1">
+      <data key="d10">
+        <y:PolyLineEdge>
+          <y:LineStyle color="#000000" type="line" width="1.0"/>
+          <y:Arrows source="none" target="none"/>
+          <y:EdgeLabel alignment="center" backgroundColor="#FFFFFF" configuration="AutoFlippingLabel" fontFamily="Dialog" fontSize="12" fontStyle="plain" hasLineColor="false" modelName="free" modelPosition="anywhere" textColor="#000000" visible="true" distance="10.0" ratio="0.2" preferredPlacement="source_on_edge">et-0/0/7</y:EdgeLabel>
+          <y:EdgeLabel alignment="center" backgroundColor="#FFFFFF" configuration="AutoFlippingLabel" fontFamily="Dialog" fontSize="12" fontStyle="plain" hasLineColor="false" modelName="free" modelPosition="anywhere" textColor="#000000" visible="true" distance="10.0" ratio="0.8" preferredPlacement="target_on_edge">ethernet1/3</y:EdgeLabel>
+          <y:BendStyle smoothed="false"/>
+        </y:PolyLineEdge>
+      </data>
+    </edge>
+    <edge id="e89127a" source="core2.dc1" target="fw1.dc1">
+      <data key="d10">
+        <y:PolyLineEdge>
+          <y:LineStyle color="#000000" type="line" width="1.0"/>
+          <y:Arrows source="none" target="none"/>
+          <y:EdgeLabel alignment="center" backgroundColor="#FFFFFF" configuration="AutoFlippingLabel" fontFamily="Dialog" fontSize="12" fontStyle="plain" hasLineColor="false" modelName="free" modelPosition="anywhere" textColor="#000000" visible="true" distance="10.0" ratio="0.2" preferredPlacement="source_on_edge">et-0/0/8</y:EdgeLabel>
+          <y:EdgeLabel alignment="center" backgroundColor="#FFFFFF" configuration="AutoFlippingLabel" fontFamily="Dialog" fontSize="12" fontStyle="plain" hasLineColor="false" modelName="free" modelPosition="anywhere" textColor="#000000" visible="true" distance="10.0" ratio="0.8" preferredPlacement="target_on_edge">ethernet1/4</y:EdgeLabel>
+          <y:BendStyle smoothed="false"/>
+        </y:PolyLineEdge>
+      </data>
+    </edge>
+    <edge id="e92e470" source="core2.dc1" target="spine1.dc1">
+      <data key="d10">
+        <y:PolyLineEdge>
+          <y:LineStyle color="#000000" type="line" width="1.0"/>
+          <y:Arrows source="none" target="none"/>
+          <y:EdgeLabel alignment="center" backgroundColor="#FFFFFF" configuration="AutoFlippingLabel" fontFamily="Dialog" fontSize="12" fontStyle="plain" hasLineColor="false" modelName="free" modelPosition="anywhere" textColor="#000000" visible="true" distance="10.0" ratio="0.2" preferredPlacement="source_on_edge">et-0/0/9</y:EdgeLabel>
+          <y:EdgeLabel alignment="center" backgroundColor="#FFFFFF" configuration="AutoFlippingLabel" fontFamily="Dialog" fontSize="12" fontStyle="plain" hasLineColor="false" modelName="free" modelPosition="anywhere" textColor="#000000" visible="true" distance="10.0" ratio="0.8" preferredPlacement="target_on_edge">Eth3/1</y:EdgeLabel>
+          <y:BendStyle smoothed="false"/>
+        </y:PolyLineEdge>
+      </data>
+    </edge>
+    <edge id="e88a27e" source="core2.dc1" target="spine1.dc1">
+      <data key="d10">
+        <y:PolyLineEdge>
+          <y:LineStyle color="#000000" type="line" width="1.0"/>
+          <y:Arrows source="none" target="none"/>
+          <y:EdgeLabel alignment="center" backgroundColor="#FFFFFF" configuration="AutoFlippingLabel" fontFamily="Dialog" fontSize="12" fontStyle="plain" hasLineColor="false" modelName="free" modelPosition="anywhere" textColor="#000000" visible="true" distance="10.0" ratio="0.2" preferredPlacement="source_on_edge">et-0/0/10</y:EdgeLabel>
+          <y:EdgeLabel alignment="center" backgroundColor="#FFFFFF" configuration="AutoFlippingLabel" fontFamily="Dialog" fontSize="12" fontStyle="plain" hasLineColor="false" modelName="free" modelPosition="anywhere" textColor="#000000" visible="true" distance="10.0" ratio="0.8" preferredPlacement="target_on_edge">Eth4/1</y:EdgeLabel>
+          <y:BendStyle smoothed="false"/>
+        </y:PolyLineEdge>
+      </data>
+    </edge>
+    <edge id="e845a5c" source="core2.dc1" target="spine2.dc1">
+      <data key="d10">
+        <y:PolyLineEdge>
+          <y:LineStyle color="#000000" type="line" width="1.0"/>
+          <y:Arrows source="none" target="none"/>
+          <y:EdgeLabel alignment="center" backgroundColor="#FFFFFF" configuration="AutoFlippingLabel" fontFamily="Dialog" fontSize="12" fontStyle="plain" hasLineColor="false" modelName="free" modelPosition="anywhere" textColor="#000000" visible="true" distance="10.0" ratio="0.2" preferredPlacement="source_on_edge">et-0/0/11</y:EdgeLabel>
+          <y:EdgeLabel alignment="center" backgroundColor="#FFFFFF" configuration="AutoFlippingLabel" fontFamily="Dialog" fontSize="12" fontStyle="plain" hasLineColor="false" modelName="free" modelPosition="anywhere" textColor="#000000" visible="true" distance="10.0" ratio="0.8" preferredPlacement="target_on_edge">Eth3/1</y:EdgeLabel>
+          <y:BendStyle smoothed="false"/>
+        </y:PolyLineEdge>
+      </data>
+    </edge>
+    <edge id="e1a195f" source="core2.dc1" target="spine2.dc1">
+      <data key="d10">
+        <y:PolyLineEdge>
+          <y:LineStyle color="#000000" type="line" width="1.0"/>
+          <y:Arrows source="none" target="none"/>
+          <y:EdgeLabel alignment="center" backgroundColor="#FFFFFF" configuration="AutoFlippingLabel" fontFamily="Dialog" fontSize="12" fontStyle="plain" hasLineColor="false" modelName="free" modelPosition="anywhere" textColor="#000000" visible="true" distance="10.0" ratio="0.2" preferredPlacement="source_on_edge">et-0/0/12</y:EdgeLabel>
+          <y:EdgeLabel alignment="center" backgroundColor="#FFFFFF" configuration="AutoFlippingLabel" fontFamily="Dialog" fontSize="12" fontStyle="plain" hasLineColor="false" modelName="free" modelPosition="anywhere" textColor="#000000" visible="true" distance="10.0" ratio="0.8" preferredPlacement="target_on_edge">Eth4/1</y:EdgeLabel>
+          <y:BendStyle smoothed="false"/>
+        </y:PolyLineEdge>
+      </data>
+    </edge>
+    <edge id="e52e746" source="core2.dc1" target="spine3.dc1">
+      <data key="d10">
+        <y:PolyLineEdge>
+          <y:LineStyle color="#000000" type="line" width="1.0"/>
+          <y:Arrows source="none" target="none"/>
+          <y:EdgeLabel alignment="center" backgroundColor="#FFFFFF" configuration="AutoFlippingLabel" fontFamily="Dialog" fontSize="12" fontStyle="plain" hasLineColor="false" modelName="free" modelPosition="anywhere" textColor="#000000" visible="true" distance="10.0" ratio="0.2" preferredPlacement="source_on_edge">et-0/0/13</y:EdgeLabel>
+          <y:EdgeLabel alignment="center" backgroundColor="#FFFFFF" configuration="AutoFlippingLabel" fontFamily="Dialog" fontSize="12" fontStyle="plain" hasLineColor="false" modelName="free" modelPosition="anywhere" textColor="#000000" visible="true" distance="10.0" ratio="0.8" preferredPlacement="target_on_edge">Eth3/1</y:EdgeLabel>
+          <y:BendStyle smoothed="false"/>
+        </y:PolyLineEdge>
+      </data>
+    </edge>
+    <edge id="ee7878" source="core2.dc1" target="spine3.dc1">
+      <data key="d10">
+        <y:PolyLineEdge>
+          <y:LineStyle color="#000000" type="line" width="1.0"/>
+          <y:Arrows source="none" target="none"/>
+          <y:EdgeLabel alignment="center" backgroundColor="#FFFFFF" configuration="AutoFlippingLabel" fontFamily="Dialog" fontSize="12" fontStyle="plain" hasLineColor="false" modelName="free" modelPosition="anywhere" textColor="#000000" visible="true" distance="10.0" ratio="0.2" preferredPlacement="source_on_edge">et-0/0/14</y:EdgeLabel>
+          <y:EdgeLabel alignment="center" backgroundColor="#FFFFFF" configuration="AutoFlippingLabel" fontFamily="Dialog" fontSize="12" fontStyle="plain" hasLineColor="false" modelName="free" modelPosition="anywhere" textColor="#000000" visible="true" distance="10.0" ratio="0.8" preferredPlacement="target_on_edge">Eth4/1</y:EdgeLabel>
+          <y:BendStyle smoothed="false"/>
+        </y:PolyLineEdge>
+      </data>
+    </edge>
+    <edge id="e739921" source="core2.dc1" target="spine4.dc1">
+      <data key="d10">
+        <y:PolyLineEdge>
+          <y:LineStyle color="#000000" type="line" width="1.0"/>
+          <y:Arrows source="none" target="none"/>
+          <y:EdgeLabel alignment="center" backgroundColor="#FFFFFF" configuration="AutoFlippingLabel" fontFamily="Dialog" fontSize="12" fontStyle="plain" hasLineColor="false" modelName="free" modelPosition="anywhere" textColor="#000000" visible="true" distance="10.0" ratio="0.2" preferredPlacement="source_on_edge">et-0/0/15</y:EdgeLabel>
+          <y:EdgeLabel alignment="center" backgroundColor="#FFFFFF" configuration="AutoFlippingLabel" fontFamily="Dialog" fontSize="12" fontStyle="plain" hasLineColor="false" modelName="free" modelPosition="anywhere" textColor="#000000" visible="true" distance="10.0" ratio="0.8" preferredPlacement="target_on_edge">Eth3/1</y:EdgeLabel>
+          <y:BendStyle smoothed="false"/>
+        </y:PolyLineEdge>
+      </data>
+    </edge>
+    <edge id="e15952f" source="core2.dc1" target="spine4.dc1">
+      <data key="d10">
+        <y:PolyLineEdge>
+          <y:LineStyle color="#000000" type="line" width="1.0"/>
+          <y:Arrows source="none" target="none"/>
+          <y:EdgeLabel alignment="center" backgroundColor="#FFFFFF" configuration="AutoFlippingLabel" fontFamily="Dialog" fontSize="12" fontStyle="plain" hasLineColor="false" modelName="free" modelPosition="anywhere" textColor="#000000" visible="true" distance="10.0" ratio="0.2" preferredPlacement="source_on_edge">et-0/0/16</y:EdgeLabel>
+          <y:EdgeLabel alignment="center" backgroundColor="#FFFFFF" configuration="AutoFlippingLabel" fontFamily="Dialog" fontSize="12" fontStyle="plain" hasLineColor="false" modelName="free" modelPosition="anywhere" textColor="#000000" visible="true" distance="10.0" ratio="0.8" preferredPlacement="target_on_edge">Eth4/1</y:EdgeLabel>
+          <y:BendStyle smoothed="false"/>
+        </y:PolyLineEdge>
+      </data>
+    </edge>
+    <edge id="e72f993" source="core2.dc1" target="oob2.dc1">
+      <data key="d10">
+        <y:PolyLineEdge>
+          <y:LineStyle color="#000000" type="line" width="1.0"/>
+          <y:Arrows source="none" target="none"/>
+          <y:EdgeLabel alignment="center" backgroundColor="#FFFFFF" configuration="AutoFlippingLabel" fontFamily="Dialog" fontSize="12" fontStyle="plain" hasLineColor="false" modelName="free" modelPosition="anywhere" textColor="#000000" visible="true" distance="10.0" ratio="0.2" preferredPlacement="source_on_edge">et-0/0/17</y:EdgeLabel>
+          <y:EdgeLabel alignment="center" backgroundColor="#FFFFFF" configuration="AutoFlippingLabel" fontFamily="Dialog" fontSize="12" fontStyle="plain" hasLineColor="false" modelName="free" modelPosition="anywhere" textColor="#000000" visible="true" distance="10.0" ratio="0.8" preferredPlacement="target_on_edge">Gi1/0/1</y:EdgeLabel>
+          <y:BendStyle smoothed="false"/>
+        </y:PolyLineEdge>
+      </data>
+    </edge>
+    <edge id="e5d21da" source="wan1.dc1" target="wan1.dc2">
+      <data key="d10">
+        <y:PolyLineEdge>
+          <y:LineStyle color="#000000" type="line" width="1.0"/>
+          <y:Arrows source="none" target="none"/>
+          <y:EdgeLabel alignment="center" backgroundColor="#FFFFFF" configuration="AutoFlippingLabel" fontFamily="Dialog" fontSize="12" fontStyle="plain" hasLineColor="false" modelName="free" modelPosition="anywhere" textColor="#000000" visible="true" distance="10.0" ratio="0.2" preferredPlacement="source_on_edge">et-0/0/5</y:EdgeLabel>
+          <y:EdgeLabel alignment="center" backgroundColor="#FFFFFF" configuration="AutoFlippingLabel" fontFamily="Dialog" fontSize="12" fontStyle="plain" hasLineColor="false" modelName="free" modelPosition="anywhere" textColor="#000000" visible="true" distance="10.0" ratio="0.8" preferredPlacement="target_on_edge">et-0/0/5</y:EdgeLabel>
+          <y:BendStyle smoothed="false"/>
+        </y:PolyLineEdge>
+      </data>
+    </edge>
+    <edge id="e744db7" source="wan1.dc1" target="inet1.dc1">
+      <data key="d10">
+        <y:PolyLineEdge>
+          <y:LineStyle color="#000000" type="line" width="1.0"/>
+          <y:Arrows source="none" target="none"/>
+          <y:EdgeLabel alignment="center" backgroundColor="#FFFFFF" configuration="AutoFlippingLabel" fontFamily="Dialog" fontSize="12" fontStyle="plain" hasLineColor="false" modelName="free" modelPosition="anywhere" textColor="#000000" visible="true" distance="10.0" ratio="0.2" preferredPlacement="source_on_edge">et-0/0/6</y:EdgeLabel>
           <y:EdgeLabel alignment="center" backgroundColor="#FFFFFF" configuration="AutoFlippingLabel" fontFamily="Dialog" fontSize="12" fontStyle="plain" hasLineColor="false" modelName="free" modelPosition="anywhere" textColor="#000000" visible="true" distance="10.0" ratio="0.8" preferredPlacement="target_on_edge">Te0/0/1</y:EdgeLabel>
           <y:BendStyle smoothed="false"/>
         </y:PolyLineEdge>
       </data>
     </edge>
-    <edge id="e3b2ee2" source="spine1.dc1" target="leaf1.dc1">
-      <data key="d10">
-        <y:PolyLineEdge>
-          <y:LineStyle color="#000000" type="line" width="1.0"/>
-          <y:Arrows source="none" target="none"/>
-          <y:EdgeLabel alignment="center" backgroundColor="#FFFFFF" configuration="AutoFlippingLabel" fontFamily="Dialog" fontSize="12" fontStyle="plain" hasLineColor="false" modelName="free" modelPosition="anywhere" textColor="#000000" visible="true" distance="10.0" ratio="0.2" preferredPlacement="source_on_edge">Eth3/1</y:EdgeLabel>
-          <y:EdgeLabel alignment="center" backgroundColor="#FFFFFF" configuration="AutoFlippingLabel" fontFamily="Dialog" fontSize="12" fontStyle="plain" hasLineColor="false" modelName="free" modelPosition="anywhere" textColor="#000000" visible="true" distance="10.0" ratio="0.8" preferredPlacement="target_on_edge">Eth1</y:EdgeLabel>
-          <y:BendStyle smoothed="false"/>
-        </y:PolyLineEdge>
-      </data>
-    </edge>
-    <edge id="e7c21a7" source="spine1.dc1" target="leaf3.dc1">
-      <data key="d10">
-        <y:PolyLineEdge>
-          <y:LineStyle color="#000000" type="line" width="1.0"/>
-          <y:Arrows source="none" target="none"/>
-          <y:EdgeLabel alignment="center" backgroundColor="#FFFFFF" configuration="AutoFlippingLabel" fontFamily="Dialog" fontSize="12" fontStyle="plain" hasLineColor="false" modelName="free" modelPosition="anywhere" textColor="#000000" visible="true" distance="10.0" ratio="0.2" preferredPlacement="source_on_edge">Eth4/1</y:EdgeLabel>
-          <y:EdgeLabel alignment="center" backgroundColor="#FFFFFF" configuration="AutoFlippingLabel" fontFamily="Dialog" fontSize="12" fontStyle="plain" hasLineColor="false" modelName="free" modelPosition="anywhere" textColor="#000000" visible="true" distance="10.0" ratio="0.8" preferredPlacement="target_on_edge">Eth1</y:EdgeLabel>
-          <y:BendStyle smoothed="false"/>
-        </y:PolyLineEdge>
-      </data>
-    </edge>
-    <edge id="e739932" source="spine1.dc1" target="leaf5.dc1">
+    <edge id="e49bb8d" source="spine1.dc1" target="leaf1.dc1">
       <data key="d10">
         <y:PolyLineEdge>
           <y:LineStyle color="#000000" type="line" width="1.0"/>
@@ -1168,7 +1311,7 @@ Cisco C9200L-48P IOS-XE 17.9.4</y:NodeLabel>
         </y:PolyLineEdge>
       </data>
     </edge>
-    <edge id="e546e3e" source="spine1.dc1" target="leaf7.dc1">
+    <edge id="e789a4e" source="spine1.dc1" target="leaf3.dc1">
       <data key="d10">
         <y:PolyLineEdge>
           <y:LineStyle color="#000000" type="line" width="1.0"/>
@@ -1179,7 +1322,7 @@ Cisco C9200L-48P IOS-XE 17.9.4</y:NodeLabel>
         </y:PolyLineEdge>
       </data>
     </edge>
-    <edge id="e1d6926" source="spine1.dc1" target="leaf9.dc1">
+    <edge id="e25b91" source="spine1.dc1" target="leaf5.dc1">
       <data key="d10">
         <y:PolyLineEdge>
           <y:LineStyle color="#000000" type="line" width="1.0"/>
@@ -1190,84 +1333,7 @@ Cisco C9200L-48P IOS-XE 17.9.4</y:NodeLabel>
         </y:PolyLineEdge>
       </data>
     </edge>
-    <edge id="e75c9b4" source="spine1.dc1" target="leaf13.dc1">
-      <data key="d10">
-        <y:PolyLineEdge>
-          <y:LineStyle color="#000000" type="line" width="1.0"/>
-          <y:Arrows source="none" target="none"/>
-          <y:EdgeLabel alignment="center" backgroundColor="#FFFFFF" configuration="AutoFlippingLabel" fontFamily="Dialog" fontSize="12" fontStyle="plain" hasLineColor="false" modelName="free" modelPosition="anywhere" textColor="#000000" visible="true" distance="10.0" ratio="0.2" preferredPlacement="source_on_edge">Eth9/1</y:EdgeLabel>
-          <y:EdgeLabel alignment="center" backgroundColor="#FFFFFF" configuration="AutoFlippingLabel" fontFamily="Dialog" fontSize="12" fontStyle="plain" hasLineColor="false" modelName="free" modelPosition="anywhere" textColor="#000000" visible="true" distance="10.0" ratio="0.8" preferredPlacement="target_on_edge">Eth1</y:EdgeLabel>
-          <y:BendStyle smoothed="false"/>
-        </y:PolyLineEdge>
-      </data>
-    </edge>
-    <edge id="e2a42e6" source="spine1.dc1" target="leaf15.dc1">
-      <data key="d10">
-        <y:PolyLineEdge>
-          <y:LineStyle color="#000000" type="line" width="1.0"/>
-          <y:Arrows source="none" target="none"/>
-          <y:EdgeLabel alignment="center" backgroundColor="#FFFFFF" configuration="AutoFlippingLabel" fontFamily="Dialog" fontSize="12" fontStyle="plain" hasLineColor="false" modelName="free" modelPosition="anywhere" textColor="#000000" visible="true" distance="10.0" ratio="0.2" preferredPlacement="source_on_edge">Eth10/1</y:EdgeLabel>
-          <y:EdgeLabel alignment="center" backgroundColor="#FFFFFF" configuration="AutoFlippingLabel" fontFamily="Dialog" fontSize="12" fontStyle="plain" hasLineColor="false" modelName="free" modelPosition="anywhere" textColor="#000000" visible="true" distance="10.0" ratio="0.8" preferredPlacement="target_on_edge">Eth1</y:EdgeLabel>
-          <y:BendStyle smoothed="false"/>
-        </y:PolyLineEdge>
-      </data>
-    </edge>
-    <edge id="e97d4d5" source="spine2.dc1" target="leaf2.dc1">
-      <data key="d10">
-        <y:PolyLineEdge>
-          <y:LineStyle color="#000000" type="line" width="1.0"/>
-          <y:Arrows source="none" target="none"/>
-          <y:EdgeLabel alignment="center" backgroundColor="#FFFFFF" configuration="AutoFlippingLabel" fontFamily="Dialog" fontSize="12" fontStyle="plain" hasLineColor="false" modelName="free" modelPosition="anywhere" textColor="#000000" visible="true" distance="10.0" ratio="0.2" preferredPlacement="source_on_edge">Eth3/1</y:EdgeLabel>
-          <y:EdgeLabel alignment="center" backgroundColor="#FFFFFF" configuration="AutoFlippingLabel" fontFamily="Dialog" fontSize="12" fontStyle="plain" hasLineColor="false" modelName="free" modelPosition="anywhere" textColor="#000000" visible="true" distance="10.0" ratio="0.8" preferredPlacement="target_on_edge">Eth1</y:EdgeLabel>
-          <y:BendStyle smoothed="false"/>
-        </y:PolyLineEdge>
-      </data>
-    </edge>
-    <edge id="e91c971" source="spine2.dc1" target="leaf4.dc1">
-      <data key="d10">
-        <y:PolyLineEdge>
-          <y:LineStyle color="#000000" type="line" width="1.0"/>
-          <y:Arrows source="none" target="none"/>
-          <y:EdgeLabel alignment="center" backgroundColor="#FFFFFF" configuration="AutoFlippingLabel" fontFamily="Dialog" fontSize="12" fontStyle="plain" hasLineColor="false" modelName="free" modelPosition="anywhere" textColor="#000000" visible="true" distance="10.0" ratio="0.2" preferredPlacement="source_on_edge">Eth4/1</y:EdgeLabel>
-          <y:EdgeLabel alignment="center" backgroundColor="#FFFFFF" configuration="AutoFlippingLabel" fontFamily="Dialog" fontSize="12" fontStyle="plain" hasLineColor="false" modelName="free" modelPosition="anywhere" textColor="#000000" visible="true" distance="10.0" ratio="0.8" preferredPlacement="target_on_edge">Eth1</y:EdgeLabel>
-          <y:BendStyle smoothed="false"/>
-        </y:PolyLineEdge>
-      </data>
-    </edge>
-    <edge id="e50703f" source="spine2.dc1" target="leaf6.dc1">
-      <data key="d10">
-        <y:PolyLineEdge>
-          <y:LineStyle color="#000000" type="line" width="1.0"/>
-          <y:Arrows source="none" target="none"/>
-          <y:EdgeLabel alignment="center" backgroundColor="#FFFFFF" configuration="AutoFlippingLabel" fontFamily="Dialog" fontSize="12" fontStyle="plain" hasLineColor="false" modelName="free" modelPosition="anywhere" textColor="#000000" visible="true" distance="10.0" ratio="0.2" preferredPlacement="source_on_edge">Eth5/1</y:EdgeLabel>
-          <y:EdgeLabel alignment="center" backgroundColor="#FFFFFF" configuration="AutoFlippingLabel" fontFamily="Dialog" fontSize="12" fontStyle="plain" hasLineColor="false" modelName="free" modelPosition="anywhere" textColor="#000000" visible="true" distance="10.0" ratio="0.8" preferredPlacement="target_on_edge">Eth1</y:EdgeLabel>
-          <y:BendStyle smoothed="false"/>
-        </y:PolyLineEdge>
-      </data>
-    </edge>
-    <edge id="e1786a3" source="spine2.dc1" target="leaf8.dc1">
-      <data key="d10">
-        <y:PolyLineEdge>
-          <y:LineStyle color="#000000" type="line" width="1.0"/>
-          <y:Arrows source="none" target="none"/>
-          <y:EdgeLabel alignment="center" backgroundColor="#FFFFFF" configuration="AutoFlippingLabel" fontFamily="Dialog" fontSize="12" fontStyle="plain" hasLineColor="false" modelName="free" modelPosition="anywhere" textColor="#000000" visible="true" distance="10.0" ratio="0.2" preferredPlacement="source_on_edge">Eth6/1</y:EdgeLabel>
-          <y:EdgeLabel alignment="center" backgroundColor="#FFFFFF" configuration="AutoFlippingLabel" fontFamily="Dialog" fontSize="12" fontStyle="plain" hasLineColor="false" modelName="free" modelPosition="anywhere" textColor="#000000" visible="true" distance="10.0" ratio="0.8" preferredPlacement="target_on_edge">Eth1</y:EdgeLabel>
-          <y:BendStyle smoothed="false"/>
-        </y:PolyLineEdge>
-      </data>
-    </edge>
-    <edge id="e86576e" source="spine2.dc1" target="leaf10.dc1">
-      <data key="d10">
-        <y:PolyLineEdge>
-          <y:LineStyle color="#000000" type="line" width="1.0"/>
-          <y:Arrows source="none" target="none"/>
-          <y:EdgeLabel alignment="center" backgroundColor="#FFFFFF" configuration="AutoFlippingLabel" fontFamily="Dialog" fontSize="12" fontStyle="plain" hasLineColor="false" modelName="free" modelPosition="anywhere" textColor="#000000" visible="true" distance="10.0" ratio="0.2" preferredPlacement="source_on_edge">Eth7/1</y:EdgeLabel>
-          <y:EdgeLabel alignment="center" backgroundColor="#FFFFFF" configuration="AutoFlippingLabel" fontFamily="Dialog" fontSize="12" fontStyle="plain" hasLineColor="false" modelName="free" modelPosition="anywhere" textColor="#000000" visible="true" distance="10.0" ratio="0.8" preferredPlacement="target_on_edge">Eth1</y:EdgeLabel>
-          <y:BendStyle smoothed="false"/>
-        </y:PolyLineEdge>
-      </data>
-    </edge>
-    <edge id="e3961c2" source="spine2.dc1" target="leaf12.dc1">
+    <edge id="e8c673b" source="spine1.dc1" target="leaf7.dc1">
       <data key="d10">
         <y:PolyLineEdge>
           <y:LineStyle color="#000000" type="line" width="1.0"/>
@@ -1278,7 +1344,7 @@ Cisco C9200L-48P IOS-XE 17.9.4</y:NodeLabel>
         </y:PolyLineEdge>
       </data>
     </edge>
-    <edge id="e6636e3" source="spine2.dc1" target="leaf14.dc1">
+    <edge id="e280569" source="spine1.dc1" target="leaf9.dc1">
       <data key="d10">
         <y:PolyLineEdge>
           <y:LineStyle color="#000000" type="line" width="1.0"/>
@@ -1289,7 +1355,84 @@ Cisco C9200L-48P IOS-XE 17.9.4</y:NodeLabel>
         </y:PolyLineEdge>
       </data>
     </edge>
-    <edge id="e973950" source="spine2.dc1" target="leaf16.dc1">
+    <edge id="e92f582" source="spine1.dc1" target="leaf13.dc1">
+      <data key="d10">
+        <y:PolyLineEdge>
+          <y:LineStyle color="#000000" type="line" width="1.0"/>
+          <y:Arrows source="none" target="none"/>
+          <y:EdgeLabel alignment="center" backgroundColor="#FFFFFF" configuration="AutoFlippingLabel" fontFamily="Dialog" fontSize="12" fontStyle="plain" hasLineColor="false" modelName="free" modelPosition="anywhere" textColor="#000000" visible="true" distance="10.0" ratio="0.2" preferredPlacement="source_on_edge">Eth11/1</y:EdgeLabel>
+          <y:EdgeLabel alignment="center" backgroundColor="#FFFFFF" configuration="AutoFlippingLabel" fontFamily="Dialog" fontSize="12" fontStyle="plain" hasLineColor="false" modelName="free" modelPosition="anywhere" textColor="#000000" visible="true" distance="10.0" ratio="0.8" preferredPlacement="target_on_edge">Eth1</y:EdgeLabel>
+          <y:BendStyle smoothed="false"/>
+        </y:PolyLineEdge>
+      </data>
+    </edge>
+    <edge id="e363ea5" source="spine1.dc1" target="leaf15.dc1">
+      <data key="d10">
+        <y:PolyLineEdge>
+          <y:LineStyle color="#000000" type="line" width="1.0"/>
+          <y:Arrows source="none" target="none"/>
+          <y:EdgeLabel alignment="center" backgroundColor="#FFFFFF" configuration="AutoFlippingLabel" fontFamily="Dialog" fontSize="12" fontStyle="plain" hasLineColor="false" modelName="free" modelPosition="anywhere" textColor="#000000" visible="true" distance="10.0" ratio="0.2" preferredPlacement="source_on_edge">Eth12/1</y:EdgeLabel>
+          <y:EdgeLabel alignment="center" backgroundColor="#FFFFFF" configuration="AutoFlippingLabel" fontFamily="Dialog" fontSize="12" fontStyle="plain" hasLineColor="false" modelName="free" modelPosition="anywhere" textColor="#000000" visible="true" distance="10.0" ratio="0.8" preferredPlacement="target_on_edge">Eth1</y:EdgeLabel>
+          <y:BendStyle smoothed="false"/>
+        </y:PolyLineEdge>
+      </data>
+    </edge>
+    <edge id="e6a4a77" source="spine2.dc1" target="leaf2.dc1">
+      <data key="d10">
+        <y:PolyLineEdge>
+          <y:LineStyle color="#000000" type="line" width="1.0"/>
+          <y:Arrows source="none" target="none"/>
+          <y:EdgeLabel alignment="center" backgroundColor="#FFFFFF" configuration="AutoFlippingLabel" fontFamily="Dialog" fontSize="12" fontStyle="plain" hasLineColor="false" modelName="free" modelPosition="anywhere" textColor="#000000" visible="true" distance="10.0" ratio="0.2" preferredPlacement="source_on_edge">Eth5/1</y:EdgeLabel>
+          <y:EdgeLabel alignment="center" backgroundColor="#FFFFFF" configuration="AutoFlippingLabel" fontFamily="Dialog" fontSize="12" fontStyle="plain" hasLineColor="false" modelName="free" modelPosition="anywhere" textColor="#000000" visible="true" distance="10.0" ratio="0.8" preferredPlacement="target_on_edge">Eth1</y:EdgeLabel>
+          <y:BendStyle smoothed="false"/>
+        </y:PolyLineEdge>
+      </data>
+    </edge>
+    <edge id="e81b616" source="spine2.dc1" target="leaf4.dc1">
+      <data key="d10">
+        <y:PolyLineEdge>
+          <y:LineStyle color="#000000" type="line" width="1.0"/>
+          <y:Arrows source="none" target="none"/>
+          <y:EdgeLabel alignment="center" backgroundColor="#FFFFFF" configuration="AutoFlippingLabel" fontFamily="Dialog" fontSize="12" fontStyle="plain" hasLineColor="false" modelName="free" modelPosition="anywhere" textColor="#000000" visible="true" distance="10.0" ratio="0.2" preferredPlacement="source_on_edge">Eth6/1</y:EdgeLabel>
+          <y:EdgeLabel alignment="center" backgroundColor="#FFFFFF" configuration="AutoFlippingLabel" fontFamily="Dialog" fontSize="12" fontStyle="plain" hasLineColor="false" modelName="free" modelPosition="anywhere" textColor="#000000" visible="true" distance="10.0" ratio="0.8" preferredPlacement="target_on_edge">Eth1</y:EdgeLabel>
+          <y:BendStyle smoothed="false"/>
+        </y:PolyLineEdge>
+      </data>
+    </edge>
+    <edge id="e492acd" source="spine2.dc1" target="leaf6.dc1">
+      <data key="d10">
+        <y:PolyLineEdge>
+          <y:LineStyle color="#000000" type="line" width="1.0"/>
+          <y:Arrows source="none" target="none"/>
+          <y:EdgeLabel alignment="center" backgroundColor="#FFFFFF" configuration="AutoFlippingLabel" fontFamily="Dialog" fontSize="12" fontStyle="plain" hasLineColor="false" modelName="free" modelPosition="anywhere" textColor="#000000" visible="true" distance="10.0" ratio="0.2" preferredPlacement="source_on_edge">Eth7/1</y:EdgeLabel>
+          <y:EdgeLabel alignment="center" backgroundColor="#FFFFFF" configuration="AutoFlippingLabel" fontFamily="Dialog" fontSize="12" fontStyle="plain" hasLineColor="false" modelName="free" modelPosition="anywhere" textColor="#000000" visible="true" distance="10.0" ratio="0.8" preferredPlacement="target_on_edge">Eth1</y:EdgeLabel>
+          <y:BendStyle smoothed="false"/>
+        </y:PolyLineEdge>
+      </data>
+    </edge>
+    <edge id="e1ffc1a" source="spine2.dc1" target="leaf8.dc1">
+      <data key="d10">
+        <y:PolyLineEdge>
+          <y:LineStyle color="#000000" type="line" width="1.0"/>
+          <y:Arrows source="none" target="none"/>
+          <y:EdgeLabel alignment="center" backgroundColor="#FFFFFF" configuration="AutoFlippingLabel" fontFamily="Dialog" fontSize="12" fontStyle="plain" hasLineColor="false" modelName="free" modelPosition="anywhere" textColor="#000000" visible="true" distance="10.0" ratio="0.2" preferredPlacement="source_on_edge">Eth8/1</y:EdgeLabel>
+          <y:EdgeLabel alignment="center" backgroundColor="#FFFFFF" configuration="AutoFlippingLabel" fontFamily="Dialog" fontSize="12" fontStyle="plain" hasLineColor="false" modelName="free" modelPosition="anywhere" textColor="#000000" visible="true" distance="10.0" ratio="0.8" preferredPlacement="target_on_edge">Eth1</y:EdgeLabel>
+          <y:BendStyle smoothed="false"/>
+        </y:PolyLineEdge>
+      </data>
+    </edge>
+    <edge id="e8e153f" source="spine2.dc1" target="leaf10.dc1">
+      <data key="d10">
+        <y:PolyLineEdge>
+          <y:LineStyle color="#000000" type="line" width="1.0"/>
+          <y:Arrows source="none" target="none"/>
+          <y:EdgeLabel alignment="center" backgroundColor="#FFFFFF" configuration="AutoFlippingLabel" fontFamily="Dialog" fontSize="12" fontStyle="plain" hasLineColor="false" modelName="free" modelPosition="anywhere" textColor="#000000" visible="true" distance="10.0" ratio="0.2" preferredPlacement="source_on_edge">Eth9/1</y:EdgeLabel>
+          <y:EdgeLabel alignment="center" backgroundColor="#FFFFFF" configuration="AutoFlippingLabel" fontFamily="Dialog" fontSize="12" fontStyle="plain" hasLineColor="false" modelName="free" modelPosition="anywhere" textColor="#000000" visible="true" distance="10.0" ratio="0.8" preferredPlacement="target_on_edge">Eth1</y:EdgeLabel>
+          <y:BendStyle smoothed="false"/>
+        </y:PolyLineEdge>
+      </data>
+    </edge>
+    <edge id="e3c943" source="spine2.dc1" target="leaf12.dc1">
       <data key="d10">
         <y:PolyLineEdge>
           <y:LineStyle color="#000000" type="line" width="1.0"/>
@@ -1300,106 +1443,29 @@ Cisco C9200L-48P IOS-XE 17.9.4</y:NodeLabel>
         </y:PolyLineEdge>
       </data>
     </edge>
-    <edge id="e4f76d2" source="spine3.dc1" target="leaf1.dc1">
+    <edge id="eb90d2" source="spine2.dc1" target="leaf14.dc1">
       <data key="d10">
         <y:PolyLineEdge>
           <y:LineStyle color="#000000" type="line" width="1.0"/>
           <y:Arrows source="none" target="none"/>
-          <y:EdgeLabel alignment="center" backgroundColor="#FFFFFF" configuration="AutoFlippingLabel" fontFamily="Dialog" fontSize="12" fontStyle="plain" hasLineColor="false" modelName="free" modelPosition="anywhere" textColor="#000000" visible="true" distance="10.0" ratio="0.2" preferredPlacement="source_on_edge">Eth3/1</y:EdgeLabel>
-          <y:EdgeLabel alignment="center" backgroundColor="#FFFFFF" configuration="AutoFlippingLabel" fontFamily="Dialog" fontSize="12" fontStyle="plain" hasLineColor="false" modelName="free" modelPosition="anywhere" textColor="#000000" visible="true" distance="10.0" ratio="0.8" preferredPlacement="target_on_edge">Eth2</y:EdgeLabel>
+          <y:EdgeLabel alignment="center" backgroundColor="#FFFFFF" configuration="AutoFlippingLabel" fontFamily="Dialog" fontSize="12" fontStyle="plain" hasLineColor="false" modelName="free" modelPosition="anywhere" textColor="#000000" visible="true" distance="10.0" ratio="0.2" preferredPlacement="source_on_edge">Eth11/1</y:EdgeLabel>
+          <y:EdgeLabel alignment="center" backgroundColor="#FFFFFF" configuration="AutoFlippingLabel" fontFamily="Dialog" fontSize="12" fontStyle="plain" hasLineColor="false" modelName="free" modelPosition="anywhere" textColor="#000000" visible="true" distance="10.0" ratio="0.8" preferredPlacement="target_on_edge">Eth1</y:EdgeLabel>
           <y:BendStyle smoothed="false"/>
         </y:PolyLineEdge>
       </data>
     </edge>
-    <edge id="e91aae5" source="spine3.dc1" target="leaf3.dc1">
+    <edge id="e8b55f4" source="spine2.dc1" target="leaf16.dc1">
       <data key="d10">
         <y:PolyLineEdge>
           <y:LineStyle color="#000000" type="line" width="1.0"/>
           <y:Arrows source="none" target="none"/>
-          <y:EdgeLabel alignment="center" backgroundColor="#FFFFFF" configuration="AutoFlippingLabel" fontFamily="Dialog" fontSize="12" fontStyle="plain" hasLineColor="false" modelName="free" modelPosition="anywhere" textColor="#000000" visible="true" distance="10.0" ratio="0.2" preferredPlacement="source_on_edge">Eth4/1</y:EdgeLabel>
-          <y:EdgeLabel alignment="center" backgroundColor="#FFFFFF" configuration="AutoFlippingLabel" fontFamily="Dialog" fontSize="12" fontStyle="plain" hasLineColor="false" modelName="free" modelPosition="anywhere" textColor="#000000" visible="true" distance="10.0" ratio="0.8" preferredPlacement="target_on_edge">Eth2</y:EdgeLabel>
+          <y:EdgeLabel alignment="center" backgroundColor="#FFFFFF" configuration="AutoFlippingLabel" fontFamily="Dialog" fontSize="12" fontStyle="plain" hasLineColor="false" modelName="free" modelPosition="anywhere" textColor="#000000" visible="true" distance="10.0" ratio="0.2" preferredPlacement="source_on_edge">Eth12/1</y:EdgeLabel>
+          <y:EdgeLabel alignment="center" backgroundColor="#FFFFFF" configuration="AutoFlippingLabel" fontFamily="Dialog" fontSize="12" fontStyle="plain" hasLineColor="false" modelName="free" modelPosition="anywhere" textColor="#000000" visible="true" distance="10.0" ratio="0.8" preferredPlacement="target_on_edge">Eth1</y:EdgeLabel>
           <y:BendStyle smoothed="false"/>
         </y:PolyLineEdge>
       </data>
     </edge>
-    <edge id="e2405ea" source="spine3.dc1" target="leaf5.dc1">
-      <data key="d10">
-        <y:PolyLineEdge>
-          <y:LineStyle color="#000000" type="line" width="1.0"/>
-          <y:Arrows source="none" target="none"/>
-          <y:EdgeLabel alignment="center" backgroundColor="#FFFFFF" configuration="AutoFlippingLabel" fontFamily="Dialog" fontSize="12" fontStyle="plain" hasLineColor="false" modelName="free" modelPosition="anywhere" textColor="#000000" visible="true" distance="10.0" ratio="0.2" preferredPlacement="source_on_edge">Eth5/1</y:EdgeLabel>
-          <y:EdgeLabel alignment="center" backgroundColor="#FFFFFF" configuration="AutoFlippingLabel" fontFamily="Dialog" fontSize="12" fontStyle="plain" hasLineColor="false" modelName="free" modelPosition="anywhere" textColor="#000000" visible="true" distance="10.0" ratio="0.8" preferredPlacement="target_on_edge">Eth2</y:EdgeLabel>
-          <y:BendStyle smoothed="false"/>
-        </y:PolyLineEdge>
-      </data>
-    </edge>
-    <edge id="e914c0f" source="spine3.dc1" target="leaf7.dc1">
-      <data key="d10">
-        <y:PolyLineEdge>
-          <y:LineStyle color="#000000" type="line" width="1.0"/>
-          <y:Arrows source="none" target="none"/>
-          <y:EdgeLabel alignment="center" backgroundColor="#FFFFFF" configuration="AutoFlippingLabel" fontFamily="Dialog" fontSize="12" fontStyle="plain" hasLineColor="false" modelName="free" modelPosition="anywhere" textColor="#000000" visible="true" distance="10.0" ratio="0.2" preferredPlacement="source_on_edge">Eth6/1</y:EdgeLabel>
-          <y:EdgeLabel alignment="center" backgroundColor="#FFFFFF" configuration="AutoFlippingLabel" fontFamily="Dialog" fontSize="12" fontStyle="plain" hasLineColor="false" modelName="free" modelPosition="anywhere" textColor="#000000" visible="true" distance="10.0" ratio="0.8" preferredPlacement="target_on_edge">Eth2</y:EdgeLabel>
-          <y:BendStyle smoothed="false"/>
-        </y:PolyLineEdge>
-      </data>
-    </edge>
-    <edge id="e628bd" source="spine3.dc1" target="leaf9.dc1">
-      <data key="d10">
-        <y:PolyLineEdge>
-          <y:LineStyle color="#000000" type="line" width="1.0"/>
-          <y:Arrows source="none" target="none"/>
-          <y:EdgeLabel alignment="center" backgroundColor="#FFFFFF" configuration="AutoFlippingLabel" fontFamily="Dialog" fontSize="12" fontStyle="plain" hasLineColor="false" modelName="free" modelPosition="anywhere" textColor="#000000" visible="true" distance="10.0" ratio="0.2" preferredPlacement="source_on_edge">Eth7/1</y:EdgeLabel>
-          <y:EdgeLabel alignment="center" backgroundColor="#FFFFFF" configuration="AutoFlippingLabel" fontFamily="Dialog" fontSize="12" fontStyle="plain" hasLineColor="false" modelName="free" modelPosition="anywhere" textColor="#000000" visible="true" distance="10.0" ratio="0.8" preferredPlacement="target_on_edge">Eth2</y:EdgeLabel>
-          <y:BendStyle smoothed="false"/>
-        </y:PolyLineEdge>
-      </data>
-    </edge>
-    <edge id="e5da3b4" source="spine3.dc1" target="leaf13.dc1">
-      <data key="d10">
-        <y:PolyLineEdge>
-          <y:LineStyle color="#000000" type="line" width="1.0"/>
-          <y:Arrows source="none" target="none"/>
-          <y:EdgeLabel alignment="center" backgroundColor="#FFFFFF" configuration="AutoFlippingLabel" fontFamily="Dialog" fontSize="12" fontStyle="plain" hasLineColor="false" modelName="free" modelPosition="anywhere" textColor="#000000" visible="true" distance="10.0" ratio="0.2" preferredPlacement="source_on_edge">Eth9/1</y:EdgeLabel>
-          <y:EdgeLabel alignment="center" backgroundColor="#FFFFFF" configuration="AutoFlippingLabel" fontFamily="Dialog" fontSize="12" fontStyle="plain" hasLineColor="false" modelName="free" modelPosition="anywhere" textColor="#000000" visible="true" distance="10.0" ratio="0.8" preferredPlacement="target_on_edge">Eth2</y:EdgeLabel>
-          <y:BendStyle smoothed="false"/>
-        </y:PolyLineEdge>
-      </data>
-    </edge>
-    <edge id="e3fe0a1" source="spine3.dc1" target="leaf15.dc1">
-      <data key="d10">
-        <y:PolyLineEdge>
-          <y:LineStyle color="#000000" type="line" width="1.0"/>
-          <y:Arrows source="none" target="none"/>
-          <y:EdgeLabel alignment="center" backgroundColor="#FFFFFF" configuration="AutoFlippingLabel" fontFamily="Dialog" fontSize="12" fontStyle="plain" hasLineColor="false" modelName="free" modelPosition="anywhere" textColor="#000000" visible="true" distance="10.0" ratio="0.2" preferredPlacement="source_on_edge">Eth10/1</y:EdgeLabel>
-          <y:EdgeLabel alignment="center" backgroundColor="#FFFFFF" configuration="AutoFlippingLabel" fontFamily="Dialog" fontSize="12" fontStyle="plain" hasLineColor="false" modelName="free" modelPosition="anywhere" textColor="#000000" visible="true" distance="10.0" ratio="0.8" preferredPlacement="target_on_edge">Eth2</y:EdgeLabel>
-          <y:BendStyle smoothed="false"/>
-        </y:PolyLineEdge>
-      </data>
-    </edge>
-    <edge id="e394d2a" source="spine4.dc1" target="leaf2.dc1">
-      <data key="d10">
-        <y:PolyLineEdge>
-          <y:LineStyle color="#000000" type="line" width="1.0"/>
-          <y:Arrows source="none" target="none"/>
-          <y:EdgeLabel alignment="center" backgroundColor="#FFFFFF" configuration="AutoFlippingLabel" fontFamily="Dialog" fontSize="12" fontStyle="plain" hasLineColor="false" modelName="free" modelPosition="anywhere" textColor="#000000" visible="true" distance="10.0" ratio="0.2" preferredPlacement="source_on_edge">Eth3/1</y:EdgeLabel>
-          <y:EdgeLabel alignment="center" backgroundColor="#FFFFFF" configuration="AutoFlippingLabel" fontFamily="Dialog" fontSize="12" fontStyle="plain" hasLineColor="false" modelName="free" modelPosition="anywhere" textColor="#000000" visible="true" distance="10.0" ratio="0.8" preferredPlacement="target_on_edge">Eth2</y:EdgeLabel>
-          <y:BendStyle smoothed="false"/>
-        </y:PolyLineEdge>
-      </data>
-    </edge>
-    <edge id="e297e71" source="spine4.dc1" target="leaf4.dc1">
-      <data key="d10">
-        <y:PolyLineEdge>
-          <y:LineStyle color="#000000" type="line" width="1.0"/>
-          <y:Arrows source="none" target="none"/>
-          <y:EdgeLabel alignment="center" backgroundColor="#FFFFFF" configuration="AutoFlippingLabel" fontFamily="Dialog" fontSize="12" fontStyle="plain" hasLineColor="false" modelName="free" modelPosition="anywhere" textColor="#000000" visible="true" distance="10.0" ratio="0.2" preferredPlacement="source_on_edge">Eth4/1</y:EdgeLabel>
-          <y:EdgeLabel alignment="center" backgroundColor="#FFFFFF" configuration="AutoFlippingLabel" fontFamily="Dialog" fontSize="12" fontStyle="plain" hasLineColor="false" modelName="free" modelPosition="anywhere" textColor="#000000" visible="true" distance="10.0" ratio="0.8" preferredPlacement="target_on_edge">Eth2</y:EdgeLabel>
-          <y:BendStyle smoothed="false"/>
-        </y:PolyLineEdge>
-      </data>
-    </edge>
-    <edge id="e4c2198" source="spine4.dc1" target="leaf6.dc1">
+    <edge id="e689199" source="spine3.dc1" target="leaf1.dc1">
       <data key="d10">
         <y:PolyLineEdge>
           <y:LineStyle color="#000000" type="line" width="1.0"/>
@@ -1410,7 +1476,7 @@ Cisco C9200L-48P IOS-XE 17.9.4</y:NodeLabel>
         </y:PolyLineEdge>
       </data>
     </edge>
-    <edge id="e69d937" source="spine4.dc1" target="leaf8.dc1">
+    <edge id="e54c86f" source="spine3.dc1" target="leaf3.dc1">
       <data key="d10">
         <y:PolyLineEdge>
           <y:LineStyle color="#000000" type="line" width="1.0"/>
@@ -1421,7 +1487,7 @@ Cisco C9200L-48P IOS-XE 17.9.4</y:NodeLabel>
         </y:PolyLineEdge>
       </data>
     </edge>
-    <edge id="e38ff80" source="spine4.dc1" target="leaf10.dc1">
+    <edge id="e55e084" source="spine3.dc1" target="leaf5.dc1">
       <data key="d10">
         <y:PolyLineEdge>
           <y:LineStyle color="#000000" type="line" width="1.0"/>
@@ -1432,7 +1498,7 @@ Cisco C9200L-48P IOS-XE 17.9.4</y:NodeLabel>
         </y:PolyLineEdge>
       </data>
     </edge>
-    <edge id="e32de7f" source="spine4.dc1" target="leaf12.dc1">
+    <edge id="e7538c7" source="spine3.dc1" target="leaf7.dc1">
       <data key="d10">
         <y:PolyLineEdge>
           <y:LineStyle color="#000000" type="line" width="1.0"/>
@@ -1443,7 +1509,7 @@ Cisco C9200L-48P IOS-XE 17.9.4</y:NodeLabel>
         </y:PolyLineEdge>
       </data>
     </edge>
-    <edge id="e5e1991" source="spine4.dc1" target="leaf14.dc1">
+    <edge id="e1cf521" source="spine3.dc1" target="leaf9.dc1">
       <data key="d10">
         <y:PolyLineEdge>
           <y:LineStyle color="#000000" type="line" width="1.0"/>
@@ -1454,7 +1520,84 @@ Cisco C9200L-48P IOS-XE 17.9.4</y:NodeLabel>
         </y:PolyLineEdge>
       </data>
     </edge>
-    <edge id="e67fd39" source="spine4.dc1" target="leaf16.dc1">
+    <edge id="e3b7aeb" source="spine3.dc1" target="leaf13.dc1">
+      <data key="d10">
+        <y:PolyLineEdge>
+          <y:LineStyle color="#000000" type="line" width="1.0"/>
+          <y:Arrows source="none" target="none"/>
+          <y:EdgeLabel alignment="center" backgroundColor="#FFFFFF" configuration="AutoFlippingLabel" fontFamily="Dialog" fontSize="12" fontStyle="plain" hasLineColor="false" modelName="free" modelPosition="anywhere" textColor="#000000" visible="true" distance="10.0" ratio="0.2" preferredPlacement="source_on_edge">Eth11/1</y:EdgeLabel>
+          <y:EdgeLabel alignment="center" backgroundColor="#FFFFFF" configuration="AutoFlippingLabel" fontFamily="Dialog" fontSize="12" fontStyle="plain" hasLineColor="false" modelName="free" modelPosition="anywhere" textColor="#000000" visible="true" distance="10.0" ratio="0.8" preferredPlacement="target_on_edge">Eth2</y:EdgeLabel>
+          <y:BendStyle smoothed="false"/>
+        </y:PolyLineEdge>
+      </data>
+    </edge>
+    <edge id="e522b4e" source="spine3.dc1" target="leaf15.dc1">
+      <data key="d10">
+        <y:PolyLineEdge>
+          <y:LineStyle color="#000000" type="line" width="1.0"/>
+          <y:Arrows source="none" target="none"/>
+          <y:EdgeLabel alignment="center" backgroundColor="#FFFFFF" configuration="AutoFlippingLabel" fontFamily="Dialog" fontSize="12" fontStyle="plain" hasLineColor="false" modelName="free" modelPosition="anywhere" textColor="#000000" visible="true" distance="10.0" ratio="0.2" preferredPlacement="source_on_edge">Eth12/1</y:EdgeLabel>
+          <y:EdgeLabel alignment="center" backgroundColor="#FFFFFF" configuration="AutoFlippingLabel" fontFamily="Dialog" fontSize="12" fontStyle="plain" hasLineColor="false" modelName="free" modelPosition="anywhere" textColor="#000000" visible="true" distance="10.0" ratio="0.8" preferredPlacement="target_on_edge">Eth2</y:EdgeLabel>
+          <y:BendStyle smoothed="false"/>
+        </y:PolyLineEdge>
+      </data>
+    </edge>
+    <edge id="e71289b" source="spine4.dc1" target="leaf2.dc1">
+      <data key="d10">
+        <y:PolyLineEdge>
+          <y:LineStyle color="#000000" type="line" width="1.0"/>
+          <y:Arrows source="none" target="none"/>
+          <y:EdgeLabel alignment="center" backgroundColor="#FFFFFF" configuration="AutoFlippingLabel" fontFamily="Dialog" fontSize="12" fontStyle="plain" hasLineColor="false" modelName="free" modelPosition="anywhere" textColor="#000000" visible="true" distance="10.0" ratio="0.2" preferredPlacement="source_on_edge">Eth5/1</y:EdgeLabel>
+          <y:EdgeLabel alignment="center" backgroundColor="#FFFFFF" configuration="AutoFlippingLabel" fontFamily="Dialog" fontSize="12" fontStyle="plain" hasLineColor="false" modelName="free" modelPosition="anywhere" textColor="#000000" visible="true" distance="10.0" ratio="0.8" preferredPlacement="target_on_edge">Eth2</y:EdgeLabel>
+          <y:BendStyle smoothed="false"/>
+        </y:PolyLineEdge>
+      </data>
+    </edge>
+    <edge id="e88f148" source="spine4.dc1" target="leaf4.dc1">
+      <data key="d10">
+        <y:PolyLineEdge>
+          <y:LineStyle color="#000000" type="line" width="1.0"/>
+          <y:Arrows source="none" target="none"/>
+          <y:EdgeLabel alignment="center" backgroundColor="#FFFFFF" configuration="AutoFlippingLabel" fontFamily="Dialog" fontSize="12" fontStyle="plain" hasLineColor="false" modelName="free" modelPosition="anywhere" textColor="#000000" visible="true" distance="10.0" ratio="0.2" preferredPlacement="source_on_edge">Eth6/1</y:EdgeLabel>
+          <y:EdgeLabel alignment="center" backgroundColor="#FFFFFF" configuration="AutoFlippingLabel" fontFamily="Dialog" fontSize="12" fontStyle="plain" hasLineColor="false" modelName="free" modelPosition="anywhere" textColor="#000000" visible="true" distance="10.0" ratio="0.8" preferredPlacement="target_on_edge">Eth2</y:EdgeLabel>
+          <y:BendStyle smoothed="false"/>
+        </y:PolyLineEdge>
+      </data>
+    </edge>
+    <edge id="e423be4" source="spine4.dc1" target="leaf6.dc1">
+      <data key="d10">
+        <y:PolyLineEdge>
+          <y:LineStyle color="#000000" type="line" width="1.0"/>
+          <y:Arrows source="none" target="none"/>
+          <y:EdgeLabel alignment="center" backgroundColor="#FFFFFF" configuration="AutoFlippingLabel" fontFamily="Dialog" fontSize="12" fontStyle="plain" hasLineColor="false" modelName="free" modelPosition="anywhere" textColor="#000000" visible="true" distance="10.0" ratio="0.2" preferredPlacement="source_on_edge">Eth7/1</y:EdgeLabel>
+          <y:EdgeLabel alignment="center" backgroundColor="#FFFFFF" configuration="AutoFlippingLabel" fontFamily="Dialog" fontSize="12" fontStyle="plain" hasLineColor="false" modelName="free" modelPosition="anywhere" textColor="#000000" visible="true" distance="10.0" ratio="0.8" preferredPlacement="target_on_edge">Eth2</y:EdgeLabel>
+          <y:BendStyle smoothed="false"/>
+        </y:PolyLineEdge>
+      </data>
+    </edge>
+    <edge id="e6cbd00" source="spine4.dc1" target="leaf8.dc1">
+      <data key="d10">
+        <y:PolyLineEdge>
+          <y:LineStyle color="#000000" type="line" width="1.0"/>
+          <y:Arrows source="none" target="none"/>
+          <y:EdgeLabel alignment="center" backgroundColor="#FFFFFF" configuration="AutoFlippingLabel" fontFamily="Dialog" fontSize="12" fontStyle="plain" hasLineColor="false" modelName="free" modelPosition="anywhere" textColor="#000000" visible="true" distance="10.0" ratio="0.2" preferredPlacement="source_on_edge">Eth8/1</y:EdgeLabel>
+          <y:EdgeLabel alignment="center" backgroundColor="#FFFFFF" configuration="AutoFlippingLabel" fontFamily="Dialog" fontSize="12" fontStyle="plain" hasLineColor="false" modelName="free" modelPosition="anywhere" textColor="#000000" visible="true" distance="10.0" ratio="0.8" preferredPlacement="target_on_edge">Eth2</y:EdgeLabel>
+          <y:BendStyle smoothed="false"/>
+        </y:PolyLineEdge>
+      </data>
+    </edge>
+    <edge id="e4ffd61" source="spine4.dc1" target="leaf10.dc1">
+      <data key="d10">
+        <y:PolyLineEdge>
+          <y:LineStyle color="#000000" type="line" width="1.0"/>
+          <y:Arrows source="none" target="none"/>
+          <y:EdgeLabel alignment="center" backgroundColor="#FFFFFF" configuration="AutoFlippingLabel" fontFamily="Dialog" fontSize="12" fontStyle="plain" hasLineColor="false" modelName="free" modelPosition="anywhere" textColor="#000000" visible="true" distance="10.0" ratio="0.2" preferredPlacement="source_on_edge">Eth9/1</y:EdgeLabel>
+          <y:EdgeLabel alignment="center" backgroundColor="#FFFFFF" configuration="AutoFlippingLabel" fontFamily="Dialog" fontSize="12" fontStyle="plain" hasLineColor="false" modelName="free" modelPosition="anywhere" textColor="#000000" visible="true" distance="10.0" ratio="0.8" preferredPlacement="target_on_edge">Eth2</y:EdgeLabel>
+          <y:BendStyle smoothed="false"/>
+        </y:PolyLineEdge>
+      </data>
+    </edge>
+    <edge id="e26205c" source="spine4.dc1" target="leaf12.dc1">
       <data key="d10">
         <y:PolyLineEdge>
           <y:LineStyle color="#000000" type="line" width="1.0"/>
@@ -1465,7 +1608,29 @@ Cisco C9200L-48P IOS-XE 17.9.4</y:NodeLabel>
         </y:PolyLineEdge>
       </data>
     </edge>
-    <edge id="e9411cf" source="wan1.dc2" target="core1.dc2">
+    <edge id="e21c86b" source="spine4.dc1" target="leaf14.dc1">
+      <data key="d10">
+        <y:PolyLineEdge>
+          <y:LineStyle color="#000000" type="line" width="1.0"/>
+          <y:Arrows source="none" target="none"/>
+          <y:EdgeLabel alignment="center" backgroundColor="#FFFFFF" configuration="AutoFlippingLabel" fontFamily="Dialog" fontSize="12" fontStyle="plain" hasLineColor="false" modelName="free" modelPosition="anywhere" textColor="#000000" visible="true" distance="10.0" ratio="0.2" preferredPlacement="source_on_edge">Eth11/1</y:EdgeLabel>
+          <y:EdgeLabel alignment="center" backgroundColor="#FFFFFF" configuration="AutoFlippingLabel" fontFamily="Dialog" fontSize="12" fontStyle="plain" hasLineColor="false" modelName="free" modelPosition="anywhere" textColor="#000000" visible="true" distance="10.0" ratio="0.8" preferredPlacement="target_on_edge">Eth2</y:EdgeLabel>
+          <y:BendStyle smoothed="false"/>
+        </y:PolyLineEdge>
+      </data>
+    </edge>
+    <edge id="e328afa" source="spine4.dc1" target="leaf16.dc1">
+      <data key="d10">
+        <y:PolyLineEdge>
+          <y:LineStyle color="#000000" type="line" width="1.0"/>
+          <y:Arrows source="none" target="none"/>
+          <y:EdgeLabel alignment="center" backgroundColor="#FFFFFF" configuration="AutoFlippingLabel" fontFamily="Dialog" fontSize="12" fontStyle="plain" hasLineColor="false" modelName="free" modelPosition="anywhere" textColor="#000000" visible="true" distance="10.0" ratio="0.2" preferredPlacement="source_on_edge">Eth12/1</y:EdgeLabel>
+          <y:EdgeLabel alignment="center" backgroundColor="#FFFFFF" configuration="AutoFlippingLabel" fontFamily="Dialog" fontSize="12" fontStyle="plain" hasLineColor="false" modelName="free" modelPosition="anywhere" textColor="#000000" visible="true" distance="10.0" ratio="0.8" preferredPlacement="target_on_edge">Eth2</y:EdgeLabel>
+          <y:BendStyle smoothed="false"/>
+        </y:PolyLineEdge>
+      </data>
+    </edge>
+    <edge id="e40b786" source="wan1.dc2" target="core1.dc2">
       <data key="d10">
         <y:PolyLineEdge>
           <y:LineStyle color="#000000" type="line" width="1.0"/>
@@ -1476,29 +1641,51 @@ Cisco C9200L-48P IOS-XE 17.9.4</y:NodeLabel>
         </y:PolyLineEdge>
       </data>
     </edge>
-    <edge id="e81ae43" source="wan1.dc2" target="core2.dc2">
+    <edge id="e1f4909" source="wan1.dc2" target="core1.dc2">
       <data key="d10">
         <y:PolyLineEdge>
           <y:LineStyle color="#000000" type="line" width="1.0"/>
           <y:Arrows source="none" target="none"/>
           <y:EdgeLabel alignment="center" backgroundColor="#FFFFFF" configuration="AutoFlippingLabel" fontFamily="Dialog" fontSize="12" fontStyle="plain" hasLineColor="false" modelName="free" modelPosition="anywhere" textColor="#000000" visible="true" distance="10.0" ratio="0.2" preferredPlacement="source_on_edge">et-0/0/2</y:EdgeLabel>
+          <y:EdgeLabel alignment="center" backgroundColor="#FFFFFF" configuration="AutoFlippingLabel" fontFamily="Dialog" fontSize="12" fontStyle="plain" hasLineColor="false" modelName="free" modelPosition="anywhere" textColor="#000000" visible="true" distance="10.0" ratio="0.8" preferredPlacement="target_on_edge">Eth1/2</y:EdgeLabel>
+          <y:BendStyle smoothed="false"/>
+        </y:PolyLineEdge>
+      </data>
+    </edge>
+    <edge id="e8c343c" source="wan1.dc2" target="core2.dc2">
+      <data key="d10">
+        <y:PolyLineEdge>
+          <y:LineStyle color="#000000" type="line" width="1.0"/>
+          <y:Arrows source="none" target="none"/>
+          <y:EdgeLabel alignment="center" backgroundColor="#FFFFFF" configuration="AutoFlippingLabel" fontFamily="Dialog" fontSize="12" fontStyle="plain" hasLineColor="false" modelName="free" modelPosition="anywhere" textColor="#000000" visible="true" distance="10.0" ratio="0.2" preferredPlacement="source_on_edge">et-0/0/3</y:EdgeLabel>
           <y:EdgeLabel alignment="center" backgroundColor="#FFFFFF" configuration="AutoFlippingLabel" fontFamily="Dialog" fontSize="12" fontStyle="plain" hasLineColor="false" modelName="free" modelPosition="anywhere" textColor="#000000" visible="true" distance="10.0" ratio="0.8" preferredPlacement="target_on_edge">Eth1/1</y:EdgeLabel>
           <y:BendStyle smoothed="false"/>
         </y:PolyLineEdge>
       </data>
     </edge>
-    <edge id="e340bb3" source="wan1.dc2" target="inet2.dc2">
+    <edge id="e1e2d9b" source="wan1.dc2" target="core2.dc2">
       <data key="d10">
         <y:PolyLineEdge>
           <y:LineStyle color="#000000" type="line" width="1.0"/>
           <y:Arrows source="none" target="none"/>
           <y:EdgeLabel alignment="center" backgroundColor="#FFFFFF" configuration="AutoFlippingLabel" fontFamily="Dialog" fontSize="12" fontStyle="plain" hasLineColor="false" modelName="free" modelPosition="anywhere" textColor="#000000" visible="true" distance="10.0" ratio="0.2" preferredPlacement="source_on_edge">et-0/0/4</y:EdgeLabel>
+          <y:EdgeLabel alignment="center" backgroundColor="#FFFFFF" configuration="AutoFlippingLabel" fontFamily="Dialog" fontSize="12" fontStyle="plain" hasLineColor="false" modelName="free" modelPosition="anywhere" textColor="#000000" visible="true" distance="10.0" ratio="0.8" preferredPlacement="target_on_edge">Eth1/2</y:EdgeLabel>
+          <y:BendStyle smoothed="false"/>
+        </y:PolyLineEdge>
+      </data>
+    </edge>
+    <edge id="e43eb70" source="wan1.dc2" target="inet2.dc2">
+      <data key="d10">
+        <y:PolyLineEdge>
+          <y:LineStyle color="#000000" type="line" width="1.0"/>
+          <y:Arrows source="none" target="none"/>
+          <y:EdgeLabel alignment="center" backgroundColor="#FFFFFF" configuration="AutoFlippingLabel" fontFamily="Dialog" fontSize="12" fontStyle="plain" hasLineColor="false" modelName="free" modelPosition="anywhere" textColor="#000000" visible="true" distance="10.0" ratio="0.2" preferredPlacement="source_on_edge">et-0/0/6</y:EdgeLabel>
           <y:EdgeLabel alignment="center" backgroundColor="#FFFFFF" configuration="AutoFlippingLabel" fontFamily="Dialog" fontSize="12" fontStyle="plain" hasLineColor="false" modelName="free" modelPosition="anywhere" textColor="#000000" visible="true" distance="10.0" ratio="0.8" preferredPlacement="target_on_edge">Te0/0/1</y:EdgeLabel>
           <y:BendStyle smoothed="false"/>
         </y:PolyLineEdge>
       </data>
     </edge>
-    <edge id="e46119a" source="inet1.dc1" target="inet2.dc2">
+    <edge id="e66657" source="inet1.dc1" target="inet2.dc2">
       <data key="d10">
         <y:PolyLineEdge>
           <y:LineStyle color="#000000" type="line" width="1.0"/>
@@ -1509,7 +1696,7 @@ Cisco C9200L-48P IOS-XE 17.9.4</y:NodeLabel>
         </y:PolyLineEdge>
       </data>
     </edge>
-    <edge id="e3424c5" source="leaf1.dc1" target="access1.dc1">
+    <edge id="e92728f" source="leaf1.dc1" target="access1.dc1">
       <data key="d10">
         <y:PolyLineEdge>
           <y:LineStyle color="#000000" type="line" width="1.0"/>
@@ -1520,7 +1707,7 @@ Cisco C9200L-48P IOS-XE 17.9.4</y:NodeLabel>
         </y:PolyLineEdge>
       </data>
     </edge>
-    <edge id="e3c1fca" source="leaf3.dc1" target="access3.dc1">
+    <edge id="e7053f4" source="leaf3.dc1" target="access3.dc1">
       <data key="d10">
         <y:PolyLineEdge>
           <y:LineStyle color="#000000" type="line" width="1.0"/>
@@ -1531,7 +1718,7 @@ Cisco C9200L-48P IOS-XE 17.9.4</y:NodeLabel>
         </y:PolyLineEdge>
       </data>
     </edge>
-    <edge id="e93f4cc" source="leaf5.dc1" target="access5.dc1">
+    <edge id="e3f2586" source="leaf5.dc1" target="access5.dc1">
       <data key="d10">
         <y:PolyLineEdge>
           <y:LineStyle color="#000000" type="line" width="1.0"/>
@@ -1542,7 +1729,7 @@ Cisco C9200L-48P IOS-XE 17.9.4</y:NodeLabel>
         </y:PolyLineEdge>
       </data>
     </edge>
-    <edge id="e148f7b" source="leaf7.dc1" target="access7.dc1">
+    <edge id="e5fd8b2" source="leaf7.dc1" target="access7.dc1">
       <data key="d10">
         <y:PolyLineEdge>
           <y:LineStyle color="#000000" type="line" width="1.0"/>
@@ -1553,7 +1740,7 @@ Cisco C9200L-48P IOS-XE 17.9.4</y:NodeLabel>
         </y:PolyLineEdge>
       </data>
     </edge>
-    <edge id="e5d5b0d" source="leaf9.dc1" target="access9.dc1">
+    <edge id="e5adcaa" source="leaf9.dc1" target="access9.dc1">
       <data key="d10">
         <y:PolyLineEdge>
           <y:LineStyle color="#000000" type="line" width="1.0"/>
@@ -1564,7 +1751,7 @@ Cisco C9200L-48P IOS-XE 17.9.4</y:NodeLabel>
         </y:PolyLineEdge>
       </data>
     </edge>
-    <edge id="e2a87e" source="leaf13.dc1" target="access13.dc1">
+    <edge id="e8515ef" source="leaf13.dc1" target="access13.dc1">
       <data key="d10">
         <y:PolyLineEdge>
           <y:LineStyle color="#000000" type="line" width="1.0"/>
@@ -1575,7 +1762,7 @@ Cisco C9200L-48P IOS-XE 17.9.4</y:NodeLabel>
         </y:PolyLineEdge>
       </data>
     </edge>
-    <edge id="e435f73" source="leaf15.dc1" target="access15.dc1">
+    <edge id="e63bbc6" source="leaf15.dc1" target="access15.dc1">
       <data key="d10">
         <y:PolyLineEdge>
           <y:LineStyle color="#000000" type="line" width="1.0"/>
@@ -1586,7 +1773,7 @@ Cisco C9200L-48P IOS-XE 17.9.4</y:NodeLabel>
         </y:PolyLineEdge>
       </data>
     </edge>
-    <edge id="e3d3771" source="leaf2.dc1" target="access2.dc1">
+    <edge id="e10e06e" source="leaf2.dc1" target="access2.dc1">
       <data key="d10">
         <y:PolyLineEdge>
           <y:LineStyle color="#000000" type="line" width="1.0"/>
@@ -1597,7 +1784,7 @@ Cisco C9200L-48P IOS-XE 17.9.4</y:NodeLabel>
         </y:PolyLineEdge>
       </data>
     </edge>
-    <edge id="e733ec9" source="leaf4.dc1" target="access4.dc1">
+    <edge id="e31506f" source="leaf4.dc1" target="access4.dc1">
       <data key="d10">
         <y:PolyLineEdge>
           <y:LineStyle color="#000000" type="line" width="1.0"/>
@@ -1608,7 +1795,7 @@ Cisco C9200L-48P IOS-XE 17.9.4</y:NodeLabel>
         </y:PolyLineEdge>
       </data>
     </edge>
-    <edge id="e12d78a" source="leaf6.dc1" target="access6.dc1">
+    <edge id="e70f5d3" source="leaf6.dc1" target="access6.dc1">
       <data key="d10">
         <y:PolyLineEdge>
           <y:LineStyle color="#000000" type="line" width="1.0"/>
@@ -1619,7 +1806,7 @@ Cisco C9200L-48P IOS-XE 17.9.4</y:NodeLabel>
         </y:PolyLineEdge>
       </data>
     </edge>
-    <edge id="e1277bc" source="leaf8.dc1" target="access8.dc1">
+    <edge id="efff4e" source="leaf8.dc1" target="access8.dc1">
       <data key="d10">
         <y:PolyLineEdge>
           <y:LineStyle color="#000000" type="line" width="1.0"/>
@@ -1630,7 +1817,7 @@ Cisco C9200L-48P IOS-XE 17.9.4</y:NodeLabel>
         </y:PolyLineEdge>
       </data>
     </edge>
-    <edge id="e307145" source="leaf10.dc1" target="access10.dc1">
+    <edge id="e280add" source="leaf10.dc1" target="access10.dc1">
       <data key="d10">
         <y:PolyLineEdge>
           <y:LineStyle color="#000000" type="line" width="1.0"/>
@@ -1641,7 +1828,7 @@ Cisco C9200L-48P IOS-XE 17.9.4</y:NodeLabel>
         </y:PolyLineEdge>
       </data>
     </edge>
-    <edge id="ebcbb0" source="leaf12.dc1" target="access12.dc1">
+    <edge id="e7b88de" source="leaf12.dc1" target="access12.dc1">
       <data key="d10">
         <y:PolyLineEdge>
           <y:LineStyle color="#000000" type="line" width="1.0"/>
@@ -1652,7 +1839,7 @@ Cisco C9200L-48P IOS-XE 17.9.4</y:NodeLabel>
         </y:PolyLineEdge>
       </data>
     </edge>
-    <edge id="e48146e" source="leaf16.dc1" target="access16.dc1">
+    <edge id="e66b79" source="leaf16.dc1" target="access16.dc1">
       <data key="d10">
         <y:PolyLineEdge>
           <y:LineStyle color="#000000" type="line" width="1.0"/>
@@ -1663,62 +1850,51 @@ Cisco C9200L-48P IOS-XE 17.9.4</y:NodeLabel>
         </y:PolyLineEdge>
       </data>
     </edge>
-    <edge id="e8005f4" source="core1.dc2" target="core2.dc2">
-      <data key="d10">
-        <y:PolyLineEdge>
-          <y:LineStyle color="#000000" type="line" width="1.0"/>
-          <y:Arrows source="none" target="none"/>
-          <y:EdgeLabel alignment="center" backgroundColor="#FFFFFF" configuration="AutoFlippingLabel" fontFamily="Dialog" fontSize="12" fontStyle="plain" hasLineColor="false" modelName="free" modelPosition="anywhere" textColor="#000000" visible="true" distance="10.0" ratio="0.2" preferredPlacement="source_on_edge">Eth1/2</y:EdgeLabel>
-          <y:EdgeLabel alignment="center" backgroundColor="#FFFFFF" configuration="AutoFlippingLabel" fontFamily="Dialog" fontSize="12" fontStyle="plain" hasLineColor="false" modelName="free" modelPosition="anywhere" textColor="#000000" visible="true" distance="10.0" ratio="0.8" preferredPlacement="target_on_edge">Eth1/2</y:EdgeLabel>
-          <y:BendStyle smoothed="false"/>
-        </y:PolyLineEdge>
-      </data>
-    </edge>
-    <edge id="e1bb359" source="core1.dc2" target="leaf1.dc2">
+    <edge id="e4065f2" source="core1.dc2" target="core2.dc2">
       <data key="d10">
         <y:PolyLineEdge>
           <y:LineStyle color="#000000" type="line" width="1.0"/>
           <y:Arrows source="none" target="none"/>
           <y:EdgeLabel alignment="center" backgroundColor="#FFFFFF" configuration="AutoFlippingLabel" fontFamily="Dialog" fontSize="12" fontStyle="plain" hasLineColor="false" modelName="free" modelPosition="anywhere" textColor="#000000" visible="true" distance="10.0" ratio="0.2" preferredPlacement="source_on_edge">Eth1/3</y:EdgeLabel>
-          <y:EdgeLabel alignment="center" backgroundColor="#FFFFFF" configuration="AutoFlippingLabel" fontFamily="Dialog" fontSize="12" fontStyle="plain" hasLineColor="false" modelName="free" modelPosition="anywhere" textColor="#000000" visible="true" distance="10.0" ratio="0.8" preferredPlacement="target_on_edge">Eth1/1</y:EdgeLabel>
+          <y:EdgeLabel alignment="center" backgroundColor="#FFFFFF" configuration="AutoFlippingLabel" fontFamily="Dialog" fontSize="12" fontStyle="plain" hasLineColor="false" modelName="free" modelPosition="anywhere" textColor="#000000" visible="true" distance="10.0" ratio="0.8" preferredPlacement="target_on_edge">Eth1/3</y:EdgeLabel>
           <y:BendStyle smoothed="false"/>
         </y:PolyLineEdge>
       </data>
     </edge>
-    <edge id="e46c001" source="core1.dc2" target="leaf2.dc2">
+    <edge id="e6f9af1" source="core1.dc2" target="core2.dc2">
       <data key="d10">
         <y:PolyLineEdge>
           <y:LineStyle color="#000000" type="line" width="1.0"/>
           <y:Arrows source="none" target="none"/>
           <y:EdgeLabel alignment="center" backgroundColor="#FFFFFF" configuration="AutoFlippingLabel" fontFamily="Dialog" fontSize="12" fontStyle="plain" hasLineColor="false" modelName="free" modelPosition="anywhere" textColor="#000000" visible="true" distance="10.0" ratio="0.2" preferredPlacement="source_on_edge">Eth1/4</y:EdgeLabel>
-          <y:EdgeLabel alignment="center" backgroundColor="#FFFFFF" configuration="AutoFlippingLabel" fontFamily="Dialog" fontSize="12" fontStyle="plain" hasLineColor="false" modelName="free" modelPosition="anywhere" textColor="#000000" visible="true" distance="10.0" ratio="0.8" preferredPlacement="target_on_edge">Eth1/1</y:EdgeLabel>
+          <y:EdgeLabel alignment="center" backgroundColor="#FFFFFF" configuration="AutoFlippingLabel" fontFamily="Dialog" fontSize="12" fontStyle="plain" hasLineColor="false" modelName="free" modelPosition="anywhere" textColor="#000000" visible="true" distance="10.0" ratio="0.8" preferredPlacement="target_on_edge">Eth1/4</y:EdgeLabel>
           <y:BendStyle smoothed="false"/>
         </y:PolyLineEdge>
       </data>
     </edge>
-    <edge id="e440ace" source="core1.dc2" target="leaf3.dc2">
+    <edge id="e17a15d" source="core1.dc2" target="core2.dc2">
       <data key="d10">
         <y:PolyLineEdge>
           <y:LineStyle color="#000000" type="line" width="1.0"/>
           <y:Arrows source="none" target="none"/>
           <y:EdgeLabel alignment="center" backgroundColor="#FFFFFF" configuration="AutoFlippingLabel" fontFamily="Dialog" fontSize="12" fontStyle="plain" hasLineColor="false" modelName="free" modelPosition="anywhere" textColor="#000000" visible="true" distance="10.0" ratio="0.2" preferredPlacement="source_on_edge">Eth1/5</y:EdgeLabel>
-          <y:EdgeLabel alignment="center" backgroundColor="#FFFFFF" configuration="AutoFlippingLabel" fontFamily="Dialog" fontSize="12" fontStyle="plain" hasLineColor="false" modelName="free" modelPosition="anywhere" textColor="#000000" visible="true" distance="10.0" ratio="0.8" preferredPlacement="target_on_edge">Eth1/1</y:EdgeLabel>
+          <y:EdgeLabel alignment="center" backgroundColor="#FFFFFF" configuration="AutoFlippingLabel" fontFamily="Dialog" fontSize="12" fontStyle="plain" hasLineColor="false" modelName="free" modelPosition="anywhere" textColor="#000000" visible="true" distance="10.0" ratio="0.8" preferredPlacement="target_on_edge">Eth1/5</y:EdgeLabel>
           <y:BendStyle smoothed="false"/>
         </y:PolyLineEdge>
       </data>
     </edge>
-    <edge id="e674073" source="core1.dc2" target="leaf4.dc2">
+    <edge id="e3bcdaf" source="core1.dc2" target="core2.dc2">
       <data key="d10">
         <y:PolyLineEdge>
           <y:LineStyle color="#000000" type="line" width="1.0"/>
           <y:Arrows source="none" target="none"/>
           <y:EdgeLabel alignment="center" backgroundColor="#FFFFFF" configuration="AutoFlippingLabel" fontFamily="Dialog" fontSize="12" fontStyle="plain" hasLineColor="false" modelName="free" modelPosition="anywhere" textColor="#000000" visible="true" distance="10.0" ratio="0.2" preferredPlacement="source_on_edge">Eth1/6</y:EdgeLabel>
-          <y:EdgeLabel alignment="center" backgroundColor="#FFFFFF" configuration="AutoFlippingLabel" fontFamily="Dialog" fontSize="12" fontStyle="plain" hasLineColor="false" modelName="free" modelPosition="anywhere" textColor="#000000" visible="true" distance="10.0" ratio="0.8" preferredPlacement="target_on_edge">Eth1/1</y:EdgeLabel>
+          <y:EdgeLabel alignment="center" backgroundColor="#FFFFFF" configuration="AutoFlippingLabel" fontFamily="Dialog" fontSize="12" fontStyle="plain" hasLineColor="false" modelName="free" modelPosition="anywhere" textColor="#000000" visible="true" distance="10.0" ratio="0.8" preferredPlacement="target_on_edge">Eth1/6</y:EdgeLabel>
           <y:BendStyle smoothed="false"/>
         </y:PolyLineEdge>
       </data>
     </edge>
-    <edge id="ef3b73" source="core1.dc2" target="leaf5.dc2">
+    <edge id="e1e7d43" source="core1.dc2" target="leaf1.dc2">
       <data key="d10">
         <y:PolyLineEdge>
           <y:LineStyle color="#000000" type="line" width="1.0"/>
@@ -1729,7 +1905,18 @@ Cisco C9200L-48P IOS-XE 17.9.4</y:NodeLabel>
         </y:PolyLineEdge>
       </data>
     </edge>
-    <edge id="e7e9778" source="core1.dc2" target="leaf7.dc2">
+    <edge id="e359c62" source="core1.dc2" target="leaf2.dc2">
+      <data key="d10">
+        <y:PolyLineEdge>
+          <y:LineStyle color="#000000" type="line" width="1.0"/>
+          <y:Arrows source="none" target="none"/>
+          <y:EdgeLabel alignment="center" backgroundColor="#FFFFFF" configuration="AutoFlippingLabel" fontFamily="Dialog" fontSize="12" fontStyle="plain" hasLineColor="false" modelName="free" modelPosition="anywhere" textColor="#000000" visible="true" distance="10.0" ratio="0.2" preferredPlacement="source_on_edge">Eth1/8</y:EdgeLabel>
+          <y:EdgeLabel alignment="center" backgroundColor="#FFFFFF" configuration="AutoFlippingLabel" fontFamily="Dialog" fontSize="12" fontStyle="plain" hasLineColor="false" modelName="free" modelPosition="anywhere" textColor="#000000" visible="true" distance="10.0" ratio="0.8" preferredPlacement="target_on_edge">Eth1/1</y:EdgeLabel>
+          <y:BendStyle smoothed="false"/>
+        </y:PolyLineEdge>
+      </data>
+    </edge>
+    <edge id="e2e935b" source="core1.dc2" target="leaf3.dc2">
       <data key="d10">
         <y:PolyLineEdge>
           <y:LineStyle color="#000000" type="line" width="1.0"/>
@@ -1740,7 +1927,7 @@ Cisco C9200L-48P IOS-XE 17.9.4</y:NodeLabel>
         </y:PolyLineEdge>
       </data>
     </edge>
-    <edge id="e20b4bc" source="core1.dc2" target="leaf8.dc2">
+    <edge id="e6dba4b" source="core1.dc2" target="leaf4.dc2">
       <data key="d10">
         <y:PolyLineEdge>
           <y:LineStyle color="#000000" type="line" width="1.0"/>
@@ -1751,51 +1938,40 @@ Cisco C9200L-48P IOS-XE 17.9.4</y:NodeLabel>
         </y:PolyLineEdge>
       </data>
     </edge>
-    <edge id="e6ada0e" source="core2.dc2" target="leaf1.dc2">
+    <edge id="e25cb5d" source="core1.dc2" target="leaf5.dc2">
       <data key="d10">
         <y:PolyLineEdge>
           <y:LineStyle color="#000000" type="line" width="1.0"/>
           <y:Arrows source="none" target="none"/>
-          <y:EdgeLabel alignment="center" backgroundColor="#FFFFFF" configuration="AutoFlippingLabel" fontFamily="Dialog" fontSize="12" fontStyle="plain" hasLineColor="false" modelName="free" modelPosition="anywhere" textColor="#000000" visible="true" distance="10.0" ratio="0.2" preferredPlacement="source_on_edge">Eth1/3</y:EdgeLabel>
-          <y:EdgeLabel alignment="center" backgroundColor="#FFFFFF" configuration="AutoFlippingLabel" fontFamily="Dialog" fontSize="12" fontStyle="plain" hasLineColor="false" modelName="free" modelPosition="anywhere" textColor="#000000" visible="true" distance="10.0" ratio="0.8" preferredPlacement="target_on_edge">Eth1/2</y:EdgeLabel>
+          <y:EdgeLabel alignment="center" backgroundColor="#FFFFFF" configuration="AutoFlippingLabel" fontFamily="Dialog" fontSize="12" fontStyle="plain" hasLineColor="false" modelName="free" modelPosition="anywhere" textColor="#000000" visible="true" distance="10.0" ratio="0.2" preferredPlacement="source_on_edge">Eth1/11</y:EdgeLabel>
+          <y:EdgeLabel alignment="center" backgroundColor="#FFFFFF" configuration="AutoFlippingLabel" fontFamily="Dialog" fontSize="12" fontStyle="plain" hasLineColor="false" modelName="free" modelPosition="anywhere" textColor="#000000" visible="true" distance="10.0" ratio="0.8" preferredPlacement="target_on_edge">Eth1/1</y:EdgeLabel>
           <y:BendStyle smoothed="false"/>
         </y:PolyLineEdge>
       </data>
     </edge>
-    <edge id="eb59b0" source="core2.dc2" target="leaf2.dc2">
+    <edge id="e5d9108" source="core1.dc2" target="leaf7.dc2">
       <data key="d10">
         <y:PolyLineEdge>
           <y:LineStyle color="#000000" type="line" width="1.0"/>
           <y:Arrows source="none" target="none"/>
-          <y:EdgeLabel alignment="center" backgroundColor="#FFFFFF" configuration="AutoFlippingLabel" fontFamily="Dialog" fontSize="12" fontStyle="plain" hasLineColor="false" modelName="free" modelPosition="anywhere" textColor="#000000" visible="true" distance="10.0" ratio="0.2" preferredPlacement="source_on_edge">Eth1/4</y:EdgeLabel>
-          <y:EdgeLabel alignment="center" backgroundColor="#FFFFFF" configuration="AutoFlippingLabel" fontFamily="Dialog" fontSize="12" fontStyle="plain" hasLineColor="false" modelName="free" modelPosition="anywhere" textColor="#000000" visible="true" distance="10.0" ratio="0.8" preferredPlacement="target_on_edge">Eth1/2</y:EdgeLabel>
+          <y:EdgeLabel alignment="center" backgroundColor="#FFFFFF" configuration="AutoFlippingLabel" fontFamily="Dialog" fontSize="12" fontStyle="plain" hasLineColor="false" modelName="free" modelPosition="anywhere" textColor="#000000" visible="true" distance="10.0" ratio="0.2" preferredPlacement="source_on_edge">Eth1/13</y:EdgeLabel>
+          <y:EdgeLabel alignment="center" backgroundColor="#FFFFFF" configuration="AutoFlippingLabel" fontFamily="Dialog" fontSize="12" fontStyle="plain" hasLineColor="false" modelName="free" modelPosition="anywhere" textColor="#000000" visible="true" distance="10.0" ratio="0.8" preferredPlacement="target_on_edge">Eth1/1</y:EdgeLabel>
           <y:BendStyle smoothed="false"/>
         </y:PolyLineEdge>
       </data>
     </edge>
-    <edge id="e4033fd" source="core2.dc2" target="leaf3.dc2">
+    <edge id="e6934ce" source="core1.dc2" target="leaf8.dc2">
       <data key="d10">
         <y:PolyLineEdge>
           <y:LineStyle color="#000000" type="line" width="1.0"/>
           <y:Arrows source="none" target="none"/>
-          <y:EdgeLabel alignment="center" backgroundColor="#FFFFFF" configuration="AutoFlippingLabel" fontFamily="Dialog" fontSize="12" fontStyle="plain" hasLineColor="false" modelName="free" modelPosition="anywhere" textColor="#000000" visible="true" distance="10.0" ratio="0.2" preferredPlacement="source_on_edge">Eth1/5</y:EdgeLabel>
-          <y:EdgeLabel alignment="center" backgroundColor="#FFFFFF" configuration="AutoFlippingLabel" fontFamily="Dialog" fontSize="12" fontStyle="plain" hasLineColor="false" modelName="free" modelPosition="anywhere" textColor="#000000" visible="true" distance="10.0" ratio="0.8" preferredPlacement="target_on_edge">Eth1/2</y:EdgeLabel>
+          <y:EdgeLabel alignment="center" backgroundColor="#FFFFFF" configuration="AutoFlippingLabel" fontFamily="Dialog" fontSize="12" fontStyle="plain" hasLineColor="false" modelName="free" modelPosition="anywhere" textColor="#000000" visible="true" distance="10.0" ratio="0.2" preferredPlacement="source_on_edge">Eth1/14</y:EdgeLabel>
+          <y:EdgeLabel alignment="center" backgroundColor="#FFFFFF" configuration="AutoFlippingLabel" fontFamily="Dialog" fontSize="12" fontStyle="plain" hasLineColor="false" modelName="free" modelPosition="anywhere" textColor="#000000" visible="true" distance="10.0" ratio="0.8" preferredPlacement="target_on_edge">Eth1/1</y:EdgeLabel>
           <y:BendStyle smoothed="false"/>
         </y:PolyLineEdge>
       </data>
     </edge>
-    <edge id="e4ddb77" source="core2.dc2" target="leaf4.dc2">
-      <data key="d10">
-        <y:PolyLineEdge>
-          <y:LineStyle color="#000000" type="line" width="1.0"/>
-          <y:Arrows source="none" target="none"/>
-          <y:EdgeLabel alignment="center" backgroundColor="#FFFFFF" configuration="AutoFlippingLabel" fontFamily="Dialog" fontSize="12" fontStyle="plain" hasLineColor="false" modelName="free" modelPosition="anywhere" textColor="#000000" visible="true" distance="10.0" ratio="0.2" preferredPlacement="source_on_edge">Eth1/6</y:EdgeLabel>
-          <y:EdgeLabel alignment="center" backgroundColor="#FFFFFF" configuration="AutoFlippingLabel" fontFamily="Dialog" fontSize="12" fontStyle="plain" hasLineColor="false" modelName="free" modelPosition="anywhere" textColor="#000000" visible="true" distance="10.0" ratio="0.8" preferredPlacement="target_on_edge">Eth1/2</y:EdgeLabel>
-          <y:BendStyle smoothed="false"/>
-        </y:PolyLineEdge>
-      </data>
-    </edge>
-    <edge id="e670e0c" source="core2.dc2" target="leaf5.dc2">
+    <edge id="e83e462" source="core2.dc2" target="leaf1.dc2">
       <data key="d10">
         <y:PolyLineEdge>
           <y:LineStyle color="#000000" type="line" width="1.0"/>
@@ -1806,7 +1982,18 @@ Cisco C9200L-48P IOS-XE 17.9.4</y:NodeLabel>
         </y:PolyLineEdge>
       </data>
     </edge>
-    <edge id="e7b5f9f" source="core2.dc2" target="leaf7.dc2">
+    <edge id="e8a07c4" source="core2.dc2" target="leaf2.dc2">
+      <data key="d10">
+        <y:PolyLineEdge>
+          <y:LineStyle color="#000000" type="line" width="1.0"/>
+          <y:Arrows source="none" target="none"/>
+          <y:EdgeLabel alignment="center" backgroundColor="#FFFFFF" configuration="AutoFlippingLabel" fontFamily="Dialog" fontSize="12" fontStyle="plain" hasLineColor="false" modelName="free" modelPosition="anywhere" textColor="#000000" visible="true" distance="10.0" ratio="0.2" preferredPlacement="source_on_edge">Eth1/8</y:EdgeLabel>
+          <y:EdgeLabel alignment="center" backgroundColor="#FFFFFF" configuration="AutoFlippingLabel" fontFamily="Dialog" fontSize="12" fontStyle="plain" hasLineColor="false" modelName="free" modelPosition="anywhere" textColor="#000000" visible="true" distance="10.0" ratio="0.8" preferredPlacement="target_on_edge">Eth1/2</y:EdgeLabel>
+          <y:BendStyle smoothed="false"/>
+        </y:PolyLineEdge>
+      </data>
+    </edge>
+    <edge id="eec2d9" source="core2.dc2" target="leaf3.dc2">
       <data key="d10">
         <y:PolyLineEdge>
           <y:LineStyle color="#000000" type="line" width="1.0"/>
@@ -1817,7 +2004,7 @@ Cisco C9200L-48P IOS-XE 17.9.4</y:NodeLabel>
         </y:PolyLineEdge>
       </data>
     </edge>
-    <edge id="e91dd4b" source="core2.dc2" target="leaf8.dc2">
+    <edge id="e4d51fb" source="core2.dc2" target="leaf4.dc2">
       <data key="d10">
         <y:PolyLineEdge>
           <y:LineStyle color="#000000" type="line" width="1.0"/>
@@ -1828,7 +2015,40 @@ Cisco C9200L-48P IOS-XE 17.9.4</y:NodeLabel>
         </y:PolyLineEdge>
       </data>
     </edge>
-    <edge id="e2f0488" source="access1.dc1" target="ap1.dc1">
+    <edge id="e41f6a1" source="core2.dc2" target="leaf5.dc2">
+      <data key="d10">
+        <y:PolyLineEdge>
+          <y:LineStyle color="#000000" type="line" width="1.0"/>
+          <y:Arrows source="none" target="none"/>
+          <y:EdgeLabel alignment="center" backgroundColor="#FFFFFF" configuration="AutoFlippingLabel" fontFamily="Dialog" fontSize="12" fontStyle="plain" hasLineColor="false" modelName="free" modelPosition="anywhere" textColor="#000000" visible="true" distance="10.0" ratio="0.2" preferredPlacement="source_on_edge">Eth1/11</y:EdgeLabel>
+          <y:EdgeLabel alignment="center" backgroundColor="#FFFFFF" configuration="AutoFlippingLabel" fontFamily="Dialog" fontSize="12" fontStyle="plain" hasLineColor="false" modelName="free" modelPosition="anywhere" textColor="#000000" visible="true" distance="10.0" ratio="0.8" preferredPlacement="target_on_edge">Eth1/2</y:EdgeLabel>
+          <y:BendStyle smoothed="false"/>
+        </y:PolyLineEdge>
+      </data>
+    </edge>
+    <edge id="e411245" source="core2.dc2" target="leaf7.dc2">
+      <data key="d10">
+        <y:PolyLineEdge>
+          <y:LineStyle color="#000000" type="line" width="1.0"/>
+          <y:Arrows source="none" target="none"/>
+          <y:EdgeLabel alignment="center" backgroundColor="#FFFFFF" configuration="AutoFlippingLabel" fontFamily="Dialog" fontSize="12" fontStyle="plain" hasLineColor="false" modelName="free" modelPosition="anywhere" textColor="#000000" visible="true" distance="10.0" ratio="0.2" preferredPlacement="source_on_edge">Eth1/13</y:EdgeLabel>
+          <y:EdgeLabel alignment="center" backgroundColor="#FFFFFF" configuration="AutoFlippingLabel" fontFamily="Dialog" fontSize="12" fontStyle="plain" hasLineColor="false" modelName="free" modelPosition="anywhere" textColor="#000000" visible="true" distance="10.0" ratio="0.8" preferredPlacement="target_on_edge">Eth1/2</y:EdgeLabel>
+          <y:BendStyle smoothed="false"/>
+        </y:PolyLineEdge>
+      </data>
+    </edge>
+    <edge id="e6ffb96" source="core2.dc2" target="leaf8.dc2">
+      <data key="d10">
+        <y:PolyLineEdge>
+          <y:LineStyle color="#000000" type="line" width="1.0"/>
+          <y:Arrows source="none" target="none"/>
+          <y:EdgeLabel alignment="center" backgroundColor="#FFFFFF" configuration="AutoFlippingLabel" fontFamily="Dialog" fontSize="12" fontStyle="plain" hasLineColor="false" modelName="free" modelPosition="anywhere" textColor="#000000" visible="true" distance="10.0" ratio="0.2" preferredPlacement="source_on_edge">Eth1/14</y:EdgeLabel>
+          <y:EdgeLabel alignment="center" backgroundColor="#FFFFFF" configuration="AutoFlippingLabel" fontFamily="Dialog" fontSize="12" fontStyle="plain" hasLineColor="false" modelName="free" modelPosition="anywhere" textColor="#000000" visible="true" distance="10.0" ratio="0.8" preferredPlacement="target_on_edge">Eth1/2</y:EdgeLabel>
+          <y:BendStyle smoothed="false"/>
+        </y:PolyLineEdge>
+      </data>
+    </edge>
+    <edge id="e370aa4" source="access1.dc1" target="ap1.dc1">
       <data key="d10">
         <y:PolyLineEdge>
           <y:LineStyle color="#000000" type="line" width="1.0"/>
@@ -1839,7 +2059,7 @@ Cisco C9200L-48P IOS-XE 17.9.4</y:NodeLabel>
         </y:PolyLineEdge>
       </data>
     </edge>
-    <edge id="e1bf6d8" source="access3.dc1" target="ap3.dc1">
+    <edge id="e2869c1" source="access3.dc1" target="ap3.dc1">
       <data key="d10">
         <y:PolyLineEdge>
           <y:LineStyle color="#000000" type="line" width="1.0"/>
@@ -1850,7 +2070,7 @@ Cisco C9200L-48P IOS-XE 17.9.4</y:NodeLabel>
         </y:PolyLineEdge>
       </data>
     </edge>
-    <edge id="e465202" source="access5.dc1" target="ap5.dc1">
+    <edge id="e12e03f" source="access5.dc1" target="ap5.dc1">
       <data key="d10">
         <y:PolyLineEdge>
           <y:LineStyle color="#000000" type="line" width="1.0"/>
@@ -1861,7 +2081,7 @@ Cisco C9200L-48P IOS-XE 17.9.4</y:NodeLabel>
         </y:PolyLineEdge>
       </data>
     </edge>
-    <edge id="e133404" source="access7.dc1" target="ap7.dc1">
+    <edge id="e6d6e70" source="access7.dc1" target="ap7.dc1">
       <data key="d10">
         <y:PolyLineEdge>
           <y:LineStyle color="#000000" type="line" width="1.0"/>
@@ -1872,7 +2092,7 @@ Cisco C9200L-48P IOS-XE 17.9.4</y:NodeLabel>
         </y:PolyLineEdge>
       </data>
     </edge>
-    <edge id="ed014e" source="access9.dc1" target="ap9.dc1">
+    <edge id="e49fcca" source="access9.dc1" target="ap9.dc1">
       <data key="d10">
         <y:PolyLineEdge>
           <y:LineStyle color="#000000" type="line" width="1.0"/>
@@ -1883,7 +2103,7 @@ Cisco C9200L-48P IOS-XE 17.9.4</y:NodeLabel>
         </y:PolyLineEdge>
       </data>
     </edge>
-    <edge id="e2449a8" source="access13.dc1" target="ap13.dc1">
+    <edge id="e80159b" source="access13.dc1" target="ap13.dc1">
       <data key="d10">
         <y:PolyLineEdge>
           <y:LineStyle color="#000000" type="line" width="1.0"/>
@@ -1894,7 +2114,7 @@ Cisco C9200L-48P IOS-XE 17.9.4</y:NodeLabel>
         </y:PolyLineEdge>
       </data>
     </edge>
-    <edge id="e14a86d" source="access15.dc1" target="ap15.dc1">
+    <edge id="e4dad6" source="access15.dc1" target="ap15.dc1">
       <data key="d10">
         <y:PolyLineEdge>
           <y:LineStyle color="#000000" type="line" width="1.0"/>
@@ -1905,7 +2125,7 @@ Cisco C9200L-48P IOS-XE 17.9.4</y:NodeLabel>
         </y:PolyLineEdge>
       </data>
     </edge>
-    <edge id="e67cd2f" source="access2.dc1" target="ap2.dc1">
+    <edge id="e96c994" source="access2.dc1" target="ap2.dc1">
       <data key="d10">
         <y:PolyLineEdge>
           <y:LineStyle color="#000000" type="line" width="1.0"/>
@@ -1916,7 +2136,7 @@ Cisco C9200L-48P IOS-XE 17.9.4</y:NodeLabel>
         </y:PolyLineEdge>
       </data>
     </edge>
-    <edge id="e8c8b61" source="access4.dc1" target="ap4.dc1">
+    <edge id="e2e188e" source="access4.dc1" target="ap4.dc1">
       <data key="d10">
         <y:PolyLineEdge>
           <y:LineStyle color="#000000" type="line" width="1.0"/>
@@ -1927,7 +2147,7 @@ Cisco C9200L-48P IOS-XE 17.9.4</y:NodeLabel>
         </y:PolyLineEdge>
       </data>
     </edge>
-    <edge id="e5eaea1" source="access6.dc1" target="ap6.dc1">
+    <edge id="e30abbe" source="access6.dc1" target="ap6.dc1">
       <data key="d10">
         <y:PolyLineEdge>
           <y:LineStyle color="#000000" type="line" width="1.0"/>
@@ -1938,7 +2158,7 @@ Cisco C9200L-48P IOS-XE 17.9.4</y:NodeLabel>
         </y:PolyLineEdge>
       </data>
     </edge>
-    <edge id="e32ca00" source="access8.dc1" target="ap8.dc1">
+    <edge id="e649fd3" source="access8.dc1" target="ap8.dc1">
       <data key="d10">
         <y:PolyLineEdge>
           <y:LineStyle color="#000000" type="line" width="1.0"/>
@@ -1949,7 +2169,7 @@ Cisco C9200L-48P IOS-XE 17.9.4</y:NodeLabel>
         </y:PolyLineEdge>
       </data>
     </edge>
-    <edge id="e905ad3" source="access10.dc1" target="ap10.dc1">
+    <edge id="e1c42e4" source="access10.dc1" target="ap10.dc1">
       <data key="d10">
         <y:PolyLineEdge>
           <y:LineStyle color="#000000" type="line" width="1.0"/>
@@ -1960,7 +2180,7 @@ Cisco C9200L-48P IOS-XE 17.9.4</y:NodeLabel>
         </y:PolyLineEdge>
       </data>
     </edge>
-    <edge id="e7c9e68" source="access12.dc1" target="ap12.dc1">
+    <edge id="e6bfd39" source="access12.dc1" target="ap12.dc1">
       <data key="d10">
         <y:PolyLineEdge>
           <y:LineStyle color="#000000" type="line" width="1.0"/>
@@ -1971,7 +2191,7 @@ Cisco C9200L-48P IOS-XE 17.9.4</y:NodeLabel>
         </y:PolyLineEdge>
       </data>
     </edge>
-    <edge id="e24cc54" source="access16.dc1" target="ap16.dc1">
+    <edge id="e646848" source="access16.dc1" target="ap16.dc1">
       <data key="d10">
         <y:PolyLineEdge>
           <y:LineStyle color="#000000" type="line" width="1.0"/>
@@ -1982,7 +2202,7 @@ Cisco C9200L-48P IOS-XE 17.9.4</y:NodeLabel>
         </y:PolyLineEdge>
       </data>
     </edge>
-    <edge id="e847c37" source="leaf1.dc2" target="access1.dc2">
+    <edge id="ef1ed5" source="leaf1.dc2" target="access1.dc2">
       <data key="d10">
         <y:PolyLineEdge>
           <y:LineStyle color="#000000" type="line" width="1.0"/>
@@ -1993,7 +2213,7 @@ Cisco C9200L-48P IOS-XE 17.9.4</y:NodeLabel>
         </y:PolyLineEdge>
       </data>
     </edge>
-    <edge id="e613638" source="leaf2.dc2" target="access2.dc2">
+    <edge id="e3677d7" source="leaf2.dc2" target="access2.dc2">
       <data key="d10">
         <y:PolyLineEdge>
           <y:LineStyle color="#000000" type="line" width="1.0"/>
@@ -2004,7 +2224,7 @@ Cisco C9200L-48P IOS-XE 17.9.4</y:NodeLabel>
         </y:PolyLineEdge>
       </data>
     </edge>
-    <edge id="e77a08f" source="leaf3.dc2" target="access3.dc2">
+    <edge id="e183cf9" source="leaf3.dc2" target="access3.dc2">
       <data key="d10">
         <y:PolyLineEdge>
           <y:LineStyle color="#000000" type="line" width="1.0"/>
@@ -2015,7 +2235,7 @@ Cisco C9200L-48P IOS-XE 17.9.4</y:NodeLabel>
         </y:PolyLineEdge>
       </data>
     </edge>
-    <edge id="e5f3043" source="leaf4.dc2" target="access4.dc2">
+    <edge id="e5a7d47" source="leaf4.dc2" target="access4.dc2">
       <data key="d10">
         <y:PolyLineEdge>
           <y:LineStyle color="#000000" type="line" width="1.0"/>
@@ -2026,7 +2246,7 @@ Cisco C9200L-48P IOS-XE 17.9.4</y:NodeLabel>
         </y:PolyLineEdge>
       </data>
     </edge>
-    <edge id="e913ebc" source="leaf5.dc2" target="access5.dc2">
+    <edge id="e51c76b" source="leaf5.dc2" target="access5.dc2">
       <data key="d10">
         <y:PolyLineEdge>
           <y:LineStyle color="#000000" type="line" width="1.0"/>
@@ -2037,7 +2257,7 @@ Cisco C9200L-48P IOS-XE 17.9.4</y:NodeLabel>
         </y:PolyLineEdge>
       </data>
     </edge>
-    <edge id="e4d1d83" source="leaf7.dc2" target="access7.dc2">
+    <edge id="e4bb26d" source="leaf7.dc2" target="access7.dc2">
       <data key="d10">
         <y:PolyLineEdge>
           <y:LineStyle color="#000000" type="line" width="1.0"/>
@@ -2048,7 +2268,7 @@ Cisco C9200L-48P IOS-XE 17.9.4</y:NodeLabel>
         </y:PolyLineEdge>
       </data>
     </edge>
-    <edge id="e3174b2" source="leaf8.dc2" target="access8.dc2">
+    <edge id="e2fc71d" source="leaf8.dc2" target="access8.dc2">
       <data key="d10">
         <y:PolyLineEdge>
           <y:LineStyle color="#000000" type="line" width="1.0"/>
