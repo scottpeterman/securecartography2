@@ -522,6 +522,26 @@ class DiscoveryEngine:
     # Exclusion
     # =========================================================================
 
+    CRAWL_OPTIONS_FILE = "crawl_options.json"
+
+    @staticmethod
+    def load_map_excludes(folder: Path) -> List[str]:
+        """Exclude patterns a crawl recorded in its output folder (for rebuilds)."""
+        try:
+            data = json.loads((Path(folder) / DiscoveryEngine.CRAWL_OPTIONS_FILE).read_text())
+            return DiscoveryEngine._expand_patterns(data.get("exclude") or [])
+        except Exception:
+            return []
+
+    @staticmethod
+    def load_excluded_devices(folder: Path) -> List[str]:
+        """Names/IPs of devices a crawl excluded after logging in (for rebuilds)."""
+        try:
+            data = json.loads((Path(folder) / DiscoveryEngine.CRAWL_OPTIONS_FILE).read_text())
+            return [str(x).lower() for x in data.get("excluded_devices") or []]
+        except Exception:
+            return []
+
     @staticmethod
     def _expand_patterns(exclude_patterns: List[str]) -> List[str]:
         """Split comma-separated entries into individual lowercase substrings."""
@@ -661,6 +681,8 @@ class DiscoveryEngine:
         self._node_status: Dict[str, str] = {}       # name -> failed | not_dialed
         self._not_dialed: Dict[str, Tuple[str, str]] = {}  # key -> (reason, from)
         self._excluded_by_pattern: Dict[str, int] = {}
+        self._map_excludes: List[str] = []           # also kept off map.json
+        self._excluded_devices: Set[str] = set()     # names/IPs of devices excluded after login
         self._dns_fallback_hits = 0
         self._alt_targets: Dict[str, List[str]] = {}  # crawl target -> fallback IPs (router-id)
         self._routing_queued = 0
@@ -1864,6 +1886,8 @@ class DiscoveryEngine:
 
         # Reset state for new crawl
         self.reset_state()
+        # After the reset, which clears it: the map filter for this crawl
+        self._map_excludes = expanded_excludes
 
         result = DiscoveryResult(
             seed_devices=seeds,
@@ -2000,7 +2024,12 @@ class DiscoveryEngine:
                 if device.discovery_success:
                     result.successful += 1
                     depth_discovered += 1
-                    result.devices.append(device)
+                    # Excluded devices (matched on what the device says about
+                    # itself after login) stay out of the results, so out of
+                    # map.json - appending first put them on the map.
+                    excluded, matching_pattern = self._should_exclude_device(device, exclude_patterns)
+                    if not excluded:
+                        result.devices.append(device)
 
                     # Emit device complete event
                     method = device.discovered_via.value if device.discovered_via else "unknown"
@@ -2015,9 +2044,13 @@ class DiscoveryEngine:
                         depth=depth,
                     )
 
-                    # Check exclusion (sys_descr, hostname, sys_name)
-                    excluded, matching_pattern = self._should_exclude_device(device, exclude_patterns)
                     if excluded:
+                        # Every name it was known by, so neighbor links that
+                        # point at it are dropped from the map as well.
+                        for ident in (target, self._target_names.get(target), device.hostname,
+                                      device.sys_name, device.fqdn, device.ip_address):
+                            if ident:
+                                self._excluded_devices.add(str(ident).strip().lower().rstrip("."))
                         result.excluded += 1
                         depth_excluded += 1
                         self._excluded_by_pattern[matching_pattern] = (
@@ -2232,6 +2265,11 @@ class DiscoveryEngine:
             topology_map = self._generate_topology_map(result.devices)
             map_file = output_dir / 'map.json'
             await self._write_json_file(map_file, topology_map)
+            # Rebuilds re-apply the same exclusions without being told
+            await self._write_json_file(output_dir / self.CRAWL_OPTIONS_FILE, {
+                "exclude": exclude_patterns, "domains": domains,
+                "excluded_devices": sorted(self._excluded_devices),
+            })
             self._log(f"Topology map saved to: {map_file}", LogLevel.INFO)
 
         # Emit topology update
@@ -2282,7 +2320,9 @@ class DiscoveryEngine:
         self._node_status[key] = "not_dialed"
         self.events.neighbor_skipped(key, reason, from_device)
 
-    def _generate_topology_map(self, devices: List[Device]) -> Dict[str, Any]:
+    def _generate_topology_map(self, devices: List[Device],
+                               exclude_patterns: Optional[List[str]] = None,
+                               excluded_devices: Optional[List[str]] = None) -> Dict[str, Any]:
         """
         Generate topology map from discovered devices with bidirectional validation.
 
@@ -2304,6 +2344,44 @@ class DiscoveryEngine:
             }
         }
         """
+        # Exclude patterns keep matching neighbors off the map, not just
+        # undialed: excluding "dell" means no Dell servers on the drawing.
+        # Defaults to this crawl's patterns; rebuilds pass the recorded ones.
+        map_excludes = (self._expand_patterns(exclude_patterns)
+                        if exclude_patterns is not None
+                        else list(getattr(self, "_map_excludes", []) or []))
+        # Devices excluded after login: drop links toward them by any name
+        # they were known by. A bare name ("c324") also covers what the
+        # neighbors advertise ("c324.iad1"), the same rule as aliasing.
+        excluded_set = {str(x).strip().lower().rstrip(".") for x in (
+            excluded_devices if excluded_devices is not None
+            else getattr(self, "_excluded_devices", set()) or set())}
+        excluded_bare = {x for x in excluded_set if "." not in x and not is_ip_address(x)}
+
+        def points_at_excluded(neighbor, peer_name: str) -> bool:
+            if not excluded_set:
+                return False
+            name = (peer_name or "").strip().lower().rstrip(".")
+            if name in excluded_set or (neighbor.remote_ip and neighbor.remote_ip in excluded_set):
+                return True
+            return "." in name and name.split(".", 1)[0] in excluded_bare
+
+        def peer_identity(owner: Device, neighbor) -> str:
+            """
+            Node name for a neighbor. A name with spaces is a description,
+            not a hostname - Broadcom NIC firmware LLDP agents advertise the
+            NIC model ("Broadcom Adv. Dual 10G SFP+ ...") from every server -
+            and keying on it merges unrelated NICs into one node. Use the
+            chassis ID instead, or failing that the attachment point.
+            """
+            name = (neighbor.remote_device or "").strip()
+            if name and any(c.isspace() for c in name):
+                if neighbor.chassis_id:
+                    return neighbor.chassis_id
+                owner_name = owner.sys_name or owner.hostname or owner.ip_address
+                return f"{name} @ {owner_name}:{neighbor.local_interface}"
+            return neighbor.remote_device
+
         # Build lookup for device info by various identifiers
         device_info: Dict[str, Device] = {}
         for device in devices:
@@ -2313,6 +2391,35 @@ class DiscoveryEngine:
                 device_info[device.sys_name] = device
             if device.ip_address:
                 device_info[device.ip_address] = device
+
+        # Neighbors can name a device differently from how it names itself:
+        # LLDP advertises "c324.iad1" while the box's sysName is "c324", so
+        # its links went to a second node and the device sat alone. Alias a
+        # neighbor name to a device when the neighbor's management IP is that
+        # device's, or when its first label equals exactly one device's bare
+        # name. Distinct boxes like c101a.iad1 / c101a.iad2 both carry dots,
+        # so the bare-name rule can never merge them.
+        bare_names: Dict[str, List[Device]] = {}
+        for device in devices:
+            for n in {device.sys_name, device.hostname}:
+                if n and "." not in n and not is_ip_address(n):
+                    group = bare_names.setdefault(n.lower(), [])
+                    if device not in group:
+                        group.append(device)
+        for device in devices:
+            for neighbor in device.neighbors:
+                name = neighbor.remote_device
+                if not name or name in device_info:
+                    continue
+                target = device_info.get(neighbor.remote_ip) if neighbor.remote_ip else None
+                if target is None and "." in name and not is_ip_address(name):
+                    group = bare_names.get(name.split(".")[0].lower(), [])
+                    if len(group) == 1:
+                        target = group[0]
+                if target is not None and target is not device:
+                    device_info[name] = target
+                    self._vprint(f"Aliasing neighbor name {name} -> "
+                                 f"{target.sys_name or target.hostname}", 2)
 
         # Get canonical name for a device
         def get_canonical_name(device: Device) -> str:
@@ -2363,7 +2470,11 @@ class DiscoveryEngine:
                     continue
 
                 # Get canonical peer name
-                peer_name = neighbor.remote_device
+                peer_name = peer_identity(device, neighbor)
+                if peer_name not in device_info and (
+                        (map_excludes and self._neighbor_exclusion(neighbor, None, map_excludes))
+                        or points_at_excluded(neighbor, peer_name)):
+                    continue
                 canonical_peer = peer_name
                 if peer_name in device_info:
                     peer_dev = device_info[peer_name]
@@ -2497,7 +2608,11 @@ class DiscoveryEngine:
                     continue
 
                 # Get canonical peer name
-                peer_name = neighbor.remote_device
+                peer_name = peer_identity(device, neighbor)
+                if peer_name not in device_info and (
+                        (map_excludes and self._neighbor_exclusion(neighbor, None, map_excludes))
+                        or points_at_excluded(neighbor, peer_name)):
+                    continue
                 canonical_peer = peer_name
                 if peer_name in device_info:
                     peer_dev = device_info[peer_name]
@@ -2541,6 +2656,8 @@ class DiscoveryEngine:
                             )
                 elif not peer_platform and neighbor.remote_description:
                     peer_platform = extract_platform(neighbor.remote_description)
+                if not peer_platform and peer_name != neighbor.remote_device:
+                    peer_platform = neighbor.remote_device      # the NIC/model string
 
                 peer_ip = neighbor.remote_ip
                 if neighbor.protocol in ROUTING_PROTOCOLS and peer_name in device_info:
@@ -2562,6 +2679,14 @@ class DiscoveryEngine:
                 conn = [local_if, remote_if]
                 peer_connections[canonical_peer]["connections"].append(conn)
                 peer_connections[canonical_peer]["protocols"].append(neighbor.protocol.value)
+                # Raw strings the neighbor advertised - what the exclude
+                # filter matched against - kept verbatim for the viewer.
+                adv = peer_connections[canonical_peer].setdefault("advertised", {})
+                for key, val in (("name", neighbor.remote_device),
+                                 ("platform", neighbor.remote_platform),
+                                 ("description", neighbor.remote_description)):
+                    if val and key not in adv:
+                        adv[key] = val
                 used_local_interfaces.add(local_if)
 
             node["peers"] = peer_connections

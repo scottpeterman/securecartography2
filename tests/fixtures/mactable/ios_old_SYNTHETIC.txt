@@ -1,0 +1,5 @@
+Non-static Address Table:
+Destination Address  Address Type  VLAN  Destination Port
+-------------------  ------------  ----  --------------------
+0050.7966.6800       Dynamic          1  FastEthernet0/5
+b0a7.3700.0002       Dynamic         10  FastEthernet0/6

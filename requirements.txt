@@ -10,6 +10,8 @@ cryptography>=42.0
 PyQt6>=6.6
 PyQt6-WebEngine>=6.6
 openpyxl>=3.1
+netaddr>=1.0               # OUI vendor lookup, offline
+truststore>=0.9            # oui-update TLS via OS trust store
 requests>=2.30
 # Optional: PDF audit reports
 # reportlab>=4.0

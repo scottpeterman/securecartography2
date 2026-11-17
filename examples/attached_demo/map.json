@@ -1,0 +1,738 @@
+{
+  "rtr-s0142": {
+    "node_details": {
+      "ip": "10.142.0.1",
+      "platform": "Cisco IOS-XE",
+      "model": "ISR4331",
+      "serial": "",
+      "os_version": "17.9.5",
+      "vendor": "cisco",
+      "metadata": {
+        "sys_name": "rtr-s0142",
+        "sys_descr": "Cisco IOS XE Software, ISR4300",
+        "sys_location": "Store 0142",
+        "sys_contact": "",
+        "sys_object_id": "",
+        "uptime_ticks": null,
+        "fqdn": "rtr-s0142.example.com",
+        "discovered_via": "snmp",
+        "credential_used": "",
+        "discovered_at": "2026-11-17T14:35:33.623509",
+        "discovery_duration_ms": null,
+        "depth": 0,
+        "discovery_errors": [],
+        "inventory_source": "",
+        "hardware_rev": "",
+        "firmware_rev": "",
+        "mfg_name": "",
+        "chassis": [],
+        "device_dir": "rtr-s0142",
+        "enrichment": {
+          "ssh": {
+            "status": "ok",
+            "config_file": "config.txt",
+            "mac_table_file": null,
+            "mac_table_entries": 0,
+            "arp_table_file": null
+          }
+        },
+        "counts": {
+          "interfaces": 1,
+          "neighbors": 1,
+          "arp_entries": 22,
+          "chassis": 0
+        },
+        "interfaces": [
+          {
+            "name": "Gi0/0/1",
+            "if_index": null,
+            "description": null,
+            "alias": null,
+            "ip_address": "10.142.0.1",
+            "mac_address": "e8:0a:b9:10:01:11",
+            "speed_mbps": null,
+            "mtu": null,
+            "status": "unknown"
+          }
+        ],
+        "arp_table": {
+          "54:7f:54:10:01:11": "10.142.10.21",
+          "54:7f:54:10:02:22": "10.142.10.22",
+          "00:0b:4f:10:01:11": "10.142.10.23",
+          "d0:43:1e:10:01:11": "10.142.10.31",
+          "d0:43:1e:10:02:22": "10.142.10.32",
+          "90:75:de:10:01:11": "10.142.10.41",
+          "00:20:3d:10:01:11": "10.142.10.42",
+          "64:16:7f:10:01:11": "10.142.30.12",
+          "50:16:f4:10:01:11": "10.142.20.12",
+          "b8:a4:4f:10:01:11": "10.142.40.11",
+          "b8:a4:4f:10:02:22": "10.142.40.12",
+          "b8:a4:4f:10:03:33": "10.142.40.13",
+          "34:5e:08:10:01:11": "10.142.20.50",
+          "f4:64:12:10:01:11": "10.142.20.61",
+          "60:1a:c7:10:01:11": "10.142.20.71",
+          "60:fd:a6:10:01:11": "10.142.20.72",
+          "da:a1:19:10:01:11": "10.142.20.73",
+          "10:06:1c:10:01:11": "10.142.20.74",
+          "d0:43:1e:10:03:33": "10.142.20.81",
+          "00:80:77:10:01:11": "10.142.20.82",
+          "0c:75:d2:10:01:11": "10.142.40.21",
+          "dc:a6:32:10:01:11": "10.142.20.91"
+        },
+        "neighbors": [
+          {
+            "local_interface": "GigabitEthernet0/0/1",
+            "local_interface_index": null,
+            "remote_device": "sw1-s0142.example.com",
+            "remote_interface": "GigabitEthernet1/0/48",
+            "remote_ip": "10.142.0.2",
+            "remote_platform": "C9300-48P",
+            "remote_description": null,
+            "remote_capabilities": null,
+            "protocol": "cdp",
+            "chassis_id": null,
+            "chassis_id_subtype": null,
+            "port_id_subtype": null,
+            "remote_router_id": null,
+            "raw_index": null
+          }
+        ]
+      }
+    },
+    "peers": {
+      "sw1-s0142": {
+        "ip": "10.142.0.2",
+        "platform": "Cisco IOS-XE",
+        "connections": [
+          [
+            "Gi0/0/1",
+            "Gi1/0/48"
+          ]
+        ],
+        "protocols": [
+          "cdp"
+        ],
+        "advertised": {
+          "name": "sw1-s0142.example.com",
+          "platform": "C9300-48P"
+        }
+      }
+    }
+  },
+  "sw1-s0142": {
+    "node_details": {
+      "ip": "10.142.0.2",
+      "platform": "Cisco IOS-XE",
+      "model": "C9300-48P",
+      "serial": "",
+      "os_version": "17.9.5",
+      "vendor": "cisco",
+      "metadata": {
+        "sys_name": "sw1-s0142",
+        "sys_descr": "Cisco IOS XE Software, Catalyst L3 Switch",
+        "sys_location": "Store 0142",
+        "sys_contact": "",
+        "sys_object_id": "",
+        "uptime_ticks": null,
+        "fqdn": "sw1-s0142.example.com",
+        "discovered_via": "snmp",
+        "credential_used": "",
+        "discovered_at": "2026-11-17T14:35:33.623556",
+        "discovery_duration_ms": null,
+        "depth": 0,
+        "discovery_errors": [],
+        "inventory_source": "",
+        "hardware_rev": "",
+        "firmware_rev": "",
+        "mfg_name": "",
+        "chassis": [],
+        "device_dir": "sw1-s0142",
+        "enrichment": {
+          "collected_at": "2026-11-17T09:00:00",
+          "ssh": {
+            "status": "ok",
+            "config_file": "config.txt",
+            "mac_table_file": "mac_table.txt",
+            "mac_table_entries": 25,
+            "arp_table_file": null,
+            "arp_entries": 0
+          }
+        },
+        "counts": {
+          "interfaces": 0,
+          "neighbors": 4,
+          "arp_entries": 0,
+          "chassis": 0
+        },
+        "interfaces": [],
+        "arp_table": {},
+        "neighbors": [
+          {
+            "local_interface": "GigabitEthernet1/0/48",
+            "local_interface_index": null,
+            "remote_device": "rtr-s0142.example.com",
+            "remote_interface": "GigabitEthernet0/0/1",
+            "remote_ip": "10.142.0.1",
+            "remote_platform": "ISR4331",
+            "remote_description": null,
+            "remote_capabilities": null,
+            "protocol": "cdp",
+            "chassis_id": null,
+            "chassis_id_subtype": null,
+            "port_id_subtype": null,
+            "remote_router_id": null,
+            "raw_index": null
+          },
+          {
+            "local_interface": "GigabitEthernet1/0/47",
+            "local_interface_index": null,
+            "remote_device": "sw2-s0142.example.com",
+            "remote_interface": "GigabitEthernet1/1/1",
+            "remote_ip": "10.142.0.3",
+            "remote_platform": "C9200L-24P-4G",
+            "remote_description": null,
+            "remote_capabilities": null,
+            "protocol": "cdp",
+            "chassis_id": null,
+            "chassis_id_subtype": null,
+            "port_id_subtype": null,
+            "remote_router_id": null,
+            "raw_index": null
+          },
+          {
+            "local_interface": "GigabitEthernet1/0/46",
+            "local_interface_index": null,
+            "remote_device": "sw2-s0142.example.com",
+            "remote_interface": "GigabitEthernet1/1/2",
+            "remote_ip": "10.142.0.3",
+            "remote_platform": "C9200L-24P-4G",
+            "remote_description": null,
+            "remote_capabilities": null,
+            "protocol": "cdp",
+            "chassis_id": null,
+            "chassis_id_subtype": null,
+            "port_id_subtype": null,
+            "remote_router_id": null,
+            "raw_index": null
+          },
+          {
+            "local_interface": "GigabitEthernet1/0/12",
+            "local_interface_index": null,
+            "remote_device": "SEP64167F100111",
+            "remote_interface": "Port 1",
+            "remote_ip": null,
+            "remote_platform": "Polycom VVX 450",
+            "remote_description": null,
+            "remote_capabilities": null,
+            "protocol": "lldp",
+            "chassis_id": null,
+            "chassis_id_subtype": null,
+            "port_id_subtype": null,
+            "remote_router_id": null,
+            "raw_index": null
+          }
+        ]
+      }
+    },
+    "peers": {
+      "rtr-s0142": {
+        "ip": "10.142.0.1",
+        "platform": "Cisco IOS-XE",
+        "connections": [
+          [
+            "Gi1/0/48",
+            "Gi0/0/1"
+          ]
+        ],
+        "protocols": [
+          "cdp"
+        ],
+        "advertised": {
+          "name": "rtr-s0142.example.com",
+          "platform": "ISR4331"
+        }
+      },
+      "sw2-s0142": {
+        "ip": "10.142.0.3",
+        "platform": "Cisco IOS-XE",
+        "connections": [
+          [
+            "Gi1/0/47",
+            "Gi1/1/1"
+          ],
+          [
+            "Gi1/0/46",
+            "Gi1/1/2"
+          ]
+        ],
+        "protocols": [
+          "cdp",
+          "cdp"
+        ],
+        "advertised": {
+          "name": "sw2-s0142.example.com",
+          "platform": "C9200L-24P-4G"
+        }
+      },
+      "SEP64167F100111": {
+        "ip": null,
+        "platform": "Polycom VVX 450",
+        "connections": [
+          [
+            "Gi1/0/12",
+            "Port 1"
+          ]
+        ],
+        "protocols": [
+          "lldp"
+        ],
+        "advertised": {
+          "name": "SEP64167F100111",
+          "platform": "Polycom VVX 450"
+        }
+      }
+    }
+  },
+  "sw2-s0142": {
+    "node_details": {
+      "ip": "10.142.0.3",
+      "platform": "Cisco IOS-XE",
+      "model": "C9200L-24P-4G",
+      "serial": "",
+      "os_version": "17.9.5",
+      "vendor": "cisco",
+      "metadata": {
+        "sys_name": "sw2-s0142",
+        "sys_descr": "Cisco IOS XE Software, Catalyst L3 Switch",
+        "sys_location": "Store 0142",
+        "sys_contact": "",
+        "sys_object_id": "",
+        "uptime_ticks": null,
+        "fqdn": "sw2-s0142.example.com",
+        "discovered_via": "snmp",
+        "credential_used": "",
+        "discovered_at": "2026-11-17T14:35:33.623562",
+        "discovery_duration_ms": null,
+        "depth": 0,
+        "discovery_errors": [],
+        "inventory_source": "",
+        "hardware_rev": "",
+        "firmware_rev": "",
+        "mfg_name": "",
+        "chassis": [],
+        "device_dir": "sw2-s0142",
+        "enrichment": {
+          "collected_at": "2026-11-17T09:00:00",
+          "ssh": {
+            "status": "ok",
+            "config_file": "config.txt",
+            "mac_table_file": "mac_table.txt",
+            "mac_table_entries": 25,
+            "arp_table_file": null,
+            "arp_entries": 0
+          }
+        },
+        "counts": {
+          "interfaces": 0,
+          "neighbors": 2,
+          "arp_entries": 0,
+          "chassis": 0
+        },
+        "interfaces": [],
+        "arp_table": {},
+        "neighbors": [
+          {
+            "local_interface": "GigabitEthernet1/1/1",
+            "local_interface_index": null,
+            "remote_device": "sw1-s0142.example.com",
+            "remote_interface": "GigabitEthernet1/0/47",
+            "remote_ip": "10.142.0.2",
+            "remote_platform": "C9300-48P",
+            "remote_description": null,
+            "remote_capabilities": null,
+            "protocol": "cdp",
+            "chassis_id": null,
+            "chassis_id_subtype": null,
+            "port_id_subtype": null,
+            "remote_router_id": null,
+            "raw_index": null
+          },
+          {
+            "local_interface": "GigabitEthernet1/1/2",
+            "local_interface_index": null,
+            "remote_device": "sw1-s0142.example.com",
+            "remote_interface": "GigabitEthernet1/0/46",
+            "remote_ip": "10.142.0.2",
+            "remote_platform": "C9300-48P",
+            "remote_description": null,
+            "remote_capabilities": null,
+            "protocol": "cdp",
+            "chassis_id": null,
+            "chassis_id_subtype": null,
+            "port_id_subtype": null,
+            "remote_router_id": null,
+            "raw_index": null
+          }
+        ]
+      }
+    },
+    "peers": {
+      "sw1-s0142": {
+        "ip": "10.142.0.2",
+        "platform": "Cisco IOS-XE",
+        "connections": [
+          [
+            "Gi1/1/1",
+            "Gi1/0/47"
+          ],
+          [
+            "Gi1/1/2",
+            "Gi1/0/46"
+          ]
+        ],
+        "protocols": [
+          "cdp",
+          "cdp"
+        ],
+        "advertised": {
+          "name": "sw1-s0142.example.com",
+          "platform": "C9300-48P"
+        }
+      }
+    }
+  },
+  "fw-s0217": {
+    "node_details": {
+      "ip": "10.217.0.1",
+      "platform": "Juniper SRX345 JUNOS 22.4R3",
+      "model": "SRX345",
+      "serial": "",
+      "os_version": "22.4R3",
+      "vendor": "juniper",
+      "metadata": {
+        "sys_name": "fw-s0217",
+        "sys_descr": "Juniper Networks, Inc. srx345 internet router, kernel JUNOS 22.4R3",
+        "sys_location": "Store 0217",
+        "sys_contact": "",
+        "sys_object_id": "",
+        "uptime_ticks": null,
+        "fqdn": "fw-s0217.example.com",
+        "discovered_via": "snmp",
+        "credential_used": "",
+        "discovered_at": "2026-11-17T14:35:33.623737",
+        "discovery_duration_ms": null,
+        "depth": 0,
+        "discovery_errors": [],
+        "inventory_source": "",
+        "hardware_rev": "",
+        "firmware_rev": "",
+        "mfg_name": "",
+        "chassis": [],
+        "device_dir": "fw-s0217",
+        "enrichment": {
+          "ssh": {
+            "status": "ok",
+            "config_file": "config.txt",
+            "mac_table_file": null,
+            "mac_table_entries": 0,
+            "arp_table_file": "arp_table.txt"
+          }
+        },
+        "counts": {
+          "interfaces": 0,
+          "neighbors": 2,
+          "arp_entries": 0,
+          "chassis": 0
+        },
+        "interfaces": [],
+        "arp_table": {},
+        "neighbors": [
+          {
+            "local_interface": "ge-0/0/14",
+            "local_interface_index": null,
+            "remote_device": "ex-s0217.example.com",
+            "remote_interface": "ge-0/1/0",
+            "remote_ip": "10.217.0.2",
+            "remote_platform": "EX2300-48P",
+            "remote_description": null,
+            "remote_capabilities": null,
+            "protocol": "lldp",
+            "chassis_id": null,
+            "chassis_id_subtype": null,
+            "port_id_subtype": null,
+            "remote_router_id": null,
+            "raw_index": null
+          },
+          {
+            "local_interface": "ge-0/0/15",
+            "local_interface_index": null,
+            "remote_device": "ex-s0217.example.com",
+            "remote_interface": "ge-0/1/1",
+            "remote_ip": "10.217.0.2",
+            "remote_platform": "EX2300-48P",
+            "remote_description": null,
+            "remote_capabilities": null,
+            "protocol": "lldp",
+            "chassis_id": null,
+            "chassis_id_subtype": null,
+            "port_id_subtype": null,
+            "remote_router_id": null,
+            "raw_index": null
+          }
+        ]
+      }
+    },
+    "peers": {
+      "ex-s0217": {
+        "ip": "10.217.0.2",
+        "platform": "Juniper EX2300-48P JUNOS 22.4R3",
+        "connections": [
+          [
+            "ge-0/0/14",
+            "ge-0/1/0"
+          ],
+          [
+            "ge-0/0/15",
+            "ge-0/1/1"
+          ]
+        ],
+        "protocols": [
+          "lldp",
+          "lldp"
+        ],
+        "advertised": {
+          "name": "ex-s0217.example.com",
+          "platform": "EX2300-48P"
+        }
+      }
+    }
+  },
+  "ex-s0217": {
+    "node_details": {
+      "ip": "10.217.0.2",
+      "platform": "Juniper EX2300-48P JUNOS 22.4R3",
+      "model": "EX2300-48P",
+      "serial": "",
+      "os_version": "22.4R3",
+      "vendor": "juniper",
+      "metadata": {
+        "sys_name": "ex-s0217",
+        "sys_descr": "Juniper Networks, Inc. ex2300-48p Ethernet Switch, kernel JUNOS 22.4R3",
+        "sys_location": "Store 0217",
+        "sys_contact": "",
+        "sys_object_id": "",
+        "uptime_ticks": null,
+        "fqdn": "ex-s0217.example.com",
+        "discovered_via": "snmp",
+        "credential_used": "",
+        "discovered_at": "2026-11-17T14:35:33.623742",
+        "discovery_duration_ms": null,
+        "depth": 0,
+        "discovery_errors": [],
+        "inventory_source": "",
+        "hardware_rev": "",
+        "firmware_rev": "",
+        "mfg_name": "",
+        "chassis": [],
+        "device_dir": "ex-s0217",
+        "enrichment": {
+          "collected_at": "2026-11-17T09:00:00",
+          "ssh": {
+            "status": "ok",
+            "config_file": "config.txt",
+            "mac_table_file": "mac_table.txt",
+            "mac_table_entries": 18,
+            "arp_table_file": null,
+            "arp_entries": 0
+          }
+        },
+        "counts": {
+          "interfaces": 0,
+          "neighbors": 3,
+          "arp_entries": 0,
+          "chassis": 0
+        },
+        "interfaces": [],
+        "arp_table": {},
+        "neighbors": [
+          {
+            "local_interface": "ge-0/1/0",
+            "local_interface_index": null,
+            "remote_device": "fw-s0217.example.com",
+            "remote_interface": "ge-0/0/14",
+            "remote_ip": "10.217.0.1",
+            "remote_platform": "SRX345",
+            "remote_description": null,
+            "remote_capabilities": null,
+            "protocol": "lldp",
+            "chassis_id": null,
+            "chassis_id_subtype": null,
+            "port_id_subtype": null,
+            "remote_router_id": null,
+            "raw_index": null
+          },
+          {
+            "local_interface": "ge-0/1/1",
+            "local_interface_index": null,
+            "remote_device": "fw-s0217.example.com",
+            "remote_interface": "ge-0/0/15",
+            "remote_ip": "10.217.0.1",
+            "remote_platform": "SRX345",
+            "remote_description": null,
+            "remote_capabilities": null,
+            "protocol": "lldp",
+            "chassis_id": null,
+            "chassis_id_subtype": null,
+            "port_id_subtype": null,
+            "remote_router_id": null,
+            "raw_index": null
+          },
+          {
+            "local_interface": "ge-0/0/10",
+            "local_interface_index": null,
+            "remote_device": "Yealink-100111",
+            "remote_interface": "WAN PORT",
+            "remote_ip": null,
+            "remote_platform": "Yealink T54W",
+            "remote_description": null,
+            "remote_capabilities": null,
+            "protocol": "lldp",
+            "chassis_id": null,
+            "chassis_id_subtype": null,
+            "port_id_subtype": null,
+            "remote_router_id": null,
+            "raw_index": null
+          }
+        ]
+      }
+    },
+    "peers": {
+      "fw-s0217": {
+        "ip": "10.217.0.1",
+        "platform": "Juniper SRX345 JUNOS 22.4R3",
+        "connections": [
+          [
+            "ge-0/1/0",
+            "ge-0/0/14"
+          ],
+          [
+            "ge-0/1/1",
+            "ge-0/0/15"
+          ]
+        ],
+        "protocols": [
+          "lldp",
+          "lldp"
+        ],
+        "advertised": {
+          "name": "fw-s0217.example.com",
+          "platform": "SRX345"
+        }
+      },
+      "Yealink-100111": {
+        "ip": null,
+        "platform": "Yealink T54W",
+        "connections": [
+          [
+            "ge-0/0/10",
+            "WAN PORT"
+          ]
+        ],
+        "protocols": [
+          "lldp"
+        ],
+        "advertised": {
+          "name": "Yealink-100111",
+          "platform": "Yealink T54W"
+        }
+      }
+    }
+  },
+  "sw1-s0388": {
+    "node_details": {
+      "ip": "10.88.0.2",
+      "platform": "Arista CCS-720XP-48ZC2 EOS 4.31.2F",
+      "model": "CCS-720XP-48ZC2",
+      "serial": "",
+      "os_version": "4.31.2F",
+      "vendor": "arista",
+      "metadata": {
+        "sys_name": "sw1-s0388",
+        "sys_descr": "Arista Networks EOS version 4.31.2F running on an Arista CCS-720XP-48ZC2",
+        "sys_location": "Store 0388",
+        "sys_contact": "",
+        "sys_object_id": "",
+        "uptime_ticks": null,
+        "fqdn": "sw1-s0388.example.com",
+        "discovered_via": "snmp",
+        "credential_used": "",
+        "discovered_at": "2026-11-17T14:35:33.623823",
+        "discovery_duration_ms": null,
+        "depth": 0,
+        "discovery_errors": [],
+        "inventory_source": "",
+        "hardware_rev": "",
+        "firmware_rev": "",
+        "mfg_name": "",
+        "chassis": [],
+        "device_dir": "sw1-s0388",
+        "enrichment": {
+          "collected_at": "2026-11-17T09:00:00",
+          "ssh": {
+            "status": "ok",
+            "config_file": null,
+            "mac_table_file": "mac_table.txt",
+            "mac_table_entries": 13,
+            "arp_table_file": "arp_table.txt",
+            "arp_entries": 13
+          }
+        },
+        "counts": {
+          "interfaces": 0,
+          "neighbors": 1,
+          "arp_entries": 0,
+          "chassis": 0
+        },
+        "interfaces": [],
+        "arp_table": {},
+        "neighbors": [
+          {
+            "local_interface": "Ethernet52",
+            "local_interface_index": null,
+            "remote_device": "wan-cpe-s0388",
+            "remote_interface": "ge-0/0/0",
+            "remote_ip": null,
+            "remote_platform": "Carrier managed CPE",
+            "remote_description": null,
+            "remote_capabilities": null,
+            "protocol": "lldp",
+            "chassis_id": null,
+            "chassis_id_subtype": null,
+            "port_id_subtype": null,
+            "remote_router_id": null,
+            "raw_index": null
+          }
+        ]
+      }
+    },
+    "peers": {
+      "wan-cpe-s0388": {
+        "ip": null,
+        "platform": "Carrier managed CPE",
+        "connections": [
+          [
+            "Eth52",
+            "ge-0/0/0"
+          ]
+        ],
+        "protocols": [
+          "lldp"
+        ],
+        "advertised": {
+          "name": "wan-cpe-s0388",
+          "platform": "Carrier managed CPE"
+        }
+      }
+    }
+  }
+}

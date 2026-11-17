@@ -43,6 +43,11 @@ if not HAS_VAULT:
     except ImportError:
         pass
 
+from .mactable import (
+    ARP_TABLE_COMMANDS, ARP_TABLE_FILE, MAC_TABLE_COMMANDS, MAC_TABLE_FILE,
+    is_cli_error, parse_arp_table, parse_mac_table,
+)
+
 logger = logging.getLogger(__name__)
 
 
@@ -130,6 +135,10 @@ class DeviceAuditResult:
     jump_via: Optional[str] = None          # bastion description, None if direct
     config_file: Optional[str] = None       # file name written in the device folder
     inventory_file: Optional[str] = None
+    mac_table_file: Optional[str] = None    # mac_table.txt, switches only
+    mac_table_entries: int = 0              # parsed unicast endpoint entries
+    arp_table_file: Optional[str] = None    # arp_table.txt
+    arp_table: Dict[str, str] = field(default_factory=dict)  # MAC -> IP, parsed
 
 
 @dataclass
@@ -388,6 +397,10 @@ class AuditCollector:
         inventory_collected = False
         config_size = 0
         inventory_size = 0
+        mac_table_file: Optional[str] = None
+        mac_table_entries = 0
+        arp_table_file: Optional[str] = None
+        arp_table: Dict[str, str] = {}
         used_name: Optional[str] = None
         jump_via = jump.describe() if jump is not None and hasattr(jump, "describe") else None
 
@@ -441,6 +454,28 @@ class AuditCollector:
                         inventory_size = len(inventory_output)
                         if debug:
                             print(f"[AUDIT] Inventory written: {inventory_size} bytes")
+
+                    # Collect MAC table (switching platforms only). Optional:
+                    # a router with no bridge table is not an audit failure.
+                    mac_output = self._collect_mac_table(client, vendor, debug)
+                    if mac_output is not None:
+                        with open(output_folder / MAC_TABLE_FILE, 'w', encoding='utf-8') as f:
+                            f.write(mac_output)
+                        mac_table_file = MAC_TABLE_FILE
+                        mac_table_entries = len(parse_mac_table(mac_output))
+                        if debug:
+                            print(f"[AUDIT] MAC table written: {mac_table_entries} entries")
+
+                    # Collect ARP over SSH - rides the jump host, which SNMP
+                    # cannot, so routed sites still get MAC -> IP.
+                    arp_output = self._collect_arp_table(client, vendor, debug)
+                    if arp_output is not None:
+                        with open(output_folder / ARP_TABLE_FILE, 'w', encoding='utf-8') as f:
+                            f.write(arp_output)
+                        arp_table_file = ARP_TABLE_FILE
+                        arp_table = parse_arp_table(arp_output)
+                        if debug:
+                            print(f"[AUDIT] ARP table written: {len(arp_table)} entries")
                 break
 
             except (SecondFactorRequired, TargetUnreachable) as e:
@@ -485,6 +520,10 @@ class AuditCollector:
             jump_via=jump_via,
             config_file="config.txt" if config_collected else None,
             inventory_file="inventory.txt" if inventory_collected else None,
+            mac_table_file=mac_table_file,
+            mac_table_entries=mac_table_entries,
+            arp_table_file=arp_table_file,
+            arp_table=arp_table,
         )
 
     def _ssh_credential_names(self, preferred: Optional[str] = None) -> List[str]:
@@ -547,6 +586,63 @@ class AuditCollector:
             if debug:
                 print(f"[AUDIT] Config collection failed: {e}")
             return None
+
+    def _collect_mac_table(
+        self,
+        client: SSHClient,
+        vendor: str,
+        debug: bool = False,
+    ) -> Optional[str]:
+        """
+        Collect the bridge forwarding table.
+
+        Tries each command for the vendor until one is not rejected by the
+        CLI. Returns the raw output (possibly an empty table), or None when
+        the vendor has no MAC table command or every command was rejected.
+        """
+        for cmd in MAC_TABLE_COMMANDS.get(vendor.lower(), []):
+            try:
+                if debug:
+                    print(f"[AUDIT] Sending: {cmd}")
+                output = client.execute_command(cmd, timeout=self.timeout)
+            except Exception as e:
+                if debug:
+                    print(f"[AUDIT] MAC table command failed: {e}")
+                return None
+            if output and not is_cli_error(output):
+                return output
+        return None
+
+    def _collect_arp_table(
+        self,
+        client: SSHClient,
+        vendor: str,
+        debug: bool = False,
+    ) -> Optional[str]:
+        """
+        Collect the ARP table.
+
+        Returns the output of the first command that parses to at least one
+        entry; failing that, the first output that was not a CLI error (an
+        empty but valid table); None when nothing usable came back.
+        """
+        fallback: Optional[str] = None
+        for cmd in ARP_TABLE_COMMANDS.get(vendor.lower(), []):
+            try:
+                if debug:
+                    print(f"[AUDIT] Sending: {cmd}")
+                output = client.execute_command(cmd, timeout=self.timeout)
+            except Exception as e:
+                if debug:
+                    print(f"[AUDIT] ARP command failed: {e}")
+                return fallback
+            if not output or is_cli_error(output):
+                continue
+            if parse_arp_table(output):
+                return output
+            if fallback is None:
+                fallback = output
+        return fallback
 
     def _collect_inventory(
         self,

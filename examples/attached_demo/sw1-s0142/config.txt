@@ -1,0 +1,12 @@
+hostname sw1-s0142
+!
+interface GigabitEthernet1/0/46
+ channel-group 1 mode active
+!
+interface GigabitEthernet1/0/47
+ channel-group 1 mode active
+!
+interface Port-channel1
+ switchport mode trunk
+!
+end

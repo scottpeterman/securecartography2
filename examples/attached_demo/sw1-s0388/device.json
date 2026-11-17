@@ -1,0 +1,56 @@
+{
+  "hostname": "sw1-s0388",
+  "ip_address": "10.88.0.2",
+  "sys_name": "sw1-s0388",
+  "sys_descr": "Arista Networks EOS version 4.31.2F running on an Arista CCS-720XP-48ZC2",
+  "sys_location": "Store 0388",
+  "sys_contact": null,
+  "sys_object_id": null,
+  "uptime_ticks": null,
+  "vendor": "arista",
+  "model": "CCS-720XP-48ZC2",
+  "os_version": "4.31.2F",
+  "serial": null,
+  "interfaces": [],
+  "neighbors": [
+    {
+      "local_interface": "Ethernet52",
+      "local_interface_index": null,
+      "remote_device": "wan-cpe-s0388",
+      "remote_interface": "ge-0/0/0",
+      "remote_ip": null,
+      "remote_platform": "Carrier managed CPE",
+      "remote_description": null,
+      "remote_capabilities": null,
+      "protocol": "lldp",
+      "chassis_id": null,
+      "chassis_id_subtype": null,
+      "port_id_subtype": null,
+      "remote_router_id": null,
+      "raw_index": null
+    }
+  ],
+  "arp_table": {},
+  "ip_addresses": [],
+  "routing_peers": [],
+  "entity": {},
+  "enrichment": {
+    "collected_at": "2026-11-17T09:00:00",
+    "ssh": {
+      "status": "ok",
+      "config_file": null,
+      "mac_table_file": "mac_table.txt",
+      "mac_table_entries": 13,
+      "arp_table_file": "arp_table.txt",
+      "arp_entries": 13
+    }
+  },
+  "discovered_via": "snmp",
+  "discovered_at": "2026-11-17T14:35:33.623823",
+  "discovery_duration_ms": null,
+  "credential_used": null,
+  "fqdn": "sw1-s0388.example.com",
+  "depth": 0,
+  "discovery_success": true,
+  "discovery_errors": []
+}

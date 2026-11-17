@@ -330,6 +330,13 @@ Examples:
         help='Output map.json path (default: <input_dir>/map.json)'
     )
     rebuild_parser.add_argument(
+        '--exclude',
+        action='append',
+        dest='exclude',
+        help='Keep matching neighbors off the map (comma-separated substrings; '
+             'default: the patterns the crawl recorded in crawl_options.json)'
+    )
+    rebuild_parser.add_argument(
         '-v', '--verbose',
         action='store_true',
         help='Show details during rebuild'
@@ -717,7 +724,14 @@ def cmd_rebuild(args) -> int:
 
     # Generate topology map
     print("Generating topology map...")
-    topology = engine._generate_topology_map(devices)
+    excludes = args.exclude if args.exclude is not None else DiscoveryEngine.load_map_excludes(input_dir)
+    if excludes:
+        print(f"Keeping off the map: {', '.join(DiscoveryEngine._expand_patterns(excludes))}")
+    excluded_devices = DiscoveryEngine.load_excluded_devices(input_dir)
+    if excluded_devices:
+        print(f"Keeping {len(excluded_devices)} excluded-device names off the map")
+    topology = engine._generate_topology_map(devices, exclude_patterns=excludes,
+                                             excluded_devices=excluded_devices)
 
     # Count stats
     node_count = len(topology)

@@ -1,0 +1,70 @@
+{
+  "hostname": "fw-s0217",
+  "ip_address": "10.217.0.1",
+  "sys_name": "fw-s0217",
+  "sys_descr": "Juniper Networks, Inc. srx345 internet router, kernel JUNOS 22.4R3",
+  "sys_location": "Store 0217",
+  "sys_contact": null,
+  "sys_object_id": null,
+  "uptime_ticks": null,
+  "vendor": "juniper",
+  "model": "SRX345",
+  "os_version": "22.4R3",
+  "serial": null,
+  "interfaces": [],
+  "neighbors": [
+    {
+      "local_interface": "ge-0/0/14",
+      "local_interface_index": null,
+      "remote_device": "ex-s0217.example.com",
+      "remote_interface": "ge-0/1/0",
+      "remote_ip": "10.217.0.2",
+      "remote_platform": "EX2300-48P",
+      "remote_description": null,
+      "remote_capabilities": null,
+      "protocol": "lldp",
+      "chassis_id": null,
+      "chassis_id_subtype": null,
+      "port_id_subtype": null,
+      "remote_router_id": null,
+      "raw_index": null
+    },
+    {
+      "local_interface": "ge-0/0/15",
+      "local_interface_index": null,
+      "remote_device": "ex-s0217.example.com",
+      "remote_interface": "ge-0/1/1",
+      "remote_ip": "10.217.0.2",
+      "remote_platform": "EX2300-48P",
+      "remote_description": null,
+      "remote_capabilities": null,
+      "protocol": "lldp",
+      "chassis_id": null,
+      "chassis_id_subtype": null,
+      "port_id_subtype": null,
+      "remote_router_id": null,
+      "raw_index": null
+    }
+  ],
+  "arp_table": {},
+  "ip_addresses": [],
+  "routing_peers": [],
+  "entity": {},
+  "enrichment": {
+    "ssh": {
+      "status": "ok",
+      "config_file": "config.txt",
+      "mac_table_file": null,
+      "mac_table_entries": 0,
+      "arp_table_file": "arp_table.txt"
+    }
+  },
+  "discovered_via": "snmp",
+  "discovered_at": "2026-11-17T14:35:33.623737",
+  "discovery_duration_ms": null,
+  "credential_used": null,
+  "fqdn": "fw-s0217.example.com",
+  "depth": 0,
+  "discovery_success": true,
+  "discovery_errors": []
+}

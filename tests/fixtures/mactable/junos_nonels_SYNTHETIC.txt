@@ -1,0 +1,5 @@
+Ethernet-switching table: 3 entries, 1 learned, 0 persistent entries
+  VLAN              MAC address       Type         Age Interfaces
+  default           *                 Flood          - All-members
+  v100              00:50:79:66:68:00 Learn       1:22 ge-0/0/5.0
+  v100              00:50:79:66:68:06 Static         - ge-0/0/6.0

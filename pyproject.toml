@@ -68,6 +68,8 @@ dependencies = [
 
     # Exports / device poll
     "openpyxl>=3.1",
+    "netaddr>=1.0",        # OUI vendor lookup (scng.audit attached), bundled IEEE registry
+    "truststore>=0.9",     # oui-update: verify TLS against the OS trust store (corporate proxies)
     "requests>=2.30",
 ]
 

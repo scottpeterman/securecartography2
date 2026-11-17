@@ -143,6 +143,13 @@
         table.dm-table td.dm-key { color: var(--text-secondary); width: 30%; white-space: nowrap; }
         table.dm-table tr:last-child td { border-bottom: none; }
         .dm-empty { color: var(--text-secondary); font-size: 12px; font-style: italic; padding: 10px 2px; }
+        .dm-mac-controls { display: flex; gap: 10px; align-items: center; }
+        .dm-mac-controls .dm-filter { flex: 1; }
+        .dm-mac-toggle { font-size: 12px; color: var(--text-secondary); white-space: nowrap; }
+        .dm-mac-table th { white-space: nowrap; }
+        .dm-mac-table td:nth-child(-n+3), .dm-mac-table td:nth-child(6) {
+            white-space: nowrap; font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 11.5px;
+        }
         .dm-filter {
             width: 100%;
             box-sizing: border-box;
@@ -671,26 +678,39 @@ const TopologyViewer = {
         const newIds = new Set();
         let added = 0;
 
+        const newNodes = [];
+        const newEdges = [];
         this.cy.batch(() => {
             for (const el of elements) {
                 if (el.group !== 'nodes') continue;
                 const existing = this.cy.getElementById(el.data.id);
                 if (existing.length === 0) {
-                    this.cy.add(el);
-                    newIds.add(el.data.id);
-                    added++;
-                } else if (el.data.discovered && !existing.data('discovered')) {
+                    newNodes.push(el);
+                } else if (el.data.discovered && existing.isNode() && !existing.data('discovered')) {
                     existing.data(el.data);
                     existing.removeClass('failed notdialed');
+                } else if (!el.data.discovered && existing.isNode() && existing.data('discovered') === false) {
+                    // Placeholder seen again: keep the best advertised facts
+                    if (!existing.data('ip') && el.data.ip) existing.data('ip', el.data.ip);
+                    if (existing.data('platform') === 'Not advertised' && el.data.platform !== 'Not advertised') {
+                        existing.data('platform', el.data.platform);
+                    }
+                    if (!existing.data('advertisedRaw') && el.data.advertisedRaw) {
+                        existing.data('advertisedRaw', el.data.advertisedRaw);
+                    }
+                    const seen = new Set([...(existing.data('seenFrom') || []), ...(el.data.seenFrom || [])]);
+                    existing.data('seenFrom', [...seen]);
                 }
             }
+            added += this.addElementsSafely(newNodes);
+            newNodes.forEach(el => {
+                if (this.cy.getElementById(el.data.id).length) newIds.add(el.data.id);
+            });
             for (const el of elements) {
                 if (el.group !== 'edges') continue;
-                if (this.cy.getElementById(el.data.id).length === 0) {
-                    this.cy.add(el);
-                    added++;
-                }
+                if (this.cy.getElementById(el.data.id).length === 0) newEdges.push(el);
             }
+            added += this.addElementsSafely(newEdges);
             this.applyNodeStatus(status);
         });
 
@@ -716,6 +736,14 @@ const TopologyViewer = {
      * Undiscovered nodes with no status are still queued (pending), and are
      * drawn neutral so a crawl in progress doesn't read as failing.
      */
+    /** Plain-language state of a node for the detail modal. */
+    nodeStatusText(node) {
+        if (!node || node.data('discovered') !== false) return 'Discovered';
+        if (node.hasClass('failed')) return 'Login failed (known from neighbor advertisements)';
+        if (node.hasClass('notdialed')) return 'Not dialed (known from neighbor advertisements)';
+        return 'Not logged in (known from neighbor advertisements)';
+    },
+
     applyNodeStatus(status) {
         status = status || {};
         this.cy.nodes('[!discovered]').forEach(n => {
@@ -757,7 +785,7 @@ const TopologyViewer = {
             }
 
             this.cy.elements().remove();
-            this.cy.add(elements);
+            this.addElementsSafely(elements);
 
             DebugLog.info('Loaded: ' + this.cy.nodes().length + ' nodes, ' + this.cy.edges().length + ' edges');
 
@@ -860,9 +888,18 @@ const TopologyViewer = {
         const addedEdges = new Set();
         const nodeIds = new Set();
 
+        const isObj = v => v !== null && typeof v === 'object' && !Array.isArray(v);
+        const validId = v => typeof v === 'string' && v.trim() !== '';
+        const skipped = [];
+
         // First pass: create discovered nodes
         for (const [deviceName, deviceData] of Object.entries(data)) {
-            const details = deviceData.node_details || {};
+            if (!validId(deviceName) || !isObj(deviceData)) {
+                skipped.push('device ' + JSON.stringify(deviceName));
+                continue;
+            }
+            const details = isObj(deviceData.node_details) ? deviceData.node_details : {};
+            details.platform = details.platform ? String(details.platform) : '';
             nodeIds.add(deviceName);
 
             elements.push({
@@ -886,26 +923,53 @@ const TopologyViewer = {
         }
 
         // Second pass: create edges and placeholder nodes
+        const placeholders = new Map();
         for (const [deviceName, deviceData] of Object.entries(data)) {
-            const peers = deviceData.peers || {};
+            if (!validId(deviceName) || !isObj(deviceData)) continue;
+            const peers = isObj(deviceData.peers) ? deviceData.peers : {};
 
-            for (const [peerName, peerData] of Object.entries(peers)) {
+            for (const [peerName, rawPeer] of Object.entries(peers)) {
+                if (!validId(peerName)) {
+                    skipped.push(`peer ${JSON.stringify(peerName)} of ${deviceName}`);
+                    continue;
+                }
+                const peerData = isObj(rawPeer) ? rawPeer : {};
+                // What the neighbor advertised (CDP platform / LLDP system
+                // description, management address) - the only facts known
+                // about a device we never logged into.
+                const advPlatform = (typeof peerData.platform === 'string'
+                    && peerData.platform && peerData.platform !== 'Unknown') ? peerData.platform : '';
+                const advIp = typeof peerData.ip === 'string' ? peerData.ip : '';
+                const adv = isObj(peerData.advertised) ? peerData.advertised : {};
+                const advRaw = [adv.name, adv.platform, adv.description]
+                    .filter(v => typeof v === 'string' && v).join(' | ');
                 // Create placeholder for undiscovered peer
                 if (!nodeIds.has(peerName)) {
                     nodeIds.add(peerName);
-                    elements.push({
+                    placeholders.set(peerName, {
                         group: 'nodes',
                         data: {
                             id: peerName,
                             label: peerName + ' ⚠',
-                            ip: '',
-                            platform: 'Undiscovered',
+                            ip: advIp,
+                            platform: advPlatform || 'Not advertised',
+                            advertised: true,
+                            advertisedRaw: advRaw,
+                            seenFrom: [deviceName],
                             icon: this.getUndiscoveredIcon(),
                             discovered: false,
                             vendorColor: '#ff6b6b',
                             vendorFill: 'rgba(255, 107, 107, 0.2)'
                         }
                     });
+                    elements.push(placeholders.get(peerName));
+                } else if (placeholders.has(peerName)) {
+                    // Seen from several devices: fill gaps, record each source
+                    const d = placeholders.get(peerName).data;
+                    if (!d.ip && advIp) d.ip = advIp;
+                    if (d.platform === 'Not advertised' && advPlatform) d.platform = advPlatform;
+                    if (!d.advertisedRaw && advRaw) d.advertisedRaw = advRaw;
+                    if (!d.seenFrom.includes(deviceName)) d.seenFrom.push(deviceName);
                 }
 
                 const edgeId = [deviceName, peerName].sort().join('--');
@@ -913,7 +977,9 @@ const TopologyViewer = {
                     addedEdges.add(edgeId);
 
                     let label = '';
-                    const connections = peerData.connections || [];
+                    const connections = Array.isArray(peerData.connections)
+                        ? peerData.connections.filter(c => Array.isArray(c))
+                        : [];
                     if (connections.length > 0) {
                         const labels = connections
                             .filter(c => c.length >= 2)
@@ -925,9 +991,10 @@ const TopologyViewer = {
                     // ends, came from a routing table. Maps without
                     // "protocols" (older SC2) stay solid.
                     const ROUTING = ['bgp', 'ospf', 'eigrp'];
-                    const protos = [...(peerData.protocols || [])];
-                    const back = ((data[peerName] || {}).peers || {})[deviceName];
-                    if (back) protos.push(...(back.protocols || []));
+                    const protos = Array.isArray(peerData.protocols) ? [...peerData.protocols] : [];
+                    const backNode = isObj(data[peerName]) ? data[peerName] : {};
+                    const back = isObj(backNode.peers) ? backNode.peers[deviceName] : null;
+                    if (isObj(back) && Array.isArray(back.protocols)) protos.push(...back.protocols);
                     const routing = protos.length > 0 && protos.every(p => ROUTING.includes(p));
 
                     elements.push({
@@ -946,7 +1013,34 @@ const TopologyViewer = {
             }
         }
 
+        if (skipped.length) {
+            DebugLog.warn(`Map: skipped ${skipped.length} malformed entr${skipped.length === 1 ? 'y' : 'ies'}: `
+                + skipped.slice(0, 5).join(', ') + (skipped.length > 5 ? ', ...' : ''));
+        }
         return elements;
+    },
+
+    /**
+     * Add elements one at a time so a single bad element (duplicate id,
+     * edge to a missing node) is logged and skipped instead of aborting
+     * the whole load. Returns the number added.
+     */
+    addElementsSafely(elements) {
+        let added = 0;
+        const failures = [];
+        for (const el of elements) {
+            try {
+                this.cy.add(el);
+                added++;
+            } catch (e) {
+                failures.push(`${el.group} ${JSON.stringify(el.data && el.data.id)}: ${e.message}`);
+            }
+        }
+        if (failures.length) {
+            DebugLog.warn(`Skipped ${failures.length} element(s): ` + failures.slice(0, 5).join('; ')
+                + (failures.length > 5 ? '; ...' : ''));
+        }
+        return added;
     },
 
     getUndiscoveredIcon() {
@@ -1252,12 +1346,164 @@ const TopologyViewer = {
                 };
                 break;
 
+            case 'balloon': {
+                const pos = this.balloonPositions();
+                layoutConfig = {
+                    name: 'preset',
+                    positions: n => pos[n.id()] || n.position(),
+                    animate: false,      // snap: thousands of nodes, and fit lands reliably
+                    fit: true,
+                    padding: 40
+                };
+                break;
+            }
+
             default:
                 DebugLog.warn('Unknown layout: ' + algorithm + ', using dagre');
                 return this.applyLayout('dagre');
         }
 
         this.cy.layout(layoutConfig).run();
+    },
+
+    /**
+     * Balloon tree (yEd-style radial tree) positions, keyed by node id.
+     *
+     * Per connected component: root at the selected node if there is one,
+     * else the best-connected discovered device. A BFS spanning tree hangs
+     * every node off one parent; each subtree is a "balloon" whose radius is
+     * computed bottom-up, and children sit on a ring around their parent with
+     * an angular share proportional to their balloon's size, so subtrees
+     * never overlap. Non-root nodes leave a wedge open toward their parent.
+     * Edges outside the tree are drawn as they fall. Components are packed
+     * in rows, largest first.
+     */
+    balloonPositions() {
+        const LEAF_R = 34, GAP = 14, MIN_RING = 90, PARENT_GAP = Math.PI / 3;
+        const nodes = this.cy.nodes().filter(n => n.visible());
+        const ids = new Set(nodes.map(n => n.id()));
+        const adj = new Map();
+        nodes.forEach(n => adj.set(n.id(), []));
+        this.cy.edges().filter(e => e.visible()).forEach(e => {
+            const a = e.source().id(), b = e.target().id();
+            if (a === b || !ids.has(a) || !ids.has(b)) return;
+            adj.get(a).push(b);
+            adj.get(b).push(a);
+        });
+        const degree = id => new Set(adj.get(id)).size;
+        const discovered = id => !!this.cy.getElementById(id).data('discovered');
+        const selected = new Set(this.cy.nodes(':selected').map(n => n.id()));
+
+        // Connected components
+        const seen = new Set(), comps = [];
+        for (const id of ids) {
+            if (seen.has(id)) continue;
+            const comp = [], q = [id];
+            seen.add(id);
+            while (q.length) {
+                const v = q.shift();
+                comp.push(v);
+                for (const w of adj.get(v)) if (!seen.has(w)) { seen.add(w); q.push(w); }
+            }
+            comps.push(comp);
+        }
+
+        // Eccentricity: longest BFS distance from id within its component
+        const eccentricity = id => {
+            const dist = new Map([[id, 0]]), q = [id];
+            let far = 0;
+            for (let i = 0; i < q.length; i++) {
+                const v = q[i], d = dist.get(v);
+                far = Math.max(far, d);
+                for (const w of adj.get(v)) if (!dist.has(w)) { dist.set(w, d + 1); q.push(w); }
+            }
+            return far;
+        };
+
+        const layoutComponent = comp => {
+            // Root: a selected node; else the graph center (smallest
+            // eccentricity) among discovered, non-leaf nodes. Degree alone
+            // would crown a TOR with forty servers over the core.
+            let root = comp.find(id => selected.has(id));
+            if (!root) {
+                let pool = comp.filter(id => discovered(id) && degree(id) > 1);
+                if (!pool.length) pool = comp.filter(id => degree(id) > 1);
+                if (!pool.length) pool = comp;
+                const score = new Map(pool.map(id => [id, eccentricity(id)]));
+                root = pool.reduce((a, b) =>
+                    score.get(b) < score.get(a) || (score.get(b) === score.get(a) && degree(b) > degree(a)) ? b : a);
+            }
+
+            // BFS spanning tree; better-connected children claim first
+            const children = new Map(comp.map(id => [id, []]));
+            const parent = new Map([[root, null]]);
+            const order = [root];
+            for (let i = 0; i < order.length; i++) {
+                const v = order[i];
+                const next = [...new Set(adj.get(v))].filter(w => !parent.has(w))
+                    .sort((a, b) => degree(b) - degree(a));
+                for (const w of next) { parent.set(w, v); children.get(v).push(w); order.push(w); }
+            }
+
+            // Bottom-up balloon radii
+            const r = new Map(), ring = new Map();
+            for (let i = order.length - 1; i >= 0; i--) {
+                const v = order[i], kids = children.get(v);
+                if (!kids.length) { r.set(v, LEAF_R); ring.set(v, 0); continue; }
+                const span = v === root ? 2 * Math.PI : 2 * Math.PI - PARENT_GAP;
+                const need = kids.reduce((t, c) => t + 2 * r.get(c) + GAP, 0);
+                const R = Math.max(MIN_RING, need / span);
+                ring.set(v, R);
+                r.set(v, R + Math.max(...kids.map(c => r.get(c))));
+            }
+
+            // Top-down placement
+            const pos = { [root]: { x: 0, y: 0 } };
+            for (const v of order) {
+                const kids = children.get(v);
+                if (!kids.length) continue;
+                // Alternate large and small balloons around the ring
+                const bySize = [...kids].sort((a, b) => r.get(b) - r.get(a));
+                const ordered = [];
+                for (let lo = 0, hi = bySize.length - 1; lo <= hi; lo++, hi--) {
+                    ordered.push(bySize[lo]);
+                    if (lo !== hi) ordered.push(bySize[hi]);
+                }
+                const p = pos[v];
+                let start = 0, span = 2 * Math.PI;
+                if (v !== root) {
+                    const pp = pos[parent.get(v)];
+                    start = Math.atan2(pp.y - p.y, pp.x - p.x) + PARENT_GAP / 2;
+                    span = 2 * Math.PI - PARENT_GAP;
+                }
+                const total = ordered.reduce((t, c) => t + 2 * r.get(c) + GAP, 0);
+                let acc = 0;
+                for (const c of ordered) {
+                    const w = (2 * r.get(c) + GAP) / total * span;
+                    const theta = start + acc + w / 2;
+                    acc += w;
+                    pos[c] = { x: p.x + ring.get(v) * Math.cos(theta), y: p.y + ring.get(v) * Math.sin(theta) };
+                }
+            }
+            return { pos, radius: r.get(root) };
+        };
+
+        // Pack components in rows, largest first
+        const laid = comps.map(layoutComponent).sort((a, b) => b.radius - a.radius);
+        const area = laid.reduce((t, c) => t + (2 * c.radius) ** 2, 0);
+        const rowWidth = Math.max(2 * (laid[0] ? laid[0].radius : 0), Math.sqrt(area) * 1.3);
+        const out = {};
+        let x = 0, y = 0, rowH = 0;
+        for (const c of laid) {
+            const d = 2 * c.radius + 2 * GAP;
+            if (x > 0 && x + d > rowWidth) { x = 0; y += rowH; rowH = 0; }
+            for (const [id, p] of Object.entries(c.pos)) {
+                out[id] = { x: x + c.radius + p.x, y: y + c.radius + p.y };
+            }
+            x += d;
+            rowH = Math.max(rowH, d);
+        }
+        return out;
     },
 
     fitView() {
@@ -1357,6 +1603,57 @@ const TopologyViewer = {
         });
     },
 
+    // MAC table: parsed rows from the bridge (vendor, category, IP from ARP
+    // across the map, uplink marking). Uplinks shown by default - on one
+    // switch you want everything the port learned - with a toggle to hide.
+    dmLoadMacTable(pane, deviceDir) {
+        if (!this.bridge || !this.bridge.getMacTable) {
+            pane.innerHTML = '<div class="dm-empty">Available in the application only - ' +
+                             'mac_table.txt is in the device folder.</div>';
+            return;
+        }
+        this.bridge.getMacTable(deviceDir, (resJson) => {
+            let res;
+            try { res = JSON.parse(resJson); } catch (e) { res = { ok: false, error: String(e) }; }
+            if (!res.ok) {
+                pane.innerHTML = `<div class="dm-err">${this.dmEsc(res.error || 'Not available')}</div>`;
+                return;
+            }
+            const all = (res.rows || []).map(r => Object.assign({}, r, {
+                ipcol: r.ip ? (r.arp_source ? `${r.ip} (${r.arp_source})` : r.ip) : '',
+                role: r.uplink ? 'uplink' : '',
+            }));
+            pane.innerHTML =
+                '<div class="dm-mac-controls">' +
+                '<input class="dm-filter dm-mac-filter" placeholder="Filter: port, VLAN, MAC, vendor, IP...">' +
+                '<label class="dm-mac-toggle"><input type="checkbox" class="dm-mac-hide"> Hide uplinks</label>' +
+                '</div><div class="dm-mac-table"></div><div class="dm-meta"></div>';
+            const holder = pane.querySelector('.dm-mac-table');
+            const meta = pane.querySelector('.dm-meta');
+            const filter = pane.querySelector('.dm-mac-filter');
+            const hide = pane.querySelector('.dm-mac-hide');
+            const cols = [
+                {key:'port', label:'Port'}, {key:'vlan', label:'VLAN'}, {key:'mac', label:'MAC'},
+                {key:'vendor', label:'Vendor'}, {key:'category', label:'Category'},
+                {key:'ipcol', label:'IP'}, {key:'port_macs', label:'Port MACs'},
+                {key:'role', label:'Role'}, {key:'note', label:'Note'},
+            ];
+            const render = () => {
+                const q = filter.value.toLowerCase();
+                const rows = all.filter(r => !(hide.checked && r.uplink) &&
+                    (!q || cols.some(c => String(r[c.key] == null ? '' : r[c.key]).toLowerCase().includes(q))));
+                holder.innerHTML = this.dmTable(cols, rows);
+                const uplinks = all.filter(r => r.uplink).length;
+                meta.textContent = `${rows.length} of ${all.length} entries` +
+                    (uplinks ? `  -  ${uplinks} learned on uplinks` : '') +
+                    (res.path ? `  -  ${res.path}` : '');
+            };
+            filter.oninput = render;
+            hide.onchange = render;
+            render();
+        });
+    },
+
     showNodeInfo(data) {
         const m = data.metadata || {};
         const counts = m.counts || {};
@@ -1384,7 +1681,10 @@ const TopologyViewer = {
                 ['Location', m.sys_location],
                 ['Contact', m.sys_contact],
                 ['Uptime', this.dmUptime(m.uptime_ticks)],
-                ['Status', data.discovered !== false ? 'Discovered' : 'Undiscovered'],
+                ['Status', this.nodeStatusText(this.cy && data.id ? this.cy.getElementById(data.id) : null)],
+                ['Seen from', data.discovered === false && Array.isArray(data.seenFrom)
+                    ? data.seenFrom.join(', ') : ''],
+                ['Advertised (raw)', data.discovered === false ? data.advertisedRaw : ''],
                 ['sysDescr', m.sys_descr],
             ])},
             { id: 'hardware', label: 'Hardware', html: this.dmKV([
@@ -1437,6 +1737,11 @@ const TopologyViewer = {
             panes.push({ id: 'inventory', label: 'Inventory', lazy: 'inventory',
                          html: '<div class="dm-empty">Loading inventory...</div>' });
         }
+        if (ssh.mac_table_file) {
+            panes.push({ id: 'mactable', label: 'MAC Table', lazy: 'mactable',
+                         count: ssh.mac_table_entries,
+                         html: '<div class="dm-empty">Loading MAC table...</div>' });
+        }
         if (ssh.config_file) {
             panes.push({ id: 'config', label: 'Config', lazy: 'config',
                          html: '<div class="dm-empty">Loading config...</div>' });
@@ -1467,7 +1772,11 @@ const TopologyViewer = {
                 const pane = body.querySelector(`.dm-pane[data-pane="${btn.dataset.pane}"]`);
                 if (pane && pane.dataset.lazy && !pane.dataset.loaded) {
                     pane.dataset.loaded = '1';
-                    this.dmLoadArtifact(pane, m.device_dir || '', pane.dataset.lazy);
+                    if (pane.dataset.lazy === 'mactable') {
+                        this.dmLoadMacTable(pane, m.device_dir || '');
+                    } else {
+                        this.dmLoadArtifact(pane, m.device_dir || '', pane.dataset.lazy);
+                    }
                 }
             };
         });

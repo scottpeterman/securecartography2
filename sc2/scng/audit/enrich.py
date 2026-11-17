@@ -482,6 +482,14 @@ class DiscoveryEnricher:
         except Exception as e:
             return {"status": "error", "errors": [f"SSH collection failed: {e}"]}
 
+        # SSH ARP fills what SNMP could not reach (jump-routed devices) and
+        # adds VRFs SNMP's default context misses. SNMP entries are kept.
+        arp_added = 0
+        for mac, ip in result.arp_table.items():
+            if mac not in device.arp_table:
+                device.arp_table[mac] = ip
+                arp_added += 1
+
         return {
             "status": "ok" if result.success else "error",
             "credential": result.credential_used,
@@ -490,6 +498,11 @@ class DiscoveryEnricher:
             "config_bytes": result.config_size,
             "inventory_file": result.inventory_file,
             "inventory_bytes": result.inventory_size,
+            "mac_table_file": result.mac_table_file,
+            "mac_table_entries": result.mac_table_entries,
+            "arp_table_file": result.arp_table_file,
+            "arp_entries": len(result.arp_table),
+            "arp_added": arp_added,
             "duration_ms": round(result.duration_ms),
             "errors": list(result.errors),
         }

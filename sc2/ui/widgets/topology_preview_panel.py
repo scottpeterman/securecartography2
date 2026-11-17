@@ -215,10 +215,6 @@ class TopologyPreviewPanel(Panel, metaclass=SingletonMeta):
         self._webview_id = id(self._viewer._web_view)
         debug_print(f"  WebView id: {self._webview_id}")
 
-        self._viewer._web_view.settings().setAttribute(
-            QWebEngineSettings.WebAttribute.LocalContentCanAccessRemoteUrls, True
-        )
-
         # Connect to page load signals to detect reloads/navigation
         self._viewer._web_view.loadStarted.connect(self._on_page_load_started)
         self._viewer._web_view.loadFinished.connect(self._on_page_load_finished)

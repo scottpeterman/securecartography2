@@ -1,0 +1,14 @@
+
+Flags: * - Adjacencies learnt on non-active FHRP router
+       + - Adjacencies synced via CFSoE
+       # - Adjacencies Throttled for Glean
+       CP - Added via L2RIB, Control plane Adjacencies
+       PS - Added via L2RIB, Peer Sync
+       RO - Re-Originated Peer Sync Entry
+
+IP ARP Table for all contexts
+Total number of entries: 3
+Address         Age       MAC Address     Interface       Flags
+10.1.10.50      00:12:33  b0a7.3700.0001  Vlan10
+10.1.20.11      00:01:02  accc.8e00.0001  Vlan20
+172.16.0.5      00:00:41  0050.7966.6810  Ethernet1/49

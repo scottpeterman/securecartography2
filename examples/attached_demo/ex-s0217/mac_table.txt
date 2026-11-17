@@ -1,0 +1,29 @@
+
+MAC flags (S - static MAC, D - dynamic MAC, L - locally learned, P - Persistent static
+           SE - statistics enabled, NM - non configured MAC, R - remote PE MAC, O - ovsdb MAC)
+
+
+Ethernet switching table : 18 entries, 18 learned
+Routing instance : default-switch
+   Vlan                MAC                 MAC         Age    Logical                NH        RTR
+   name                address             flags              interface              Index     ID
+   pos                 00:0b:4f:10:02:22   D             -   ge-0/0/1.0             0         0
+   pos                 00:0b:4f:10:03:33   D             -   ge-0/0/2.0             0         0
+   pos                 d0:43:1e:10:04:44   D             -   ge-0/0/4.0             0         0
+   pos                 a4:d7:3c:10:01:11   D             -   ge-0/0/5.0             0         0
+   pos                 a4:d7:3c:10:02:22   D             -   ge-0/0/6.0             0         0
+   voice               44:db:d2:10:01:11   D             -   ge-0/0/10.0            0         0
+   store-data          d0:43:1e:10:05:55   D             -   ge-0/0/10.0            0         0
+   cctv                e4:30:22:10:01:11   D             -   ge-0/0/20.0            0         0
+   cctv                e4:30:22:10:02:22   D             -   ge-0/0/21.0            0         0
+   cctv                0c:75:d2:10:02:22   D             -   ge-0/0/22.0            0         0
+   store-data          64:1b:2f:10:01:11   D             -   ge-0/0/30.0            0         0
+   store-data          34:5e:08:10:02:22   D             -   ge-0/0/31.0            0         0
+   store-data          9c:c9:eb:10:01:11   D             -   ge-0/0/40.0            0         0
+   store-data          60:fd:a6:10:02:22   D             -   ge-0/0/40.0            0         0
+   store-data          da:a1:19:10:02:22   D             -   ge-0/0/40.0            0         0
+   store-data          60:1a:c7:10:02:22   D             -   ge-0/0/40.0            0         0
+   store-data          64:1b:2f:10:02:22   D             -   ge-0/0/40.0            0         0
+   store-data          e4:f2:7c:10:01:11   D             -   ae0.0                  0         0
+
+{master:0}

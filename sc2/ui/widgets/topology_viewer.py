@@ -21,10 +21,31 @@ from PyQt6.QtCore import (
 )
 from PyQt6.QtWidgets import QWidget, QVBoxLayout
 from PyQt6.QtWebEngineWidgets import QWebEngineView
+from PyQt6.QtWebEngineCore import QWebEnginePage
 from PyQt6.QtWebChannel import QWebChannel
 
 from sc2.ui.widgets.platform_icons import PlatformIconManager, get_platform_icon_manager
 
+
+
+class _ConsolePage(QWebEnginePage):
+    """
+    Forward viewer JavaScript warnings and errors to stdout.
+
+    Without this, an exception inside the viewer (a bad element in a live
+    merge, say) only reaches the in-page debug log and the CLI stays silent.
+    Info-level messages are forwarded only when SC2_DEBUG is set.
+    """
+
+    def javaScriptConsoleMessage(self, level, message, line, source):
+        Level = QWebEnginePage.JavaScriptConsoleMessageLevel
+        if level == Level.InfoMessageLevel and not os.environ.get("SC2_DEBUG"):
+            return
+        if "custom wheel sensitivity" in message:   # cytoscape's own init nag
+            return
+        tag = {Level.WarningMessageLevel: "WARN", Level.ErrorMessageLevel: "ERROR"}.get(level, "INFO")
+        where = f" ({Path(source).name}:{line})" if source else ""
+        print(f"[TopologyViewer JS {tag}] {message}{where}", flush=True)
 
 class TopologyBridge(QObject):
     """
@@ -52,9 +73,61 @@ class TopologyBridge(QObject):
         self._ready = False
         # Discovery output folder holding <device_dir>/config.txt etc.
         self._data_dir: Optional[Path] = None
+        # MAC Table tab: map index (ARP across every device) and vendor
+        # lookup, built on first use and reused until the folder changes
+        self._mac_ctx: Optional[tuple] = None
 
     def set_data_dir(self, path) -> None:
         self._data_dir = Path(path) if path else None
+        self._mac_ctx = None
+
+    def _device_folder(self, device_dir: str) -> Optional[Path]:
+        """Resolve a device folder name inside the discovery folder, or None."""
+        if self._data_dir is None:
+            return None
+        # device_dir is a single folder name written by the crawl; reject
+        # anything that could step outside the discovery folder.
+        if (not device_dir or device_dir in (".", "..")
+                or "/" in device_dir or "\\" in device_dir or os.sep in device_dir):
+            return None
+        folder = (self._data_dir / device_dir).resolve()
+        return folder if folder.parent == self._data_dir.resolve() else None
+
+    @pyqtSlot(str, result=str)
+    def getMacTable(self, device_dir: str) -> str:
+        """
+        One switch's MAC table for the detail modal: parsed from the device
+        folder's mac_table.txt on demand, with vendor, category, IP (ARP from
+        every device in the map) and uplink marking - the same logic as the
+        attached-devices report.
+
+        Returns JSON: {"ok": bool, "rows": [...], "path": str, "error": str}
+        """
+        def reply(**kw):
+            base = {"ok": False, "rows": [], "path": "", "error": ""}
+            base.update(kw)
+            return json.dumps(base)
+
+        if self._data_dir is None:
+            return reply(error="No discovery folder is associated with this map")
+        if self._device_folder(device_dir) is None:
+            return reply(error="Invalid device folder")
+        try:
+            try:
+                from sc2.scng.audit.attached import (
+                    VendorLookup, _load_map, switch_mac_rows)
+            except ImportError:
+                from scng.audit.attached import (
+                    VendorLookup, _load_map, switch_mac_rows)
+            if self._mac_ctx is None or self._mac_ctx[0] != self._data_dir:
+                self._mac_ctx = (self._data_dir, _load_map(self._data_dir), VendorLookup())
+            _, idx, vendors = self._mac_ctx
+            out = switch_mac_rows(str(self._data_dir), device_dir, vendors=vendors, idx=idx)
+            return reply(ok=True, rows=out["rows"], path=out["path"])
+        except FileNotFoundError as e:
+            return reply(error=str(e))
+        except Exception as e:
+            return reply(error=f"MAC table failed: {e}")
 
     @pyqtSlot(str, str, result=str)
     def getDeviceArtifact(self, device_dir: str, kind: str) -> str:
@@ -75,10 +148,7 @@ class TopologyBridge(QObject):
             return reply(error=f"Unknown artifact kind: {kind}")
         if self._data_dir is None:
             return reply(error="No discovery folder is associated with this map")
-        # device_dir is a single folder name written by the crawl; reject
-        # anything that could step outside the discovery folder.
-        if (not device_dir or device_dir in (".", "..")
-                or "/" in device_dir or "\\" in device_dir or os.sep in device_dir):
+        if self._device_folder(device_dir) is None:
             return reply(error="Invalid device folder")
 
         path = self._data_dir / device_dir / filename
@@ -185,9 +255,10 @@ class TopologyViewer(QWidget):
         layout.setSpacing(0)
 
         self._web_view = QWebEngineView()
-        # Allow CDN access
-        from PyQt6.QtWebEngineCore import QWebEngineSettings
-        self._web_view.settings().setAttribute(QWebEngineSettings.WebAttribute.LocalContentCanAccessRemoteUrls, True)
+        self._web_view.setPage(_ConsolePage(self._web_view))
+        # No LocalContentCanAccessRemoteUrls: every script is bundled in
+        # vendor/, and on QtWebEngine 6.140 (Qt 6.12) enabling it stops the
+        # page's own local <script src> files from loading at all.
         self._web_view.setContextMenuPolicy(Qt.ContextMenuPolicy.NoContextMenu)
         layout.addWidget(self._web_view)
 
@@ -454,6 +525,7 @@ class TopologyViewer(QWidget):
                 - 'dagre': Hierarchical top→bottom (default, best for networks)
                 - 'dagre-lr': Hierarchical left→right
                 - 'cose': Force-directed, organic clustering
+                - 'balloon': yEd-style radial tree, subtrees as balloons
                 - 'fcose': Fast compound spring embedder
                 - 'cola': Constraint-based force-directed
                 - 'concentric': Degree-based rings (high-degree nodes in center)

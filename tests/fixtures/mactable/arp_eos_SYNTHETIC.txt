@@ -1,0 +1,9 @@
+
+VRF: default
+Address         Age (sec)  Hardware Addr   Interface
+10.1.10.50        0:00:12  b0a7.3700.0001  Vlan10, Ethernet5
+10.1.10.99            N/A  0050.7966.6900  Vlan10, not learned
+
+VRF: mgmt
+Address         Age (sec)  Hardware Addr   Interface
+192.168.99.1      0:01:40  0050.7966.6901  Management1

@@ -1,6 +1,6 @@
 """Secure Cartography 2 - network discovery and topology mapping."""
 
-__version__ = "1.2.1"
+__version__ = "2.0.0"
 
 import os
 import sys

@@ -7,7 +7,7 @@
 [![PyQt6](https://img.shields.io/badge/GUI-PyQt6-green.svg)](https://www.riverbankcomputing.com/software/pyqt/)
 [![PyPI](https://img.shields.io/pypi/v/seccart2)](https://pypi.org/project/seccart2/)
 
-Secure Cartography crawls your network via SNMP and SSH, and maps the topology from CDP/LLDP neighbors and, optionally, BGP/OSPF/EIGRP neighbor tables — all from a single desktop application with zero server infrastructure. Built by a network engineer, for network engineers.
+Secure Cartography crawls your network via SNMP and SSH, maps the topology from CDP/LLDP neighbors and, optionally, BGP/OSPF/EIGRP neighbor tables, and inventories what is attached to every switch port — vendor, IP, and the name it advertises — all from a single desktop application with zero server infrastructure. Built by a network engineer, for network engineers. It is a point-in-time discovery tool, not a monitor; see [Limits](#limits).
 
 ![Crawl in progress](https://raw.githubusercontent.com/scottpeterman/securecartography2/refs/heads/main/screenshots/main_crawling_light.png)
 
@@ -15,12 +15,13 @@ Secure Cartography crawls your network via SNMP and SSH, and maps the topology f
 
 ## What It Does
 
-**Discover** → **Visualize** → **Arrange** → **Export**
+**Discover** → **Inventory** → **Visualize** → **Arrange** → **Export**
 
 1. **Discover** your network from a seed IP using SNMP (v2c/v3) with SSH fallback — CDP and LLDP neighbor crawling across Cisco, Arista, Juniper, and more, plus routing-table neighbors for the links CDP/LLDP can't see
-2. **Visualize** the topology in an interactive Cytoscape.js viewer with vendor coloring and platform icons
-3. **Arrange** nodes interactively and save your layout — positions persist across sessions
-4. **Export** to Draw.io (position-matched to your viewer layout), yEd GraphML, PNG, CSV, or JSON
+2. **Inventory** what is plugged in: a second pass collects config, inventory, MAC and ARP tables over SSH, and the attached-devices report lists every endpoint by switch port with vendor, category and IP
+3. **Visualize** the topology in an interactive Cytoscape.js viewer with vendor coloring and platform icons
+4. **Arrange** nodes interactively and save your layout — positions persist across sessions
+5. **Export** to Draw.io (position-matched to your viewer layout), yEd GraphML, PNG, CSV, or JSON
 
 No database. No web server. No Docker. Just `pip install seccart2` and go.
 
@@ -38,6 +39,9 @@ No database. No web server. No Docker. Just `pip install seccart2` and go.
 | **sysName dedup** | Multi-homed devices discovered via different IPs no longer produce duplicate nodes |
 | **Ghost node filter** | NX-OS command artifacts eliminated from topology |
 | **Hosts file support** | `--hosts-file` enables discovery in environments without DNS |
+| **Attached devices** | Endpoints by switch port with IEEE vendor, category and IP — cameras, POS, consoles, rogue switches and APs, servers and VMs |
+| **MAC Table tab** | Any switch's full MAC table in the map viewer, annotated with vendor, IP and uplinks |
+| **Balloon layout** | yEd-style radial tree for large discoveries |
 | **Routing-neighbor discovery** | Mixed-vendor links with no common L2 protocol (CDP-only Cisco ↔ LLDP-only Arista/Juniper) are found from BGP/OSPF/EIGRP neighbor tables and drawn dashed |
 | **Unreachable-address fallback** | A neighbor advertising a link address you can't reach is retried via the hosts file, then its routing router-id (usually the loopback), then DNS |
 
@@ -51,12 +55,14 @@ No database. No web server. No Docker. Just `pip install seccart2` and go.
 - **Platform detection via tfsm_fire** — structured parsing of `show version` output instead of regex on raw text
 - **Two-pass LLDP resolution** — correctly handles lldpLocPortNum vs ifIndex
 - **LLDP remote port resolution** — cascading fallback for Juniper/Linux garbage port IDs
-- **Bidirectional link validation** — only confirmed connections appear in topology
+- **Link merging** — a link is drawn when either side reports it; devices that could not be logged into still appear, as leaves, from what their neighbors advertised
+- **Neighbor-name aliasing** — a device its neighbors know by another name (`c324.iad1` vs sysName `c324`) is merged into one node by management IP, or by an unambiguous bare name
 - **Concurrent crawling** — discover 20+ devices simultaneously
 - **Post-discovery sysName dedup** — multi-homed devices produce one node, not duplicates
 - **Ghost node filtering** — NX-OS command artifacts eliminated from topology
 - **Depth-limited recursion** — control how far the crawler goes
-- **Exclusion patterns** — skip devices by hostname, sys_name, or sysDescr
+- **Exclusion patterns** — substrings matched against what a neighbor advertises (name, platform, LLDP/CDP description) before dialing, and against the device's own sysDescr, hostname and sysName after login; matches are neither crawled nor drawn
+- **Description-named neighbors** — NIC firmware LLDP agents that advertise a model string as their name (Broadcom) are keyed by chassis ID, so separate NICs stay separate nodes
 - **No-DNS mode** — use IPs directly from neighbor tables (home lab friendly)
 - **Hosts file resolution** — `--hosts-file` for environments without DNS
 - **Routing-neighbor discovery** (opt-in) — reads interface addresses and BGP/OSPF/EIGRP neighbor tables over SSH (IOS, NX-OS, EOS, Junos) or SNMP (IP-MIB, OSPF-MIB, BGP4-MIB) and crawls peers on links with no CDP/LLDP neighbor; see [Routing Neighbors](#routing-neighbors)
@@ -66,9 +72,11 @@ No database. No web server. No Docker. Just `pip install seccart2` and go.
 - **Vendor-specific styling** — Cisco (blue), Arista (green), Juniper (orange) with platform icons
 - **Layout persistence** — save node positions to `.layout.json` sidecar files, auto-restored on reopen
 - **Focus maps** — select nodes and open a 1-hop neighborhood viewer for troubleshooting
-- **Nine layout algorithms** — Dagre, fCoSE, Cola, breadthfirst, concentric, and more
+- **Ten layout algorithms** — Dagre, fCoSE, Cola, breadthfirst, concentric, a yEd-style balloon tree, and more
 - **Connected-only filtering** — hide orphan and leaf nodes for infrastructure-only views
-- **Undiscovered peer nodes** — referenced but unreachable devices shown with dashed borders
+- **Undiscovered peer nodes** — referenced but unreachable devices shown with dashed borders, with the platform, IP and raw strings their neighbors advertised, and whether login failed or the device was never dialed
+- **Device detail modal** — overview, hardware, interfaces, neighbors, ARP, and from the second pass inventory, config and the MAC table, loaded on demand
+- **Map doctor** — `python tools/map_doctor.py <folder>` explains any discovered device that sits alone on the map
 - **Theme-aware** — visualization follows the Dark/Light theme
 - **Node editing** — double-click to update device details, poll via SNMP
 
@@ -161,6 +169,22 @@ CLI on PATH it also renders the Draw.io export to `drawio_export.png`.
 **Jump hosts** - route SSH through a bastion, with a live rule test
 
 ![Jump hosts](https://raw.githubusercontent.com/scottpeterman/securecartography2/refs/heads/main/screenshots/jump_hosts_light.png)
+
+---
+
+## Limits
+
+Secure Cartography is accurate about what it saw, when it looked. Know where that stops:
+
+- **Point in time.** A crawl is a snapshot of neighbors, MAC and ARP tables as they were during the run. Nothing is watched afterward; compare runs to see change.
+- **Endpoint inventory needs SSH.** MAC tables and the SSH ARP table come from the CLI second pass (Full Collection / `audit enrich`). Devices reached only over SNMP are mapped but contribute no MAC table, and SNMP does not traverse jump hosts.
+- **Parser coverage.** MAC and ARP tables are parsed for Cisco IOS/IOS-XE/NX-OS, Arista EOS and Juniper (ELS and non-ELS). Arista and Junos, including QFX5100 on 14.1X53, have been run against production networks; IOS and NX-OS against their documented output formats. Other vendors still map, but contribute no endpoints.
+- **An endpoint gets an IP only if a device in the map holds its ARP entry.** Behind a gateway that was not discovered or collected — an OOB network's router, a carrier CPE — endpoints appear without an IP.
+- **Exclusion can only use what was advertised.** A neighbor that advertises just a name is dialed; if its own sysDescr then matches it is dropped, but if login fails it stays on the map as a failed node. Old Junos that rejects `show lldp neighbors detail` reports names only, so this happens more behind it.
+- **One-sided links are trusted.** A link is drawn when either end reports it, so a neighbor that misreports its port or name shows that way.
+- **Vendor names are only as current as the OUI data.** The default is the snapshot bundled with `netaddr`; run `python -m sc2.scng.audit oui-update` for the current IEEE registries. Software-defined (locally administered) MACs — private phone MACs, pods, VM and bridge interfaces — carry no vendor at all; known KVM, Docker and OVN ranges are named.
+- **Categories and flags are heuristics.** Categories are keyword rules on the vendor name (extend them with `--categories`). The multi-MAC flag marks ports with several MACs and no CDP/LLDP neighbor; a hypervisor without LLDP trips it as readily as an unmanaged switch does.
+- **Platform testing** has focused on Cisco, Arista and Juniper; others are identified through SNMP sysDescr fingerprinting.
 
 ---
 
@@ -543,6 +567,37 @@ This means exclusions work for both SNMP-discovered devices (via sysDescr) and S
 
 **Note:** Excluded devices are still discovered (credentials tested, data collected), but their neighbors are not queued for further discovery. This prevents the crawl from expanding through non-network infrastructure.
 
+### Attached Devices (`sc2.scng.audit attached`)
+
+What is plugged into the network, by switch port. `audit collect` and `audit enrich` now also save each switch's forwarding table to `mac_table.txt` beside `device.json` (Cisco IOS/IOS-XE/NX-OS, Arista EOS, Juniper ELS and non-ELS; routers that reject the command are skipped), and every device's ARP table to `arp_table.txt` (`show ip arp vrf all`, falling back to `show ip arp`; Junos `show arp no-resolve`). SSH ARP rides the jump host, which SNMP cannot, and `enrich` merges it into `device.json` alongside any SNMP entries. The report joins the MAC tables with all ARP data and the IEEE OUI registry:
+
+```bash
+python -m sc2.scng.audit enrich ./network_maps/
+python -m sc2.scng.audit attached ./network_maps/
+```
+
+- Ports linking to devices in the map (CDP/LLDP/routing neighbors), and the port-channels they belong to, are excluded, so uplinks don't flood the report
+- Neighbors outside the map (IP phones, APs) keep their port and are noted on the row
+- Edge ports with several MACs and no neighbor are flagged: usually a hub, unmanaged switch or consumer router
+- Vendors are categorized (camera, gaming, streaming, POS, printer, VoIP, consumer network gear, ...); software-defined (locally administered) MACs - private phone MACs, pods, VM and bridge interfaces - are bucketed separately, with KVM, Docker and OVN ranges named
+- Writes `attached_devices.html` (filterable, sortable) and `attached_devices.csv` into the map folder
+
+Options: `-o` HTML path, `--csv` CSV path, `--multi-mac N` flag threshold (default 4), `--categories rules.json` for your own `{"vendor substring": "Category"}` rules, checked before the built-ins, `--oui-dir` for a registry copy somewhere other than the default.
+
+**Vendor data.** Out of the box, vendors come from the registry snapshot bundled with `netaddr`, which is frozen at its release, so recently assigned prefixes show as unknown. Pull the current IEEE MA-L, MA-M and MA-S registries once (and again whenever you like):
+
+```bash
+python -m sc2.scng.audit oui-update
+```
+
+They land in `~/.seccart2/oui/` (follows `SECCART2_HOME`), lookups use them first by longest prefix and fall back to `netaddr`, and the report footer says which source and how old. Nothing is fetched at report time.
+
+TLS is always verified. Behind a TLS-inspecting corporate proxy the download trusts the OS certificate store (macOS Keychain, Windows store) via `truststore`, the same way pip does; `--ca-bundle corp-root.pem` or `SSL_CERT_FILE` override that. Where the site is blocked outright, download the three CSVs in a browser and install them with `python -m sc2.scng.audit oui-update --from ~/Downloads/oui.csv ~/Downloads/mam.csv ~/Downloads/oui36.csv` (file names don't matter; the registry type is read from the rows).
+
+**Sample report:** [`examples/attached_demo/`](examples/attached_demo/) is a synthetic three-store retail chain (Cisco IOS-XE, Juniper EX/SRX, Arista) with the report already rendered: POS, cameras, phones with PCs behind them, a Roku, game consoles, two unmanaged switch/router finds, a rogue AP, software-defined MACs and an unregistered OUI. Regenerate it with `python tools/make_attached_demo.py`, or run the report yourself with `python -m sc2.scng.audit attached examples/attached_demo`.
+
+![Attached devices report](screenshots/attached_devices.png)
+
 ---
 
 ## Output Format
@@ -552,15 +607,22 @@ Discovery creates per-device folders with JSON data:
 ```
 discovery_output/
 ├── core-switch-01/
-│   ├── device.json      # System info, interfaces
+│   ├── device.json      # System info, interfaces, neighbors, ARP, enrichment record
 │   ├── cdp.json         # CDP neighbors
-│   └── lldp.json        # LLDP neighbors
+│   ├── lldp.json        # LLDP neighbors
+│   ├── config.txt       # Second pass (Full Collection / audit enrich)
+│   ├── inventory.txt    #   "
+│   ├── mac_table.txt    #   " switches only
+│   └── arp_table.txt    #   "
 ├── dist-switch-01/
 │   └── ...
 ├── devices.csv          # Device inventory
 ├── discovery_summary.json
 ├── topology.graphml     # yEd-compatible graph
-└── map.json             # Topology with bidirectional validation
+├── map.json             # Topology (nodes, links, what neighbors advertised)
+├── crawl_options.json   # Exclude patterns and excluded devices, re-applied by rebuild
+├── attached_devices.html  # audit attached report
+└── attached_devices.csv
 ```
 
 ### map.json (Topology)
@@ -628,22 +690,29 @@ See [README_Style_Guide.md](https://github.com/scottpeterman/securecartography2/
 - SNMP discovery (v2c, v3) with SSH fallback
 - Async crawl engine with concurrent workers and progress events
 - Credential vault with AES-256-GCM encryption
-- CDP and LLDP neighbor detection with bidirectional validation
+- CDP and LLDP neighbor detection; one-sided links accepted, failed devices kept as leaves
 - LLDP remote port resolution (Juniper/Linux/Arista)
 - Platform detection via tfsm_fire structured parsing
 - Post-discovery sysName dedup for multi-homed devices
 - Ghost node filtering for NX-OS artifacts
 - CLI for credentials and discovery with hosts file support
 - Themed GUI (Dark/Light) with real-time progress
-- Interactive Cytoscape.js topology viewer with nine layout algorithms
+- Interactive Cytoscape.js topology viewer with ten layout algorithms, including a balloon tree
 - Layout persistence with sidecar .layout.json files
 - Focus maps with 1-hop neighborhood expansion
 - Position-matched Draw.io export with Cisco stencils and vendor coloring
 - Export to yEd GraphML, PNG, CSV, JSON
 - Interactive SNMP device polling with Rapid7 Recog fingerprinting
 - OUI vendor lookup for MAC addresses
+- MAC and ARP table collection over SSH (works through jump hosts) and the attached-devices report (endpoints by switch port, vendor, category, IP)
+- Local IEEE OUI registry (`oui-update`) with longest-prefix lookup; verifies TLS against the OS trust store behind inspecting proxies
+- MAC Table tab in the device detail modal
+- Exclusion applied to the map as well as the crawl; neighbor-name aliasing; description-named NIC handling
+- Map doctor (`tools/map_doctor.py`) for isolated nodes
 
 ### 📋 Planned
+- MAC tables over SNMP (BRIDGE-MIB / Q-BRIDGE-MIB) for SNMP-only switches
+- Per-interface LLDP detail on old Junos, so exclusion sees descriptions there
 - Credential auto-discovery integration
 - Settings persistence
 - Topology diff (compare discoveries over time)

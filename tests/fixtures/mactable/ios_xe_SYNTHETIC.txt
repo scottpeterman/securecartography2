@@ -1,0 +1,23 @@
+          Mac Address Table
+-------------------------------------------
+
+Vlan    Mac Address       Type        Ports
+----    -----------       --------    -----
+ All    0100.0ccc.cccc    STATIC      CPU
+ All    ffff.ffff.ffff    STATIC      CPU
+  10    b0a7.3700.0001    DYNAMIC     Gi1/0/5
+  10    00d9.d111.2233    DYNAMIC     Gi1/0/6
+  20    accc.8e00.0001    DYNAMIC     Gi1/0/7
+  10    7a11.2233.4455    DYNAMIC     Gi1/0/8
+  10    0011.2233.0001    DYNAMIC     Gi1/0/10
+  10    0011.2233.0002    DYNAMIC     Gi1/0/10
+  10    0011.2233.0003    DYNAMIC     Gi1/0/10
+  10    0011.2233.0004    DYNAMIC     Gi1/0/10
+  10    0011.2233.0005    DYNAMIC     Gi1/0/10
+  30    0004.f2aa.0001    DYNAMIC     Gi1/0/3
+  10    dca6.3200.0009    DYNAMIC     Gi1/0/3
+  10    aabb.cc00.0100    DYNAMIC     Gi1/0/48
+  10    5254.0000.0001    DYNAMIC     Gi1/0/48
+  10    5254.0000.0002    DYNAMIC     Po1
+  10    0050.7966.6801    STATIC      Gi1/0/9
+Total Mac Addresses for this criterion: 15

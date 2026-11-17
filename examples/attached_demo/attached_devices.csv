@@ -1,0 +1,55 @@
+switch,switch_ip,port,vlan,mac,vendor,category,ip,arp_source,entry_type,port_mac_count,neighbor,flags
+ex-s0217,10.217.0.2,ge-0/0/1.0,pos,00:0b:4f:10:02:22,Verifone,Payment / POS,10.217.10.21,fw-s0217,D,1,,
+ex-s0217,10.217.0.2,ge-0/0/2.0,pos,00:0b:4f:10:03:33,Verifone,Payment / POS,10.217.10.22,fw-s0217,D,1,,
+ex-s0217,10.217.0.2,ge-0/0/4.0,pos,d0:43:1e:10:04:44,Dell Inc.,PC / server,10.217.10.31,fw-s0217,D,1,,
+ex-s0217,10.217.0.2,ge-0/0/5.0,pos,a4:d7:3c:10:01:11,Seiko Epson Corporation,Printer,10.217.10.41,fw-s0217,D,1,,
+ex-s0217,10.217.0.2,ge-0/0/6.0,pos,a4:d7:3c:10:02:22,Seiko Epson Corporation,Printer,10.217.10.42,fw-s0217,D,1,,
+ex-s0217,10.217.0.2,ge-0/0/10.0,voice,44:db:d2:10:01:11,"YEALINK(XIAMEN) NETWORK TECHNOLOGY CO.,LTD.",VoIP phone,10.217.30.10,fw-s0217,D,2,LLDP: Yealink-100111 (Yealink T54W),
+ex-s0217,10.217.0.2,ge-0/0/10.0,store-data,d0:43:1e:10:05:55,Dell Inc.,PC / server,10.217.20.10,fw-s0217,D,2,LLDP: Yealink-100111 (Yealink T54W),
+ex-s0217,10.217.0.2,ge-0/0/20.0,cctv,e4:30:22:10:01:11,Hanwha Techwin Security Vietnam,Camera,10.217.40.11,fw-s0217,D,1,,
+ex-s0217,10.217.0.2,ge-0/0/21.0,cctv,e4:30:22:10:02:22,Hanwha Techwin Security Vietnam,Camera,10.217.40.12,fw-s0217,D,1,,
+ex-s0217,10.217.0.2,ge-0/0/22.0,cctv,0c:75:d2:10:02:22,"Hangzhou Hikvision Digital Technology Co.,Ltd.",Camera,10.217.40.13,fw-s0217,D,1,,
+ex-s0217,10.217.0.2,ge-0/0/30.0,store-data,64:1b:2f:10:01:11,"Samsung Electronics Co.,Ltd",Consumer electronics,10.217.20.40,fw-s0217,D,1,,
+ex-s0217,10.217.0.2,ge-0/0/31.0,store-data,34:5e:08:10:02:22,"Roku, Inc",Streaming / TV,10.217.20.41,fw-s0217,D,1,,
+ex-s0217,10.217.0.2,ge-0/0/40.0,store-data,60:1a:c7:10:02:22,"Nintendo Co.,Ltd",Gaming,10.217.20.63,fw-s0217,D,5,,multi-mac
+ex-s0217,10.217.0.2,ge-0/0/40.0,store-data,60:fd:a6:10:02:22,"Apple, Inc.",Apple,10.217.20.61,fw-s0217,D,5,,multi-mac
+ex-s0217,10.217.0.2,ge-0/0/40.0,store-data,64:1b:2f:10:02:22,"Samsung Electronics Co.,Ltd",Consumer electronics,10.217.20.64,fw-s0217,D,5,,multi-mac
+ex-s0217,10.217.0.2,ge-0/0/40.0,store-data,9c:c9:eb:10:01:11,NETGEAR,Consumer network gear,,,D,5,,multi-mac
+ex-s0217,10.217.0.2,ge-0/0/40.0,store-data,da:a1:19:10:02:22,Locally administered (no OUI),Software-defined MAC,10.217.20.62,fw-s0217,D,5,,"multi-mac,software-mac"
+sw1-s0142,10.142.0.2,Gi1/0/1,10,54:7f:54:10:01:11,INGENICO,Payment / POS,10.142.10.21,rtr-s0142,DYNAMIC,1,,
+sw1-s0142,10.142.0.2,Gi1/0/2,10,54:7f:54:10:02:22,INGENICO,Payment / POS,10.142.10.22,rtr-s0142,DYNAMIC,1,,
+sw1-s0142,10.142.0.2,Gi1/0/3,10,00:0b:4f:10:01:11,Verifone,Payment / POS,10.142.10.23,rtr-s0142,DYNAMIC,1,,
+sw1-s0142,10.142.0.2,Gi1/0/5,10,d0:43:1e:10:01:11,Dell Inc.,PC / server,10.142.10.31,rtr-s0142,DYNAMIC,1,,
+sw1-s0142,10.142.0.2,Gi1/0/6,10,d0:43:1e:10:02:22,Dell Inc.,PC / server,10.142.10.32,rtr-s0142,DYNAMIC,1,,
+sw1-s0142,10.142.0.2,Gi1/0/7,10,90:75:de:10:01:11,Zebra Technologies Inc.,Handheld / label printer,10.142.10.41,rtr-s0142,DYNAMIC,1,,
+sw1-s0142,10.142.0.2,Gi1/0/8,10,00:20:3d:10:01:11,Honeywell Environmental & Combustion Controls,Handheld / scanner,10.142.10.42,rtr-s0142,DYNAMIC,1,,
+sw1-s0142,10.142.0.2,Gi1/0/12,20,50:16:f4:10:01:11,"Motorola Mobility LLC, a Lenovo Company",PC / server,10.142.20.12,rtr-s0142,DYNAMIC,2,LLDP: SEP64167F100111 (Polycom VVX 450),
+sw1-s0142,10.142.0.2,Gi1/0/12,30,64:16:7f:10:01:11,Polycom,VoIP phone,10.142.30.12,rtr-s0142,DYNAMIC,2,LLDP: SEP64167F100111 (Polycom VVX 450),
+sw1-s0142,10.142.0.2,Gi1/0/14,40,b8:a4:4f:10:01:11,Axis Communications AB,Camera,10.142.40.11,rtr-s0142,DYNAMIC,1,,
+sw1-s0142,10.142.0.2,Gi1/0/15,40,b8:a4:4f:10:02:22,Axis Communications AB,Camera,10.142.40.12,rtr-s0142,DYNAMIC,1,,
+sw1-s0142,10.142.0.2,Gi1/0/16,40,b8:a4:4f:10:03:33,Axis Communications AB,Camera,10.142.40.13,rtr-s0142,DYNAMIC,1,,
+sw1-s0142,10.142.0.2,Gi1/0/20,20,34:5e:08:10:01:11,"Roku, Inc",Streaming / TV,10.142.20.50,rtr-s0142,DYNAMIC,1,,
+sw1-s0142,10.142.0.2,Gi1/0/31,20,f4:64:12:10:01:11,Sony Interactive Entertainment Inc.,Gaming,10.142.20.61,rtr-s0142,DYNAMIC,1,,
+sw1-s0142,10.142.0.2,Gi1/0/36,20,10:06:1c:10:01:11,Espressif Inc.,IoT module,10.142.20.74,rtr-s0142,DYNAMIC,5,,multi-mac
+sw1-s0142,10.142.0.2,Gi1/0/36,20,60:1a:c7:10:01:11,"Nintendo Co.,Ltd",Gaming,10.142.20.71,rtr-s0142,DYNAMIC,5,,multi-mac
+sw1-s0142,10.142.0.2,Gi1/0/36,20,60:fd:a6:10:01:11,"Apple, Inc.",Apple,10.142.20.72,rtr-s0142,DYNAMIC,5,,multi-mac
+sw1-s0142,10.142.0.2,Gi1/0/36,20,68:dd:b7:10:01:11,"TP-LINK TECHNOLOGIES CO.,LTD.",Consumer network gear,,,DYNAMIC,5,,multi-mac
+sw1-s0142,10.142.0.2,Gi1/0/36,20,da:a1:19:10:01:11,Locally administered (no OUI),Software-defined MAC,10.142.20.73,rtr-s0142,DYNAMIC,5,,"multi-mac,software-mac"
+sw1-s0388,10.88.0.2,Et1,10,54:7f:54:10:03:33,INGENICO,Payment / POS,10.88.10.21,sw1-s0388,DYNAMIC,1,,
+sw1-s0388,10.88.0.2,Et2,10,54:7f:54:10:04:44,INGENICO,Payment / POS,10.88.10.22,sw1-s0388,DYNAMIC,1,,
+sw1-s0388,10.88.0.2,Et4,10,60:fd:a6:10:03:33,"Apple, Inc.",Apple,10.88.10.31,sw1-s0388,DYNAMIC,1,,
+sw1-s0388,10.88.0.2,Et5,10,60:fd:a6:10:04:44,"Apple, Inc.",Apple,10.88.10.32,sw1-s0388,DYNAMIC,1,,
+sw1-s0388,10.88.0.2,Et8,10,90:75:de:10:02:22,Zebra Technologies Inc.,Handheld / label printer,10.88.10.41,sw1-s0388,DYNAMIC,1,,
+sw1-s0388,10.88.0.2,Et12,20,e4:c7:67:10:01:11,Intel Corporate,PC / server NIC,10.88.20.12,sw1-s0388,DYNAMIC,1,,
+sw1-s0388,10.88.0.2,Et20,40,b8:a4:4f:10:04:44,Axis Communications AB,Camera,10.88.40.11,sw1-s0388,DYNAMIC,1,,
+sw1-s0388,10.88.0.2,Et21,40,b8:a4:4f:10:05:55,Axis Communications AB,Camera,10.88.40.12,sw1-s0388,DYNAMIC,1,,
+sw1-s0388,10.88.0.2,Et22,40,b8:a4:4f:10:06:66,Axis Communications AB,Camera,10.88.40.13,sw1-s0388,DYNAMIC,1,,
+sw1-s0388,10.88.0.2,Et30,20,f0:9f:c2:10:01:11,Ubiquiti Inc,Consumer / prosumer network gear,10.88.20.30,sw1-s0388,DYNAMIC,1,,
+sw1-s0388,10.88.0.2,Et31,20,da:a1:19:10:03:33,Locally administered (no OUI),Software-defined MAC,10.88.20.31,sw1-s0388,DYNAMIC,1,,software-mac
+sw1-s0388,10.88.0.2,Et33,20,f4:64:12:10:02:22,Sony Interactive Entertainment Inc.,Gaming,10.88.20.33,sw1-s0388,DYNAMIC,1,,
+sw1-s0388,10.88.0.2,Et52,999,e8:0a:b9:10:02:22,"Cisco Systems, Inc",Network gear,10.88.250.1,sw1-s0388,DYNAMIC,1,LLDP: wan-cpe-s0388 (Carrier managed CPE),
+sw2-s0142,10.142.0.3,Gi1/0/1,20,d0:43:1e:10:03:33,Dell Inc.,PC / server,10.142.20.81,rtr-s0142,DYNAMIC,1,,
+sw2-s0142,10.142.0.3,Gi1/0/2,20,00:80:77:10:01:11,"Brother industries, LTD.",Printer,10.142.20.82,rtr-s0142,DYNAMIC,1,,
+sw2-s0142,10.142.0.3,Gi1/0/9,40,0c:75:d2:10:01:11,"Hangzhou Hikvision Digital Technology Co.,Ltd.",Camera,10.142.40.21,rtr-s0142,DYNAMIC,1,,
+sw2-s0142,10.142.0.3,Gi1/0/17,20,dc:a6:32:10:01:11,Raspberry Pi Trading Ltd,Single-board computer,10.142.20.91,rtr-s0142,DYNAMIC,1,,
+sw2-s0142,10.142.0.3,Gi1/0/22,20,00:3f:ac:10:01:11,,Unknown vendor,,,DYNAMIC,1,,unknown-vendor

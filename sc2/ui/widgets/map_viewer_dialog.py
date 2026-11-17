@@ -354,6 +354,7 @@ class MapViewerDialog(QDialog):
         self._layout_combo.setFixedWidth(160)
         self._layout_combo.addItem("Dagre ↓ Top→Bottom", "dagre")
         self._layout_combo.addItem("Dagre → Left→Right", "dagre-lr")
+        self._layout_combo.addItem("Balloon (radial tree)", "balloon")
         self._layout_combo.addItem("Breadthfirst", "breadthfirst")
         self._layout_combo.addItem("fCoSE (Fast Compound)", "fcose")
         self._layout_combo.addItem("CoSE (Built-in)", "cose")
@@ -1622,7 +1623,9 @@ class MapViewerDialog(QDialog):
 
             # Generate topology
             engine = DiscoveryEngine()
-            topology = engine._generate_topology_map(devices)
+            topology = engine._generate_topology_map(
+                devices, exclude_patterns=DiscoveryEngine.load_map_excludes(scan_dir),
+                excluded_devices=DiscoveryEngine.load_excluded_devices(scan_dir))
 
             # Count stats
             edge_count = 0

@@ -1,0 +1,19 @@
+interfaces {
+    ge-0/1/0 {
+        ether-options {
+            802.3ad ae0;
+        }
+    }
+    ge-0/1/1 {
+        ether-options {
+            802.3ad ae0;
+        }
+    }
+    ae0 {
+        unit 0 {
+            family ethernet-switching {
+                interface-mode trunk;
+            }
+        }
+    }
+}

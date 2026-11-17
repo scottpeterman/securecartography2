@@ -1,0 +1,89 @@
+{
+  "hostname": "rtr-s0142",
+  "ip_address": "10.142.0.1",
+  "sys_name": "rtr-s0142",
+  "sys_descr": "Cisco IOS XE Software, ISR4300",
+  "sys_location": "Store 0142",
+  "sys_contact": null,
+  "sys_object_id": null,
+  "uptime_ticks": null,
+  "vendor": "cisco",
+  "model": "ISR4331",
+  "os_version": "17.9.5",
+  "serial": null,
+  "interfaces": [
+    {
+      "name": "Gi0/0/1",
+      "if_index": null,
+      "description": null,
+      "alias": null,
+      "ip_address": "10.142.0.1",
+      "mac_address": "e8:0a:b9:10:01:11",
+      "speed_mbps": null,
+      "mtu": null,
+      "status": "unknown"
+    }
+  ],
+  "neighbors": [
+    {
+      "local_interface": "GigabitEthernet0/0/1",
+      "local_interface_index": null,
+      "remote_device": "sw1-s0142.example.com",
+      "remote_interface": "GigabitEthernet1/0/48",
+      "remote_ip": "10.142.0.2",
+      "remote_platform": "C9300-48P",
+      "remote_description": null,
+      "remote_capabilities": null,
+      "protocol": "cdp",
+      "chassis_id": null,
+      "chassis_id_subtype": null,
+      "port_id_subtype": null,
+      "remote_router_id": null,
+      "raw_index": null
+    }
+  ],
+  "arp_table": {
+    "54:7f:54:10:01:11": "10.142.10.21",
+    "54:7f:54:10:02:22": "10.142.10.22",
+    "00:0b:4f:10:01:11": "10.142.10.23",
+    "d0:43:1e:10:01:11": "10.142.10.31",
+    "d0:43:1e:10:02:22": "10.142.10.32",
+    "90:75:de:10:01:11": "10.142.10.41",
+    "00:20:3d:10:01:11": "10.142.10.42",
+    "64:16:7f:10:01:11": "10.142.30.12",
+    "50:16:f4:10:01:11": "10.142.20.12",
+    "b8:a4:4f:10:01:11": "10.142.40.11",
+    "b8:a4:4f:10:02:22": "10.142.40.12",
+    "b8:a4:4f:10:03:33": "10.142.40.13",
+    "34:5e:08:10:01:11": "10.142.20.50",
+    "f4:64:12:10:01:11": "10.142.20.61",
+    "60:1a:c7:10:01:11": "10.142.20.71",
+    "60:fd:a6:10:01:11": "10.142.20.72",
+    "da:a1:19:10:01:11": "10.142.20.73",
+    "10:06:1c:10:01:11": "10.142.20.74",
+    "d0:43:1e:10:03:33": "10.142.20.81",
+    "00:80:77:10:01:11": "10.142.20.82",
+    "0c:75:d2:10:01:11": "10.142.40.21",
+    "dc:a6:32:10:01:11": "10.142.20.91"
+  },
+  "ip_addresses": [],
+  "routing_peers": [],
+  "entity": {},
+  "enrichment": {
+    "ssh": {
+      "status": "ok",
+      "config_file": "config.txt",
+      "mac_table_file": null,
+      "mac_table_entries": 0,
+      "arp_table_file": null
+    }
+  },
+  "discovered_via": "snmp",
+  "discovered_at": "2026-11-17T14:35:33.623509",
+  "discovery_duration_ms": null,
+  "credential_used": null,
+  "fqdn": "rtr-s0142.example.com",
+  "depth": 0,
+  "discovery_success": true,
+  "discovery_errors": []
+}

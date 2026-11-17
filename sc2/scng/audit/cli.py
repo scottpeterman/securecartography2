@@ -24,6 +24,9 @@ Usage:
     # written back into device.json and map.json for the map viewer
     python -m sc2.scng.audit enrich ./network_maps/
 
+    # What is plugged in, by switch port (MAC table + ARP + OUI vendor)
+    python -m sc2.scng.audit attached ./network_maps/
+
     # Verbose mode
     python -m sc2.scng.audit collect ./network_maps/ -v
 """
@@ -60,6 +63,9 @@ Examples:
 
   # Full second-pass collection for the map viewer
   python -m sc2.scng.audit enrich ./network_maps/ -c 10
+
+  # Attached-devices report (HTML + CSV) from collected MAC tables
+  python -m sc2.scng.audit attached ./network_maps/
 
   # Verbose output
   python -m sc2.scng.audit collect ./network_maps/ -v
@@ -197,6 +203,68 @@ Examples:
         '-v', '--verbose',
         action='store_true',
         help='Enable verbose output'
+    )
+
+    # attached command
+    attached_parser = subparsers.add_parser(
+        'attached',
+        help='Attached-devices report: endpoints by switch port with vendor and IP',
+        description='Join the mac_table.txt files written by collect/enrich with '
+                    'ARP data and IEEE OUI vendors. Ports linking to devices in the '
+                    'map are excluded. Writes an HTML report and a CSV.'
+    )
+    attached_parser.add_argument(
+        'discovery_path',
+        help='Path to discovery output folder'
+    )
+    attached_parser.add_argument(
+        '-o', '--output',
+        help='Output HTML path (default: <discovery_path>/attached_devices.html)'
+    )
+    attached_parser.add_argument(
+        '--csv',
+        help='Output CSV path (default: next to the HTML, .csv)'
+    )
+    attached_parser.add_argument(
+        '--multi-mac',
+        type=int,
+        default=4,
+        dest='multi_mac',
+        help='Flag edge ports with at least this many MACs and no neighbor (default: 4)'
+    )
+    attached_parser.add_argument(
+        '--categories',
+        help='JSON file of {"vendor substring": "Category"} rules, checked before the built-ins'
+    )
+    attached_parser.add_argument(
+        '--oui-dir',
+        dest='oui_dir',
+        help='Folder holding the IEEE CSVs from oui-update (default: ~/.seccart2/oui)'
+    )
+
+    # oui-update command
+    oui_parser = subparsers.add_parser(
+        'oui-update',
+        help='Download the current IEEE MAC vendor registries for offline lookups',
+        description='Fetches the IEEE MA-L, MA-M and MA-S CSVs into ~/.seccart2/oui '
+                    '(or --dest). Lookups use them first and fall back to netaddr.'
+    )
+    oui_parser.add_argument(
+        '--dest',
+        help='Destination folder (default: ~/.seccart2/oui)'
+    )
+    oui_parser.add_argument(
+        '--ca-bundle',
+        dest='ca_bundle',
+        help='PEM CA bundle to verify against (default: SSL_CERT_FILE, then the OS trust store)'
+    )
+    oui_parser.add_argument(
+        '--from',
+        dest='from_files',
+        nargs='+',
+        type=Path,
+        metavar='CSV',
+        help='Install IEEE CSVs you downloaded yourself instead of fetching them'
     )
     enrich_parser.add_argument(
         '--no-color',
@@ -507,6 +575,87 @@ def cmd_report(args) -> int:
         return 1
 
 
+def cmd_oui_update(args) -> int:
+    """Handle 'oui-update' command."""
+    from .oui import (DEFAULT_OUI_DIR, IEEE_SOURCES, import_oui_files,
+                      ssl_context, update_oui_db)
+
+    dest = Path(args.dest) if args.dest else DEFAULT_OUI_DIR
+    try:
+        if args.from_files:
+            print(f"Installing {len(args.from_files)} file(s) into {dest} ...")
+            counts = import_oui_files(args.from_files, dest)
+        else:
+            _, trust = ssl_context(args.ca_bundle)
+            print(f"Downloading IEEE registries to {dest} (TLS trust: {trust}) ...")
+            counts = update_oui_db(dest, ca_bundle=args.ca_bundle)
+    except Exception as e:
+        print(f"ERROR: OUI update failed: {e}")
+        print("Existing files (if any) were left in place.")
+        if "CERTIFICATE_VERIFY_FAILED" in str(e):
+            print("\nA TLS-inspecting proxy is likely re-signing the connection. Either:")
+            print("  pip install truststore          (trust the OS store, as pip does)")
+            print("  --ca-bundle /path/to/corp-root.pem")
+            print("or download these in a browser and install with --from:")
+            for url in IEEE_SOURCES.values():
+                print(f"  {url}")
+        return 1
+    for name, n in counts.items():
+        print(f"  {name:<10} {n:>7,} assignments")
+    return 0
+
+
+def cmd_attached(args) -> int:
+    """Handle 'attached' command."""
+    from .attached import build_attached_report
+
+    path = Path(args.discovery_path)
+    if not path.exists():
+        print(f"ERROR: Discovery path not found: {path}")
+        return 1
+
+    try:
+        result = build_attached_report(
+            discovery_path=str(path),
+            output_html=args.output,
+            output_csv=args.csv,
+            multi_mac_threshold=args.multi_mac,
+            categories_file=args.categories,
+            oui_dir=args.oui_dir,
+        )
+    except Exception as e:
+        print(f"ERROR: Attached-devices report failed: {e}")
+        return 1
+
+    print(f"\n{'=' * 60}")
+    print("ATTACHED DEVICES")
+    print(f"{'=' * 60}")
+    print(f"Switches with MAC tables: {len(result.switches_with_tables)}")
+    print(f"Endpoint MACs:            {result.unique_macs}")
+    print(f"Edge ports in use:        {result.edge_ports}")
+    print(f"Multi-MAC edge ports:     {len(result.multi_mac_ports())}")
+    for name, n in result.category_counts()[:10]:
+        print(f"  {name:<40} {n}")
+    other = result.uncategorized_vendors(8)
+    if other:
+        print("\nTop vendors in 'Other' (add rules with --categories):")
+        for vendor, n in other:
+            print(f"  {vendor[:40]:<40} {n}")
+    if result.switches_missing_tables:
+        print(f"\nNo MAC table collected for {len(result.switches_missing_tables)} switch(es); "
+              f"run 'enrich' to gather them:")
+        print("  " + ", ".join(result.switches_missing_tables))
+    print(f"\nVendors: {result.vendor_source}")
+    if not result.vendor_db:
+        print("WARNING: no vendor data - run 'python -m sc2.scng.audit oui-update'")
+    elif result.vendor_stale:
+        print("  Newer OUI assignments may show as unknown - refresh with "
+              "'python -m sc2.scng.audit oui-update'")
+    print(f"\nHTML: {result.html_path}")
+    print(f"CSV:  {result.csv_path}")
+    return 0 if result.switches_with_tables else 1
+
+
 def main() -> int:
     """Main entry point."""
     parser = create_parser()
@@ -522,6 +671,10 @@ def main() -> int:
         return cmd_report(args)
     elif args.command == 'enrich':
         return cmd_enrich(args)
+    elif args.command == 'attached':
+        return cmd_attached(args)
+    elif args.command == 'oui-update':
+        return cmd_oui_update(args)
     else:
         parser.print_help()
         return 1

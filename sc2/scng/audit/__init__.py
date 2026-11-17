@@ -45,6 +45,14 @@ from .enrich import (
     enrich_discovery,
 )
 
+from .attached import (
+    build_attached_report,
+    collect_attached,
+    AttachedResult,
+)
+
+from .mactable import parse_mac_table, normalize_ifname
+
 from .report import (
     generate_report,
     AuditDataCollector,
@@ -64,6 +72,12 @@ __all__ = [
     "DiscoveryEnricher",
     "EnrichSummary",
     "enrich_discovery",
+    # Attached devices
+    "build_attached_report",
+    "collect_attached",
+    "AttachedResult",
+    "parse_mac_table",
+    "normalize_ifname",
     # Report
     "generate_report",
     "AuditDataCollector",
